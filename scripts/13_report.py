@@ -1,0 +1,382 @@
+"""AP13: results/kennzahlen.json (alle im Paper genannten Zahlen) und results/ergebnisse.md.
+
+uv run python scripts/13_report.py
+
+Liest nur Ausgaben der anderen Arbeitspakete (data/processed, results, coding). Die Texte in
+ergebnisse.md beschreiben Veränderungen, ohne Ursachen zu behaupten (CLAUDE.md Regel 8).
+"""
+
+import json
+from datetime import datetime
+
+import polars as pl
+
+from sov import config
+from sov.agreement import kappa_ci
+from sov.coding import read_sheet
+from sov.pruefung import question_sample, stratified_tags
+from sov.report import get, pct_change, put
+from sov.tables import fmt_num, fmt_pct
+
+P = config.PROCESSED_DIR
+R = config.RESULTS_DIR
+C = config.CODING_DIR
+B, M = config.BASE_YEAR, config.MAIN_POST_YEAR
+TF1_METRICS = {
+    "n_questions": "fragen",
+    "answers_per_q_mean": "antworten_je_frage",
+    "unanswered_share": "unbeantwortet",
+    "first_answer_median_h": "wartezeit_median_h",
+    "answered_24h_share": "antwort_24h",
+    "accepted_share": "akzeptiert",
+    "body_len_median": "textlaenge_median",
+    "ai_share": "ki_tag",
+}
+
+
+def csv(name: str) -> pl.DataFrame:
+    return pl.read_csv(P / name)
+
+
+def labels(path, idcol: str) -> dict:
+    df = read_sheet(path)
+    return dict(zip(df[idcol], df["kategorie"], strict=True))
+
+
+def kappa(a: dict, b: dict, cats, ids=None) -> dict:
+    ids = [i for i in (ids or a) if a.get(i) and b.get(i)]
+    return kappa_ci([a[i] for i in ids], [b[i] for i in ids], list(cats))
+
+
+def collect() -> dict:
+    k: dict = {}
+    put(k, "meta.erzeugt", datetime.now().isoformat(timespec="seconds"))
+    put(k, "meta.hinweis", "Zahlen aus den Pipeline-Ausgaben; Anteile als Bruch (0–1), "
+                           "Veränderungen in Prozent, Index 2022 = 100.")  # fmt: skip
+    m = csv("metrics_yearly.csv")
+
+    def mv(pop, metric, y):
+        return m.filter((pl.col("population") == pop) & (pl.col("metric") == metric)
+                        & (pl.col("year") == y))["value"].item()  # fmt: skip
+
+    # Daten
+    q = csv("metrics_yearly.csv").filter((pl.col("population") == "alle")
+                                         & (pl.col("metric") == "n_questions"))  # fmt: skip
+    put(k, "daten.fragen_gesamt", int(q["value"].sum()))
+    for y in (2008, 2021, B, 2023, M, 2025, 2026):
+        put(k, f"daten.fragen_{y}", int(mv("alle", "n_questions", y)))
+    put(k, "daten.kandidaten_tags", config.N_TAGS_EXPECTED)
+    nt = csv("new_types.csv").filter(pl.col("typ") != "klassisch")
+    for y in config.CONFIRM_YEARS:
+        put(k, f"daten.neue_typen_{y}", int(nt.filter(pl.col("year") == y)["n_questions"].sum()))
+
+    # TF1 (und TF3: Textlänge, KI-Tag)
+    ch = csv("changes.csv").filter(pl.col("population") == "klassisch")
+    fit = csv("its_fit.csv").filter(pl.col("population") == "klassisch")
+    for metric, key in TF1_METRICS.items():
+        put(k, f"tf1.{key}.wert_{B}", mv("klassisch", metric, B))
+        for y in (M, *config.CONFIRM_YEARS):
+            r = ch.filter((pl.col("metric") == metric) & (pl.col("compare_year") == y))
+            put(k, f"tf1.{key}.wert_{y}", r["compare_value"].item())
+            put(k, f"tf1.{key}.veraenderung_{y}_pct", r["pct_change"].item())
+            if r["cohens_h"].item() is not None:
+                put(k, f"tf1.{key}.cohens_h_{y}", r["cohens_h"].item())
+        for y in (2023, M):
+            f = fit.filter((pl.col("metric") == metric) & (pl.col("year") == y))
+            if f.height:
+                put(k, f"tf1.{key}.abweichung_trend_{y}_pct", f["deviation_pct"].item())
+                put(k, f"tf1.{key}.ausserhalb_pi_{y}", f["outside_pi"].item() or "nein")
+    fit1 = csv("its_fit.csv").filter((pl.col("population") == "score_ge_1")
+                                     & (pl.col("year") == M))  # fmt: skip
+    for metric, key in TF1_METRICS.items():
+        f = fit1.filter(pl.col("metric") == metric)
+        if f.height:
+            put(k, f"tf1.{key}.abweichung_trend_{M}_pct_score_ge_1", f["deviation_pct"].item())
+    put(k, "tf1.fragen.veraenderung_2023_pct",
+        pct_change(mv("alle", "n_questions", 2023), mv("alle", "n_questions", B)))  # fmt: skip
+
+    # TF2: Einordnung und Prüfung
+    tq, tp, tk = (labels(C / "tags" / f"llm_tags_{x}.csv", "tag")
+                  for x in ("qwen", "phi", config.LLM_CHECKER))  # fmt: skip
+    tq1, tp1 = (labels(C / "tags" / f"llm_tags_{x}_v1.csv", "tag") for x in ("qwen", "phi"))
+    fq, fp, fk = (labels(C / "questions" / f"llm_fragen_{x}.csv", "code")
+                  for x in ("qwen", "phi", config.LLM_CHECKER))  # fmt: skip
+    groups = json.loads((P / "groups.json").read_text())
+    ref_t = {t: g for g in ("G", "U") for t in groups[g]}
+    lab = pl.read_csv(C / "questions" / "labels_600.csv")
+    ref_q = dict(lab.select("code", "label").iter_rows())
+    tag_sample = stratified_tags(groups, config.PRUEF_TAGS_N, config.SEED + 70)
+    for key, res in {
+        "kappa_tags_runde1": kappa(tq1, tp1, config.TAG_CATEGORIES),
+        "kappa_tags_runde2": kappa(tq, tp, config.TAG_CATEGORIES),
+        "kappa_fragen": kappa(fq, fp, config.QUESTION_CATEGORIES),
+        "pruefung_kappa_tags": kappa(tk, ref_t, config.TAG_CATEGORIES, tag_sample),
+        "pruefung_kappa_fragen": kappa(fk, ref_q, config.QUESTION_CATEGORIES, question_sample()),
+    }.items():  # fmt: skip
+        for f in ("kappa", "ci_low", "ci_high", "uebereinstimmung", "n"):
+            put(k, f"kodierung.{key}.{f}", res[f])
+    put(k, "kodierung.konsens_fragen", lab.height)
+    for g in ("G", "U", "S"):
+        put(k, f"kodierung.konsens_fragen_{g}", int((lab["label"] == g).sum()))
+    put(k, "kodierung.menschliche_pruefung", False)
+
+    # TF2: Gruppenvergleich
+    gi = csv("group_index.csv").filter((pl.col("population") == "klassisch")
+                                       & (pl.col("zaehlung") == "beide"))  # fmt: skip
+    perm, loo, plac = csv("permutation.csv"), csv("leave_one_out.csv"), csv("placebo.csv")
+    for v in ("runde2", "runde1", "kern", "pruef"):
+        g = gi.filter(pl.col("variante") == v)
+        if not g.height:
+            continue
+        pre = "tf2" if v == "runde2" else f"tf2.gegenprobe_{v}"
+
+        def ix(grp, y, g=g):
+            return g.filter((pl.col("gruppe") == grp) & (pl.col("year") == y))["index"].item()
+
+        put(k, f"{pre}.tags_g", len(groups["G"]) if v == "runde2" else
+            perm.filter(pl.col("variante") == v)["n_g"][0])  # fmt: skip
+        put(k, f"{pre}.tags_u", len(groups["U"]) if v == "runde2" else
+            perm.filter(pl.col("variante") == v)["n_u"][0])  # fmt: skip
+        for y in (2023, M, *config.CONFIRM_YEARS):
+            put(k, f"{pre}.index_g_{y}", ix("G", y))
+            put(k, f"{pre}.index_u_{y}", ix("U", y))
+            put(k, f"{pre}.abstand_{y}", ix("U", y) - ix("G", y))
+            p = perm.filter((pl.col("variante") == v) & (pl.col("year") == y))
+            put(k, f"{pre}.perm_p_{y}", p["p"].item())
+            put(k, f"{pre}.perm_perzentil_{y}", p["perzentil"].item())
+        lv = loo.filter(pl.col("variante") == v)
+        put(k, f"{pre}.weglassen_min", lv["abstand"].min())
+        put(k, f"{pre}.weglassen_min_tag", lv.sort("abstand")["ohne_tag"][0])
+        put(k, f"{pre}.weglassen_max", lv["abstand"].max())
+        put(k, f"{pre}.weglassen_max_tag", lv.sort("abstand")["ohne_tag"][-1])
+        pp = plac.filter(pl.col("variante") == v).row(0, named=True)
+        put(k, f"{pre}.placebo_abstand", pp["beobachtet"])
+        put(k, f"{pre}.placebo_p", pp["p"])
+    share = gi.filter(pl.col("variante") == "runde2")
+    for grp in ("G", "U"):
+        for y in (B, M):
+            sel = share.filter((pl.col("gruppe") == grp) & (pl.col("year") == y))
+            put(k, f"tf2.anteil_{grp.lower()}_{y}", sel["share"].item())
+    its = csv("its_groups.csv").filter((pl.col("variante") == "runde2")
+                                       & (pl.col("art") == "fortschreibung"))  # fmt: skip
+    for grp in ("G", "U"):
+        for y in (2023, M):
+            r = its.filter((pl.col("gruppe") == grp) & (pl.col("year") == y)).row(0, named=True)
+            put(k, f"tf2.abweichung_trend_{grp.lower()}_{y}_pct", r["deviation_pct"])
+            put(k, f"tf2.ausserhalb_pi_{grp.lower()}_{y}", r["outside_pi"] or "nein")
+    ts = csv("tag_shift.csv")
+    for grp in ("G", "U"):
+        s = ts.filter(pl.col("gruppe_runde2") == grp)["behalten"]
+        put(k, f"tf2.behalten_median_{grp.lower()}", s.median())
+        put(k, f"tf2.behalten_ueber_1_{grp.lower()}", float((s > 1).mean()))
+    gm = csv("group_metrics.csv")
+    for grp in ("G", "U"):
+        for y in (B, M):
+            r = gm.filter((pl.col("gruppe") == grp) & (pl.col("year") == y)).row(0, named=True)
+            put(k, f"tf3.textlaenge_{grp.lower()}_{y}", r["body_len_median"])
+            put(k, f"tf2.geschlossen_{grp.lower()}_{y}", r["closed_share"])
+
+    # TF2: Text statt Tags (AP10)
+    v = pl.read_csv(R / "classify" / "vergleich.csv").sort("macro_f1", descending=True)
+    best = v.row(0, named=True)
+    put(k, "tf2.text.gewinner", best["kandidat"])
+    for f in ("macro_f1", "ci_low", "ci_high", "accuracy", "n"):
+        put(k, f"tf2.text.{f}", best[f])
+    tg = csv("text_group_shares_adjusted.csv")
+    for y in (2021, B, 2023, M):
+        for lab_ in ("G", "U"):
+            r = tg.filter((pl.col("year") == y) & (pl.col("label") == lab_)).row(0, named=True)
+            put(k, f"tf2.text.anteil_{lab_.lower()}_{y}", r["share"])
+            put(k, f"tf2.text.anteil_{lab_.lower()}_{y}_korrigiert", r["share_adjusted"])
+
+    # TF3: Themen
+    th = pl.read_csv(R / "topics" / "themen_bertopic.csv").sort("diff")
+    put(k, "tf3.themen.anzahl", th.height)
+    put(k, "tf3.themen.bestaetigt", int(th["bestanden"].sum()))
+    for side, r in (("groesster_rueckgang", th.row(0, named=True)),
+                    ("groesster_zuwachs", th.row(-1, named=True))):  # fmt: skip
+        put(k, f"tf3.themen.{side}.code", r["code"])
+        put(k, f"tf3.themen.{side}.name", r["name"])
+        put(k, f"tf3.themen.{side}.pp", 100 * r["diff"])
+        put(k, f"tf3.themen.{side}.bestaetigt", bool(r["bestanden"]))
+
+    # Sichtbare Antwortende (AP14)
+    ay = csv("answerers_yearly.csv")
+    ag = csv("answerers_groups.csv").filter(pl.col("variante") == "runde2")
+
+    def av(metric, y):
+        return ay.filter((pl.col("metric") == metric) & (pl.col("year") == y))["value"].item()
+
+    for metric in ("answerers", "experts", "answerers_per_100q", "top_share_answers",
+                   "continuity"):  # fmt: skip
+        put(k, f"antwortende.{metric}_{B}", av(metric, B))
+        put(k, f"antwortende.{metric}_{M}", av(metric, M))
+        put(k, f"antwortende.{metric}_veraenderung_pct", pct_change(av(metric, M), av(metric, B)))
+
+    def gv(metric, grp, y, col="value"):
+        return ag.filter((pl.col("metric") == metric) & (pl.col("gruppe") == grp)
+                         & (pl.col("year") == y))[col].item()  # fmt: skip
+
+    for metric in ("answerers", "experts"):
+        for grp in ("G", "U"):
+            put(k, f"antwortende.{metric}_{grp.lower()}_index_{M}", gv(metric, grp, M, "index"))
+        put(k, f"antwortende.{metric}_abstand_{M}",
+            gv(metric, "U", M, "index") - gv(metric, "G", M, "index"))  # fmt: skip
+    rel = {g: (gv("answerers", g, M) / av("answerers", M))
+           / (gv("answerers", g, B) / av("answerers", B)) * 100 for g in ("G", "U")}  # fmt: skip
+    put(k, f"antwortende.anteil_an_a1_index_g_{M}", rel["G"])
+    put(k, f"antwortende.anteil_an_a1_index_u_{M}", rel["U"])
+    put(k, f"antwortende.anteil_an_a1_abstand_{M}", rel["U"] - rel["G"])
+    return k
+
+
+def report(k: dict) -> str:
+    def n(key, d=1, sign=False):
+        return fmt_num(get(k, key), d, sign)
+
+    def p(key, d=1):
+        return fmt_pct(get(k, key), d)
+
+    t1 = "tf1"
+    where = {"darunter": "unterhalb", "darüber": "oberhalb", "nein": "innerhalb"}
+
+    def pi(key):
+        return where[get(k, key)]
+
+    four = ("unbeantwortet", "antwort_24h", "akzeptiert", "wartezeit_median_h")
+    n_out = sum(get(k, f"{t1}.{x}.ausserhalb_pi_{M}") != "nein" for x in four)
+    same = all(
+        (get(k, f"{t1}.{x}.abweichung_trend_{M}_pct") > 0)
+        == (get(k, f"{t1}.{x}.abweichung_trend_{M}_pct_score_ge_1") > 0)
+        for x in four
+    )
+    out_txt = ("Alle vier weichen" if n_out == 4 else f"{n_out} von 4 weichen") + (
+        f" {M} außerhalb des Vorhersageintervalls vom Trend ab (F03, F04, T3); die Gegenprobe "
+        f"Score ≥ 1 zeigt {'dieselbe' if same else 'nicht überall dieselbe'} Richtung (F05)."
+    )
+    q23, q24 = pi(f"{t1}.fragen.ausserhalb_pi_2023"), pi(f"{t1}.fragen.ausserhalb_pi_{M}")
+    q_pi = f"jeweils {q23}" if q23 == q24 else f"{q23} bzw. {q24}"
+    variants = ("runde1", "kern", "pruef")
+    same_sign = all(get(k, f"tf2.gegenprobe_{v}.abstand_{M}") > 0 for v in variants)
+    kappas = [get(k, f"kodierung.{x}.kappa") for x in ("kappa_tags_runde2", "kappa_fragen")]
+    lines = [
+        "# Ergebnisse (Kurzfassung, AP13)",
+        "",
+        f"Erzeugt: {datetime.now():%d.%m.%Y %H:%M} aus `results/kennzahlen.json`. Beschreibend: "
+        "Veränderungen und Abweichungen vom Trend, keine Ursachen. Hauptvergleich "
+        f"{B} → {M}; 2025/2026 nur Bestätigung (kleine Fallzahlen).",
+        "",
+        "## Datenbasis",
+        "",
+        f"- {n('daten.fragen_gesamt', 0)} Fragen aus 19 Oktober-Monaten 2008–2026; Oktober "
+        f"{B}: {n(f'daten.fragen_{B}', 0)}, {M}: {n(f'daten.fragen_{M}', 0)}, 2026: "
+        f"{n('daten.fragen_2026', 0)}. Neue Fragetypen: {n('daten.neue_typen_2025', 0)} (2025), "
+        f"{n('daten.neue_typen_2026', 0)} (2026), getrennt berichtet (T9). Datenprüfung: "
+        "`results/checks.md`.",
+        "",
+        "## TF1 Umfang und Antwortverhalten",
+        "",
+        f"- **Fragen:** {B} → 2023 {n(f'{t1}.fragen.veraenderung_2023_pct', 1, True)} %, → {M} "
+        f"{n(f'{t1}.fragen.veraenderung_{M}_pct', 1, True)} %; Abweichung vom Trend 2015–2022 "
+        f"{n(f'{t1}.fragen.abweichung_trend_2023_pct', 1, True)} % (2023) bzw. "
+        f"{n(f'{t1}.fragen.abweichung_trend_{M}_pct', 1, True)} % ({M}), "
+        f"{q_pi} des Vorhersageintervalls (F01, F02, T2, T3).",
+        f"- **Antwortverhalten {B} → {M}:** unbeantwortet {p(f'{t1}.unbeantwortet.wert_{B}')} → "
+        f"{p(f'{t1}.unbeantwortet.wert_{M}')}; Antwort in 24 h "
+        f"{p(f'{t1}.antwort_24h.wert_{B}')} → {p(f'{t1}.antwort_24h.wert_{M}')}; akzeptierte "
+        f"Antwort {p(f'{t1}.akzeptiert.wert_{B}')} → {p(f'{t1}.akzeptiert.wert_{M}')}; Median "
+        f"der Wartezeit {n(f'{t1}.wartezeit_median_h.wert_{B}')} → "
+        f"{n(f'{t1}.wartezeit_median_h.wert_{M}')} h. " + out_txt,
+        f"- **Sichtbare Antwortende (A1):** {n(f'antwortende.answerers_{B}', 0)} → "
+        f"{n(f'antwortende.answerers_{M}', 0)} "
+        f"({n('antwortende.answerers_veraenderung_pct', 1, True)} %), erkennbare Expert:innen "
+        f"{n('antwortende.experts_veraenderung_pct', 1, True)} %; je 100 Fragen mehr "
+        f"Antwortende ({n(f'antwortende.answerers_per_100q_{B}')} → "
+        f"{n(f'antwortende.answerers_per_100q_{M}')}), Konzentration auf die aktivsten 10 % "
+        f"{p(f'antwortende.top_share_answers_{B}')} → {p(f'antwortende.top_share_answers_{M}')} "
+        "(F07, T10).",
+        "",
+        "## TF2 Grundlagen und Umgebung",
+        "",
+        f"- **Gruppen:** {n('tf2.tags_g', 0)} Grundlagen- und {n('tf2.tags_u', 0)} "
+        "Umgebungs-Tags, die beide Kodiermodelle gleich einordneten (κ = "
+        f"{n('kodierung.kappa_tags_runde2.kappa', 2)}, Kriterium 0,61 nicht erfüllt); ein "
+        f"drittes Modell bestätigte die Gruppen (κ = {n('kodierung.pruefung_kappa_tags.kappa', 2)}"
+        "); keine menschliche Prüfung (T4, T5).",
+        f"- **Index {M} ({B} = 100):** Grundlagen {n(f'tf2.index_g_{M}')}, Umgebung "
+        f"{n(f'tf2.index_u_{M}')}, Abstand **{n(f'tf2.abstand_{M}', 1, True)}** (2023: "
+        f"{n('tf2.abstand_2023', 1, True)}). Zufallsgruppen gleicher Größe erreichen das nur "
+        f"selten (Perzentil {n(f'tf2.perm_perzentil_{M}')}, p = {n(f'tf2.perm_p_{M}', 3)}); "
+        f"ohne einzelne Tags {n('tf2.weglassen_min', 1, True)} (ohne "
+        f"{get(k, 'tf2.weglassen_min_tag')}) bis {n('tf2.weglassen_max', 1, True)}; Placebo "
+        f"2019 → 2021 {n('tf2.placebo_abstand', 1, True)} (p = {n('tf2.placebo_p', 2)}) "
+        "(F08, F10, F13, T6).",
+        f"- **Gegenproben:** Runde 1 {n(f'tf2.gegenprobe_runde1.abstand_{M}', 1, True)}, Kern "
+        f"{n(f'tf2.gegenprobe_kern.abstand_{M}', 1, True)}, von der Prüfinstanz bestätigte "
+        f"Tags {n(f'tf2.gegenprobe_pruef.abstand_{M}', 1, True)} – Richtung "
+        + (
+            "in allen Varianten gleich (T6)."
+            if same_sign
+            else "nicht in allen Varianten gleich (T6)."
+        ),
+        f"- **Abweichung vom Trend {M}:** Grundlagen "
+        f"{n(f'tf2.abweichung_trend_g_{M}_pct', 1, True)} % ({pi(f'tf2.ausserhalb_pi_g_{M}')} "
+        f"des Intervalls), Umgebung {n(f'tf2.abweichung_trend_u_{M}_pct', 1, True)} % "
+        f"({pi(f'tf2.ausserhalb_pi_u_{M}')}). "
+        f"Behaltensquote je Tag (Median): G {n('tf2.behalten_median_g', 2)}, U "
+        f"{n('tf2.behalten_median_u', 2)} (F11, F12).",
+        f"- **Ohne Tags (Fragetexte, AP10):** Klassifikator {get(k, 'tf2.text.gewinner')} mit "
+        f"Macro-F1 {n('tf2.text.macro_f1', 2)} [{n('tf2.text.ci_low', 2)}; "
+        f"{n('tf2.text.ci_high', 2)}] gegen den Modellkonsens. Anteil Umgebung (korrigiert) "
+        f"{p(f'tf2.text.anteil_u_{B}_korrigiert', 0)} ({B}) → "
+        f"{p(f'tf2.text.anteil_u_{M}_korrigiert', 0)} ({M}) (F14, F15, T7).",
+        f"- **Antwortende je Gruppe (AP14), Index {M}:** Antwortende G "
+        f"{n(f'antwortende.answerers_g_index_{M}')}, U {n(f'antwortende.answerers_u_index_{M}')}"
+        f"; als Anteil an allen Antwortenden Abstand "
+        f"{n(f'antwortende.anteil_an_a1_abstand_{M}', 1, True)} (F23, T10).",
+        "",
+        "## TF3 Inhalte",
+        "",
+        f"- **Textlänge ohne Code (Median):** {n(f'{t1}.textlaenge_median.wert_{B}', 0)} → "
+        f"{n(f'{t1}.textlaenge_median.wert_{M}', 0)} Zeichen "
+        f"({n(f'{t1}.textlaenge_median.veraenderung_{M}_pct', 1, True)} %), "
+        f"{pi(f'{t1}.textlaenge_median.ausserhalb_pi_{M}')} des Vorhersageintervalls; in beiden "
+        f"Gruppen (G {n(f'tf3.textlaenge_g_{B}', 0)} → "
+        f"{n(f'tf3.textlaenge_g_{M}', 0)}, U {n(f'tf3.textlaenge_u_{B}', 0)} → "
+        f"{n(f'tf3.textlaenge_u_{M}', 0)}) (F17).",
+        f"- **KI-Tags:** Anteil {p(f'{t1}.ki_tag.wert_{B}', 1)} → {p(f'{t1}.ki_tag.wert_{M}', 1)}"
+        f" (2026: {p(f'{t1}.ki_tag.wert_2026', 1)}) (F18).",
+        f"- **Themen:** nur {n('tf3.themen.bestaetigt', 0)} von {n('tf3.themen.anzahl', 0)} "
+        "Themen von beiden Prüfmodellen bestätigt → nur als Hinweis. Größter Zuwachs "
+        f"{get(k, 'tf3.themen.groesster_zuwachs.code')} "
+        f"({n('tf3.themen.groesster_zuwachs.pp', 1, True)} Pp.), größter Rückgang "
+        f"{get(k, 'tf3.themen.groesster_rueckgang.code')} "
+        f"({n('tf3.themen.groesster_rueckgang.pp', 1, True)} Pp.), beide nicht bestätigt "
+        "(F19, F20, T8).",
+        "",
+        "## Grenzen, die bei jeder Aussage mitgelten",
+        "",
+        "- Alle Einordnungen (Tags, Fragen, Themen) stammen von lokalen Sprachmodellen; keine "
+        f"Person hat sie geprüft (D30). Die Kodiermodelle stimmten nur gering bis mäßig überein "
+        f"(κ {fmt_num(min(kappas), 2)}–{fmt_num(max(kappas), 2)}); ein drittes Modell bestätigte "
+        "den Konsens (T4).",
+        "- Score, Schließung und `answer_count` sind heutige Werte; Antwortkennzahlen nutzen "
+        "deshalb nur das 7-Tage-Fenster. 2025/2026 haben kleine Fallzahlen.",
+        "- Ein Oktober je Jahr; keine Vergleichsplattform. Literaturabgleich in "
+        "`results/checks.md`.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def main() -> None:
+    k = collect()
+    (R / "kennzahlen.json").write_text(json.dumps(k, indent=2, ensure_ascii=False) + "\n",
+                                       encoding="utf-8")  # fmt: skip
+    text = report(k)
+    (R / "ergebnisse.md").write_text(text, encoding="utf-8")
+    print(text)
+
+
+if __name__ == "__main__":
+    main()

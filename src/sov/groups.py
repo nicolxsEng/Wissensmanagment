@@ -53,6 +53,30 @@ def group_shares(
     )
 
 
+def group_question_metrics(q: pl.DataFrame, groups: Mapping[str, Sequence[str]]) -> pl.DataFrame:
+    """Kennzahlen der Fragen je Gruppe und Jahr (F16, F17): Anzahl, Textlänge ohne Code (Median,
+    Quartile wie K8) und Anteil geschlossener Fragen. Fragen beider Gruppen zählen in beiden."""
+    parts = []
+    for g, tags in groups.items():
+        parts.append(
+            q.filter(has_any(tags))
+            .group_by("year")
+            .agg(
+                n=pl.len(),
+                body_len_median=pl.col("body_len_nocode").median(),
+                body_len_q25=pl.col("body_len_nocode").quantile(0.25, "linear"),
+                body_len_q75=pl.col("body_len_nocode").quantile(0.75, "linear"),
+                closed_share=pl.col("is_closed").mean(),
+            )
+            .with_columns(gruppe=pl.lit(g))
+        )
+    return (
+        pl.concat(parts)
+        .select("year", "gruppe", pl.exclude("year", "gruppe"))
+        .sort("gruppe", "year")
+    )
+
+
 def distance(shares: pl.DataFrame, year: int, a: str = "U", b: str = "G") -> float:
     """Index a − Index b in einem Jahr."""
     idx = dict(

@@ -10,8 +10,9 @@ Gruppenvarianten (D25, D26):
           data/processed/groups_pruef.json aus `scripts/17_pruefung.py`, falls vorhanden)
 Populationen: klassisch (Hauptauswertung), score_ge_1; Zählweise: beide (D07), nur_eine.
 
-Ausgaben (data/processed/): group_index.csv, permutation.csv, permutation_draws.parquet,
-leave_one_out.csv, placebo.csv, tag_shift.csv, its_groups.csv; Bericht results/groups.md
+Ausgaben (data/processed/): group_index.csv, group_metrics.csv, permutation.csv,
+permutation_draws.parquet, leave_one_out.csv, placebo.csv, tag_shift.csv, its_groups.csv;
+Bericht results/groups.md
 """
 
 import json
@@ -24,6 +25,7 @@ from sov import config
 from sov.groups import (
     TagMatrix,
     distance,
+    group_question_metrics,
     group_shares,
     index_distance,
     leave_one_out,
@@ -64,7 +66,8 @@ def main() -> None:
     t0 = time.perf_counter()
     variants = load_variants()
     cand = pl.read_csv(P / "tag_wiki.csv")["tag"].to_list()
-    q = load_questions(["year", "tags", "is_classic", "score"]).filter("is_classic")
+    cols = ["year", "tags", "is_classic", "score", "body_len_nocode", "is_closed"]
+    q = load_questions(cols).filter("is_classic")
     pops = {"klassisch": q, "score_ge_1": q.filter(pl.col("score") >= 1)}
 
     # 1. Anteile und Index
@@ -90,6 +93,8 @@ def main() -> None:
         "index",
     )
     gi.write_csv(P / "group_index.csv")
+    # Kennzahlen der Fragen je Gruppe (Hauptauswertung): Textlänge (F17), Schließung (F16)
+    group_question_metrics(q, variants["runde2"]).write_csv(P / "group_metrics.csv")
 
     # 2.–4. Permutation, Weglassen, Placebo (klassisch, beide)
     tm = TagMatrix(q, cand, [PB, PC, BASE, *config.POST_YEARS])

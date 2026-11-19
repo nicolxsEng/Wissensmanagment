@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Übereinstimmung der Einordnungen (Cohens $\kappa$)}
+\label{tab:t4}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lrlrl}
+\toprule
+Vergleich & n & $\kappa$ [95-\%-KI] & Übereinstimmung & $\kappa$ $\geq$ 0,61 \\
+\midrule
+Tags Runde 1 (Prompt v1): qwen3.5:9b $\leftrightarrow$ phi4:14b & 269 & 0,37 [0,28; 0,45] & 58 \% & nicht erfüllt \\
+Tags Runde 2 (Hauptauswertung): qwen3.5:9b $\leftrightarrow$ phi4:14b & 269 & 0,22 [0,11; 0,33] & 66 \% & nicht erfüllt \\
+Fragen (600): qwen3.5:9b $\leftrightarrow$ phi4:14b & 599 & 0,55 [0,49; 0,61] & 76 \% & nicht erfüllt \\
+Prüfung Tags (40, D29/D30): ministral-3:14b $\leftrightarrow$ Konsens & 40 & 0,85 [0,67; 1,00] & 92 \% & erfüllt \\
+Prüfung Fragen (100, D29/D30): ministral-3:14b $\leftrightarrow$ Konsens & 100 & 0,82 [0,70; 0,93] & 91 \% & erfüllt \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\footnotesize Alle Einordnungen durch lokale Sprachmodelle; keine menschliche Prüfung (D30). Prüfung: Kriterien vorab festgelegt (D29), Tags zusätzlich je Gruppe $\geq$ 80 \% gleich (G 88 \%, U 100 \%). Bootstrap-KI mit 2.000 Ziehungen.
+\end{table}

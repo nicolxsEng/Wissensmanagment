@@ -147,7 +147,8 @@ def save_fig(fig: Figure, name: str) -> list[str]:
     paths = []
     for ext in ("pdf", "png"):
         p = config.FIGURES_DIR / f"{name}.{ext}"
-        fig.savefig(p)
+        # ohne Erstelldatum, damit ein erneuter Lauf ohne inhaltliche Änderung identisch ist
+        fig.savefig(p, metadata={"CreationDate": None} if ext == "pdf" else None)
         paths.append(str(p))
     plt.close(fig)
     return paths

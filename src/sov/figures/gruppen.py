@@ -405,3 +405,28 @@ def make_f23() -> list[str]:
     axes[0].set_ylabel(f"Index ({config.BASE_YEAR} = 100, Log-Skala)")
     fig.tight_layout(w_pad=2)
     return save_fig(fig, "F23_antwortende_gruppen")
+
+
+def make_f16() -> list[str]:
+    """Anteil heute geschlossener Fragen je Gruppe 2015–2026 (optional; group_metrics.csv)."""
+    apply_style()
+    gm = pl.read_csv(P / "group_metrics.csv").filter(pl.col("year") >= config.TREND_START)
+    fig, ax = plt.subplots(figsize=FULL)
+    for g in ("G", "U"):
+        s = gm.filter(pl.col("gruppe") == g).sort("year")
+        plot_observed(ax, s["year"].to_list(), (s["closed_share"] * 100).to_list(),
+                      GROUP_COLOR[g])  # fmt: skip
+        r = s.filter(pl.col("year") == 2017).row(0, named=True)
+        ax.annotate(GROUP_NAME[g], (2017, r["closed_share"] * 100), xytext=(0, 5),
+                    textcoords="offset points", ha="center", va="bottom", fontsize=7.5,
+                    color=GROUP_COLOR[g])  # fmt: skip
+    n26 = gm.filter((pl.col("year") == 2026) & (pl.col("gruppe") == "U"))["n"].item()
+    ax.annotate(f"2026: nur {n26} Umgebungsfragen", (2026, 1), ha="right", va="bottom",
+                fontsize=6.5, color=COLORS["ink2"])  # fmt: skip
+    ax.set_ylim(0, None)
+    pct_axis(ax)
+    ax.set_ylabel("Heute geschlossene Fragen")
+    year_axis(ax, config.TREND_START, 2026, 1)
+    add_chatgpt_marker(ax)
+    fig.tight_layout()
+    return save_fig(fig, "F16_geschlossen_gruppen")

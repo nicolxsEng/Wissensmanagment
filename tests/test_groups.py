@@ -144,3 +144,24 @@ def test_reproduces_projektstand():
     idx = {(r["gruppe"], r["year"]): r["index"] for r in s.to_dicts()}
     assert round(idx[("G", 2024)], 1) == 52.5
     assert round(idx[("U", 2024)], 1) == 129.1
+
+
+def test_group_question_metrics():
+    from sov.groups import group_question_metrics
+
+    q = pl.DataFrame(
+        {
+            "year": [2022, 2022, 2022, 2022, 2024],
+            "tags": [["a"], ["a", "b"], ["b"], ["x"], ["b"]],
+            "body_len_nocode": [100, 300, 500, 999, 50],
+            "is_closed": [False, True, True, True, False],
+        }
+    )
+    m = group_question_metrics(q, {"G": ["a"], "U": ["b"]})
+    g22 = m.filter((pl.col("gruppe") == "G") & (pl.col("year") == 2022)).row(0, named=True)
+    assert g22["n"] == 2 and g22["body_len_median"] == 200  # Median von 100 und 300
+    assert g22["closed_share"] == 0.5
+    u22 = m.filter((pl.col("gruppe") == "U") & (pl.col("year") == 2022)).row(0, named=True)
+    assert u22["n"] == 2 and u22["body_len_median"] == 400 and u22["closed_share"] == 1.0
+    assert u22["body_len_q25"] == 350  # lineare Interpolation wie in metrics.py
+    assert m.filter(pl.col("year") == 2024).height == 1  # G 2024 ohne Fragen: keine Zeile

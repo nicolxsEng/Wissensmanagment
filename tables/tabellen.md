@@ -1,0 +1,195 @@
+# Tabellen (AP13)
+
+Erzeugt mit `scripts/13_tables.py`. Je Tabelle liegen in `tables/` CSV (ungerundet), Markdown und LaTeX (booktabs).
+
+**T1** Kennzahlen K1–K9 je Oktober 2008–2026
+
+| Jahr | K1 Fragen | neue Typen | K2 Antw./Frage | K3 unbeantw. | K4 Std. | K5 in 24 h | K6 akzept. | K8 Zeichen | K9 KI-Tag |
+|---|---|---|---|---|---|---|---|---|---|
+| 2008 | 14.572 | 0 | 3,35 | 3,8 % | 0,1 | 93,3 % | 67,5 % | 422 | 0,0 % |
+| 2009 | 36.316 | 0 | 2,24 | 6,1 % | 0,2 | 89,6 % | 66,9 % | 408 | 0,0 % |
+| 2010 | 63.754 | 0 | 1,79 | 9,7 % | 0,2 | 85,6 % | 64,7 % | 399 | 0,0 % |
+| 2011 | 101.000 | 0 | 1,59 | 11,1 % | 0,3 | 83,6 % | 64,6 % | 416 | 0,0 % |
+| 2012 | 149.906 | 0 | 1,47 | 13,8 % | 0,3 | 80,5 % | 58,8 % | 427 | 0,0 % |
+| 2013 | 183.847 | 0 | 1,37 | 15,6 % | 0,3 | 78,7 % | 52,6 % | 418 | 0,0 % |
+| 2014 | 172.630 | 0 | 1,21 | 19,1 % | 0,4 | 74,5 % | 50,2 % | 426 | 0,0 % |
+| 2015 | 186.030 | 0 | 1,18 | 20,6 % | 0,5 | 72,8 % | 46,9 % | 418 | 0,0 % |
+| 2016 | 175.227 | 0 | 1,13 | 22,4 % | 0,5 | 70,8 % | 44,8 % | 418 | 0,0 % |
+| 2017 | 169.633 | 0 | 1,10 | 22,9 % | 0,6 | 70,1 % | 44,1 % | 422 | 0,0 % |
+| 2018 | 160.371 | 0 | 1,09 | 23,6 % | 0,6 | 69,5 % | 43,6 % | 425 | 0,0 % |
+| 2019 | 152.587 | 0 | 1,06 | 24,4 % | 0,7 | 68,2 % | 42,3 % | 438 | 0,0 % |
+| 2020 | 141.748 | 0 | 1,02 | 24,5 % | 0,7 | 67,9 % | 43,3 % | 427 | 0,0 % |
+| 2021 | 118.763 | 0 | 0,98 | 26,3 % | 0,8 | 65,9 % | 40,4 % | 422 | 0,1 % |
+| 2022 | 105.739 | 0 | 0,95 | 27,5 % | 0,9 | 64,4 % | 38,0 % | 426 | 0,1 % |
+| 2023 | 52.333 | 0 | 0,85 | 32,0 % | 1,8 | 57,8 % | 33,6 % | 511 | 0,6 % |
+| 2024 | 23.161 | 0 | 0,87 | 32,0 % | 2,6 | 55,8 % | 33,0 % | 589 | 0,7 % |
+| 2025 | 5.262 | 41 | 0,77 | 41,8 % | 2,9 | 47,2 % | 28,8 % | 658 | 1,7 % |
+| 2026 | 949 | 67 | 0,98 | 31,6 % | 1,7 | 59,3 % | 30,0 % | 706 | 1,8 % |
+
+*K1: alle Fragen, davon neue Fragetypen; K2–K9: klassische Fragen, Antworten nur im 7-Tage-Fenster (plan.md 5.2). K2 Antworten je Frage (Mittel), K3 ohne Antwort, K4 Stunden bis zur ersten Antwort (Median der beantworteten), K5 Antwort innerhalb 24 h, K6 akzeptierte Antwort, K8 Zeichen ohne Code (Median), K9 mit KI-Tag. 2025/2026 nur Bestätigung (kleine Fallzahlen).*
+
+
+**T2** Veränderung 2022 → 2024/2025/2026 (klassische Fragen)
+
+| Kennzahl | 2022 | 2024 | Δ 2024 | h 2024 | 2025 | Δ 2025 | h 2025 | 2026 | Δ 2026 | h 2026 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| K1 Fragen | 105.739 | 23.161 | −78,1 % | – | 5.221 | −95,1 % | – | 882 | −99,2 % | – |
+| K2 Antworten je Frage (Mittel) | 0,95 | 0,87 | −8,2 % | – | 0,77 | −18,4 % | – | 0,98 | +3,6 % | – |
+| K3 Unbeantwortet | 27,5 % | 32,0 % | +16,7 % | +0,10 | 41,8 % | +52,2 % | +0,30 | 31,6 % | +15,2 % | +0,09 |
+| K4 Std. bis zur ersten Antwort (Median) | 0,9 | 2,6 | +192,3 % | – | 2,9 | +229,0 % | – | 1,7 | +97,4 % | – |
+| K5 Antwort in 24 h | 64,4 % | 55,8 % | −13,3 % | −0,18 | 47,2 % | −26,7 % | −0,35 | 59,3 % | −7,9 % | −0,11 |
+| K6 Akzeptierte Antwort | 38,0 % | 33,0 % | −13,2 % | −0,11 | 28,8 % | −24,3 % | −0,20 | 30,0 % | −21,0 % | −0,17 |
+| K8 Textlänge ohne Code (Median) | 426 | 589 | +38,3 % | – | 658 | +54,5 % | – | 706 | +65,7 % | – |
+| K9 Mit KI-Tag | 0,1 % | 0,7 % | +829,8 % | +0,11 | 1,7 % | +2.073,5 % | +0,20 | 1,8 % | +2.239,2 % | +0,21 |
+
+*Δ = Veränderung in %; h = Cohens h (nur Anteile). 2025/2026 nur Bestätigung.*
+
+
+**T3** Unterbrochene Zeitreihe: Abweichung vom Trend 2015–2022 und segmentierte Regression
+
+| Kennzahl | Skala | Abweichung 2023 | Abweichung 2024 | Niveau 2023 (β2) | Steigung (β3) |
+|---|---|---|---|---|---|
+| K1 Fragen | log | −50,2 % ▼ | −76,2 % ▼ | 0,65 [0,40; 1,04] | 0,27 [0,22; 0,33] |
+| K2 Antworten je Frage (Mittel) | log | −8,7 % ▼ | −3,6 % | 0,89 [0,77; 1,03] | 1,06 [1,00; 1,13] |
+| K3 Unbeantwortet | logit | +13,7 % ▲ | +10,1 % ▲ | 1,26 [0,89; 1,77] | 0,99 [0,86; 1,14] |
+| K4 Std. bis zur ersten Antwort (Median) | log | +93,6 % ▲ | +151,0 % ▲ | 2,35 [1,56; 3,55] | 0,92 [0,77; 1,09] |
+| K5 Antwort in 24 h | logit | −9,3 % ▼ | −10,7 % ▼ | 0,72 [0,50; 1,02] | 1,04 [0,89; 1,20] |
+| K6 Akzeptierte Antwort | logit | −12,2 % ▼ | −11,5 % ▼ | 0,82 [0,71; 0,94] | 0,97 [0,92; 1,03] |
+| K8 Textlänge ohne Code (Median) | log | +18,8 % ▲ | +36,5 % ▲ | 1,21 [1,15; 1,27] | 1,11 [1,09; 1,13] |
+
+*Abweichung = beobachtet / fortgeschrieben − 1; ▼/▲ außerhalb des 95-%-Vorhersageintervalls. β2, β3 als Faktor (Log-Skala) bzw. Odds Ratio (Logit-Skala) mit 95-%-KI; nur 12 Punkte, Autokorrelation nicht modelliert, daher beschreibend.*
+
+
+**T4** Übereinstimmung der Einordnungen (Cohens κ)
+
+| Vergleich | n | κ [95-%-KI] | Übereinstimmung | κ ≥ 0,61 |
+|---|---|---|---|---|
+| Tags Runde 1 (Prompt v1): qwen3.5:9b ↔ phi4:14b | 269 | 0,37 [0,28; 0,45] | 58 % | nicht erfüllt |
+| Tags Runde 2 (Hauptauswertung): qwen3.5:9b ↔ phi4:14b | 269 | 0,22 [0,11; 0,33] | 66 % | nicht erfüllt |
+| Fragen (600): qwen3.5:9b ↔ phi4:14b | 599 | 0,55 [0,49; 0,61] | 76 % | nicht erfüllt |
+| Prüfung Tags (40, D29/D30): ministral-3:14b ↔ Konsens | 40 | 0,85 [0,67; 1,00] | 92 % | erfüllt |
+| Prüfung Fragen (100, D29/D30): ministral-3:14b ↔ Konsens | 100 | 0,82 [0,70; 0,93] | 91 % | erfüllt |
+
+*Alle Einordnungen durch lokale Sprachmodelle; keine menschliche Prüfung (D30). Prüfung: Kriterien vorab festgelegt (D29), Tags zusätzlich je Gruppe ≥ 80 % gleich (G 88 %, U 100 %). Bootstrap-KI mit 2.000 Ziehungen.*
+
+**T4a** Kreuztabelle Tags, Runde 2: Zeilen qwen3.5:9b, Spalten phi4:14b
+
+| Qwen \ Phi-4 | G | U | K |
+|---|---|---|---|
+| G | 155 | 26 | 40 |
+| U | 0 | 14 | 4 |
+| K | 20 | 1 | 9 |
+
+*G = Grundlagen, U = Umgebung, K = keine eindeutige Zuordnung, S = Sonstige.*
+
+**T4b** Kreuztabelle Fragen (600): Zeilen qwen3.5:9b, Spalten phi4:14b
+
+| Qwen \ Phi-4 | G | U | S |
+|---|---|---|---|
+| G | 272 | 64 | 8 |
+| U | 51 | 168 | 0 |
+| S | 12 | 8 | 16 |
+
+*G = Grundlagen, U = Umgebung, K = keine eindeutige Zuordnung, S = Sonstige.*
+
+
+**T5** Gruppen der Hauptauswertung (Tags, die beide Modelle gleich einordneten)
+
+| Gruppe | Tags | Liste |
+|---|---|---|
+| Umgebung | 14 | .net-6.0, amazon-web-services, android-studio, azure, docker, docker-compose, google-cloud-platform, heroku, jenkins, macos, pip, ubuntu, windows, xcode |
+| Grundlagen | 155 | airflow, ajax, algorithm, android-jetpack-compose, angular, apache-spark, apache-spark-sql, arrays, asp.net-core, asp.net-mvc, assembly, async-await, asynchronous, axios, bash, beautifulsoup, blazor, bootstrap-5, button, class, css, csv, curl, cypress, data-structures, dataframe, date, datetime, deep-learning, dictionary, discord, discord.js, discord.py, django, django-models, django-rest-framework, django-views, dplyr, email, entity-framework-core, error-handling, excel, excel-formula, exception, expo, express, fastapi, file, filter, firebase-authentication, flask, flutter, for-loop, forms, frontend, function, generics, ggplot2, gitlab, google-apps-script, google-sheets-formula, graph, graphql, group-by, hibernate, html, http, if-statement, image, indexing, input, jestjs, join, jpa, jquery, json, jwt, keras, lambda, linq, list, logging, loops, machine-learning, material-ui, matplotlib, matrix, maui, mongoose, multithreading, nestjs, network-programming, next.js, numpy, nuxt.js, object, oop, opencv, optimization, pandas, parsing, plot, plotly, pointers, pyspark, python-requests, pytorch, qt, random, react-hooks, react-native, react-redux, react-router, reactjs, recursion, redux, regex, rest, ruby-on-rails, rxjs, scikit-learn, selenium-webdriver, shell, shiny, sockets, sorting, split, spring-data-jpa, sql, sqlalchemy, sqlite, string, svg, swiftui, t-sql, tailwind-css, tensorflow, testing, tkinter, unit-testing, unity-game-engine, user-interface, validation, variables, vba, vite, vuejs2, vuejs3, web-scraping, websocket, while-loop, winforms, xaml, xpath, yaml |
+
+*Runde 2 (Prompt v3, D25/D26); Synonyme zusammengeführt (D15).*
+
+
+**T6** Gruppenvergleich: Index (2022 = 100), Abstand Umgebung − Grundlagen, Gegenproben
+
+| Variante | Tags G/U | Index G 2024 | Index U 2024 | Abstand 2023 | Abstand 2024 | Perzentil (p) | Spanne Weglassen | Placebo 2019→2021 (p) |
+|---|---|---|---|---|---|---|---|---|
+| Runde 2 (Hauptauswertung) | 155/14 | 83,7 | 128,2 | +29,2 | +44,4 | 99,6 (0,004) | +27,3 bis +53,6 | +3,1 (0,51) |
+| Runde 1 | 63/28 | 63,2 | 122,7 | +42,0 | +59,5 | 100,0 (0,000) | +56,9 bis +62,2 | −9,1 (0,80) |
+| Kern beider Runden | 59/12 | 62,6 | 117,8 | +38,4 | +55,1 | 99,8 (0,002) | +50,0 bis +61,6 | −1,3 (0,57) |
+| von der Prüfinstanz bestätigt | 147/14 | 83,5 | 128,2 | +29,5 | +44,7 | 99,7 (0,003) | +27,6 bis +53,9 | +3,2 (0,50) |
+
+*Klassische Fragen; eine Frage zählt zu jeder Gruppe, von der sie einen Tag trägt. Perzentil/p: Permutationstest mit 10.000 Zufallsgruppen gleicher Größe aus den 269 Kandidaten-Tags (einseitig). Spanne Weglassen: Abstand 2024 ohne jeweils einen Tag. Placebo: dieselbe Rechnung für 2019 → 2021.*
+
+
+**T7** Vergleich der Klassifikationsverfahren auf der gesperrten Testmenge
+
+| Verfahren | Macro-F1 [95-%-KI] | Genauigkeit | F1 G | F1 U | F1 S | Testfragen |
+|---|---|---|---|---|---|---|
+| SetFit (Gewinner) | 0,76 [0,56; 0,94] | 88 % | 0,91 | 0,87 | 0,50 | 121 |
+| TF-IDF + log. Regression | 0,58 [0,53; 0,61] | 86 % | 0,89 | 0,84 | 0,00 | 121 |
+| Zero-Shot (DeBERTa-v3-large) | 0,51 [0,22; 0,59] | 44 % | 0,08 | 0,58 | 0,86 | 121 |
+
+*Referenz: Konsens der beiden Modelle; Kriterium Macro-F1 ≥ 0,70. Jeder Kandidat einmal auf der Testmenge ausgewertet (Sperrdatei). Nur 3 S-Testfragen, daher breites Intervall.*
+
+
+**T8** Themen der Fragetitel (BERTopic), sortiert nach Veränderung des Anteils
+
+| Code | Name (Sprachmodell) | Beispiel (Frage-ID) | 2015–2022 | 2023–2026 | Δ Pp. | Prüfung A/B | bestätigt |
+|---|---|---|---|---|---|---|---|
+| T05 | C++ compilation and linking errors | C++/SDL "initial value of reference to a non… (52779227) | 4,5 % | 8,5 % | +4,0 | 0/4 | nein |
+| T15 | Asynchronous concurrency patterns | How should I persist frequently updated in-m… (80010134) | 3,0 % | 5,5 % | +2,5 | 1/3 | nein |
+| T20 | Real-time messaging and reconnection | Listen to mqtt messages for x minutes (64462761) | 2,1 % | 3,3 % | +1,2 | 1/1 | nein |
+| T14 | Android Studio build errors | Intellij Idea error while importing projet f… (58461940) | 3,6 % | 4,8 % | +1,1 | 1/1 | nein |
+| T02 | Azure DevOps CI/CD pipelines | CI / CD Salesforce - Bitbucket ENVIRONMENT v… (79059230) | 5,8 % | 6,9 % | +1,1 | 1/2 | nein |
+| T03 | Python import and attribute errors | Python NameError: (52618663) | 5,4 % | 6,3 % | +0,9 | 0/0 | nein |
+| T10 | OAuth2 API authentication | Requests keeps returning 403 status, even wh… (69758799) | 4,9 % | 5,6 % | +0,7 | 1/1 | nein |
+| T23 | Unicode encoding and text display | How to display badly decoded Unicode charact… (58637813) | 1,3 % | 2,0 % | +0,6 | 2/2 | nein |
+| T21 | Plot customization and formatting | Add more deciamals to matplotlib chart? (58579265) | 1,9 % | 2,4 % | +0,5 | 5/8 | nein |
+| T29 | Angle and coordinate calculation | how can I find the x, y from a rotated degree (73922517) | 0,7 % | 0,9 % | +0,2 | 6/5 | nein |
+| T26 | Enum identifiers and hashing | How to avoid duplicate enum value from other… (40125873) | 0,4 % | 0,6 % | +0,2 | 0/0 | nein |
+| T22 | File upload implementation | How to upload picture into a database with a… (40343671) | 2,3 % | 2,5 % | +0,1 | 2/3 | nein |
+| T06 | iOS app development | Failed to build iOS app Error output from Xc… (73991801) | 5,6 % | 5,7 % | +0,1 | 5/3 | nein |
+| T08 | CSS layout and positioning | An element with position set to fixed in CSS… (79052599) | 5,0 % | 5,1 % | +0,1 | 7/5 | nein |
+| T27 | Java logging configuration | Is the configuration in the log4j2.xml file … (69481664) | 0,6 % | 0,6 % | +0,1 | 1/1 | nein |
+| T17 | TypeScript and Java generics | Preserve type when getting nested property v… (77213436) | 2,9 % | 2,9 % | −0,1 | 0/0 | nein |
+| T28 | WooCommerce product data retrieval | How to get products name insade all arrray? (74123320) | 0,7 % | 0,6 % | −0,1 | 0/1 | nein |
+| T30 | Email sending with SMTP | Send email with Visual Studio 2010 c# and ex… (64388638) | 0,5 % | 0,4 % | −0,1 | 1/2 | nein |
+| T11 | Hibernate database exceptions | hibernate doesn't build query correctly (52905759) | 4,6 % | 4,5 % | −0,1 | 0/0 | nein |
+| T18 | Date and time formatting | Wrong date and time showed (73954195) | 2,2 % | 2,0 % | −0,2 | 2/4 | nein |
+| T24 | Ruby on Rails development | Ruby on rails: Model Form (46945156) | 1,1 % | 0,7 % | −0,4 | 9/9 | ja |
+| T25 | URL path manipulation | How to remove Page URL from routing path in … (64272633) | 1,6 % | 1,1 % | −0,5 | 3/3 | nein |
+| T12 | MongoDB aggregation queries | Distinct values with geoQuery works in Mongo… (46761652) | 3,1 % | 2,5 % | −0,6 | 2/1 | nein |
+| T19 | Laravel framework errors | Laravel 5 variable not being recognised (40202298) | 2,5 % | 1,8 % | −0,7 | 3/2 | nein |
+| T16 | Button click event handling | How do I get the next button to be disabled … (74017056) | 4,0 % | 3,1 % | −0,9 | 0/1 | nein |
+| T07 | String pattern extraction and replacement | Split and capture text ending with brackets … (80011025) | 5,4 % | 4,0 % | −1,4 | 1/1 | nein |
+| T01 | React component and state issues | ReactJS error when passing a function as a p… (64218295) | 6,8 % | 5,3 % | −1,5 | 2/2 | nein |
+| T13 | JSON parsing and manipulation | Error while parsing JSON string using JQuery (33156225) | 3,4 % | 1,7 % | −1,6 | 0/1 | nein |
+| T09 | Pandas DataFrame column manipulation | How can I group by two columns interchangeab… (64605551) | 6,2 % | 4,1 % | −2,1 | 0/2 | nein |
+| T04 | Array iteration and indexing | Properly iterating values inside of a for lo… (74181089) | 8,1 % | 4,6 % | −3,4 | 4/3 | nein |
+
+*Je Jahr 882 Titel 2015–2026. Prüfung: passende Titel von 10 zufälligen je Modell (A = Qwen3.5-9B, B = Phi-4); bestätigt, wenn beide ≥ 8. Nur 1 von 30 bestätigt → nur als Hinweis (D28). Link: https://stackoverflow.com/q/<ID>.*
+
+
+**T9** Neue Fragetypen (advice, best-practices) ab Oktober 2025 und klassische Fragen
+
+| Jahr | Typ | Fragen | Score 0 | Antworten je Frage | unbeantwortet | akzeptiert | geschlossen | Textlänge |
+|---|---|---|---|---|---|---|---|---|
+| 2025 | advice | 23 | 74 % | 2,43 | 30 % | 0 % | 4 % | 603 |
+| 2025 | best-practices | 18 | 89 % | 3,61 | 0 % | 6 % | 0 % | 624 |
+| 2025 | klassisch | 5.221 | 45 % | 0,77 | 42 % | 29 % | 7 % | 658 |
+| 2026 | advice | 32 | 12 % | 0,97 | 50 % | 19 % | 34 % | 876 |
+| 2026 | best-practices | 35 | 17 % | 1,60 | 26 % | 43 % | 23 % | 968 |
+| 2026 | klassisch | 882 | 17 % | 0,98 | 32 % | 30 % | 27 % | 706 |
+
+*Antworten im 7-Tage-Fenster; Score und Schließung heutige Werte. Kleine Fallzahlen.*
+
+
+**T10** Sichtbare Antwortende (Antworten im 7-Tage-Fenster auf klassische Fragen)
+
+| Kennzahl | 2015 | 2022 | 2024 | 2026 | Δ 2022→2024 |
+|---|---|---|---|---|---|
+| A1 Sichtbare Antwortende | 54.685 | 30.538 | 8.623 | 468 | −71,8 % |
+| Antwortende je 100 Fragen | 29,4 | 28,9 | 37,2 | 53,1 | +28,9 % |
+| A3 Erkennbare Expert:innen (≥ 3 Antworten) | 15.373 | 6.695 | 1.434 | 71 | −78,6 % |
+| A4 Anteil der Antworten der aktivsten 10 % | 57,9 % | 58,0 % | 49,4 % | 38,9 % | −14,8 % |
+| A5 Kontinuität (auch im Vorjahr aktiv) | 18,5 % | 16,8 % | 23,1 % | 31,6 % | +37,9 % |
+| A2 Antwortende, Grundlagen | 30.338 | 19.137 | 4.626 | 237 | −75,8 % |
+| A2 Antwortende, Umgebung | 4.648 | 3.062 | 924 | 29 | −69,8 % |
+| A3 Expert:innen, Grundlagen | 7.806 | 4.057 | 759 | 25 | −81,3 % |
+| A3 Expert:innen, Umgebung | 453 | 296 | 89 | 0 | −69,9 % |
+
+*Konten, nicht Personen; Antworten ohne Konto nicht gezählt (D17). Gruppen: Hauptauswertung. 2026 nur Bestätigung.*

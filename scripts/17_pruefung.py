@@ -20,18 +20,17 @@ import polars as pl
 from sov import config
 from sov.agreement import kappa_ci, landis_koch
 from sov.coding import read_sheet
-from sov.pruefung import compare, questions_confirmed, stratified_tags, tags_confirmed
+from sov.pruefung import (
+    compare,
+    question_sample,
+    questions_confirmed,
+    stratified_tags,
+    tags_confirmed,
+)
 
 P = config.PROCESSED_DIR
 K = config.LLM_CHECKER
 CODERS = list(config.LLM_CODERS)
-
-
-def question_codes() -> list[str]:
-    """Ziehung aus D29 (Seed + 60 auf den nach Code sortierten Konsensfragen)."""
-    lab = pl.read_csv(config.CODING_DIR / "questions" / "labels_600.csv").sort("code")
-    s = lab.sample(min(config.PRUEF_FRAGEN_N, lab.height), seed=config.SEED + 60, shuffle=True)
-    return s["code"].to_list()
 
 
 def labels(path, idcol: str) -> dict[str, str | None]:
@@ -145,7 +144,7 @@ def main() -> None:
         .iter_rows()
     )
     chk_q = labels(config.CODING_DIR / "questions" / f"llm_fragen_{K}.csv", "code")
-    codes = [c for c in question_codes() if chk_q.get(c)]
+    codes = [c for c in question_sample() if chk_q.get(c)]
     n_bad = config.PRUEF_FRAGEN_N - len(codes)
     res_q = compare([chk_q[c] for c in codes], [ref_q[c] for c in codes], qcats)
     ok_q = questions_confirmed(res_q)

@@ -8,6 +8,7 @@ Verglichen wird danach mit dem Konsens der beiden Modelle (Referenz der Gruppen 
 import math
 
 import numpy as np
+import polars as pl
 
 from sov import config
 from sov.agreement import kappa_ci
@@ -58,3 +59,10 @@ def tags_confirmed(res: dict, groups: tuple[str, ...] = ("G", "U")) -> bool:
 def questions_confirmed(res: dict) -> bool:
     """D29: κ Prüfinstanz–Konsens ≥ KAPPA_MIN."""
     return res["kappa"] >= config.KAPPA_MIN
+
+
+def question_sample() -> list[str]:
+    """Ziehung aus D29: PRUEF_FRAGEN_N Konsensfragen (Seed + 60, nach Code sortiert)."""
+    lab = pl.read_csv(config.CODING_DIR / "questions" / "labels_600.csv").sort("code")
+    s = lab.sample(min(config.PRUEF_FRAGEN_N, lab.height), seed=config.SEED + 60, shuffle=True)
+    return s["code"].to_list()
