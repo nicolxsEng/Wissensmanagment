@@ -143,7 +143,9 @@ def tag_counts(q: pl.DataFrame) -> pl.DataFrame:
 def top_tags(q: pl.DataFrame, n: int = 25) -> pl.DataFrame:
     return (
         tag_counts(q)
-        .with_columns(rank=pl.col("n").rank("ordinal", descending=True).over("year"))
+        # bei gleicher Anzahl entscheidet das Alphabet (sonst hängt der Rang von der Reihenfolge ab)
+        .sort(["year", "n", "tag"], descending=[False, True, False])
+        .with_columns(rank=pl.int_range(1, pl.len() + 1).over("year"))
         .filter(pl.col("rank") <= n)
         .sort("year", "rank")
         .select("year", "rank", "tag", "n", "share")

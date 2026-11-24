@@ -221,7 +221,10 @@ def apply() -> None:
     card = {"datum": datetime.now().isoformat(timespec="seconds"), "verfahren": best["kandidat"],
             "test_macro_f1": best["macro_f1"], "params": best["params"],
             "trainiert_auf": len(tr_x) + len(te_x), "angewendet_auf": df.height,
-            "pakete": pkg_versions(), "hypothesen": HYPOTHESES_V1}  # fmt: skip
+            "pakete": pkg_versions(), "hypothesen": HYPOTHESES_V1,
+            "revisionen": {m: config.MODEL_REVISIONS.get(m, "unbekannt")
+                           for m in (config.SETFIT_BASE_MODEL,
+                                     config.ZERO_SHOT_MODEL)}}  # fmt: skip
     (OUT / "modell.json").write_text(json.dumps(card, indent=2, ensure_ascii=False))
     print(f"Angewendet: {df.height} Fragen mit {best['kandidat']}.")
 

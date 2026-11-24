@@ -65,6 +65,8 @@ def main() -> None:
         f"- Endmodell trainiert auf {card['trainiert_auf']} Konsensfragen (Training + Test), "
         f"angewendet auf {card['angewendet_auf']} Fragen",
         f"- Pakete: `{json.dumps(card['pakete'], ensure_ascii=False)}`",
+        "- Modellversionen (Hugging Face): "
+        + ("; ".join(f"`{m}` {r}" for m, r in card.get("revisionen", {}).items()) or "–"),
         f"- Zero-Shot-Modell: {config.ZERO_SHOT_MODEL}; SetFit-Basis: {config.SETFIT_BASE_MODEL}",
         "- Hypothesensätze (Zero-Shot): "
         + "; ".join(f"{k}: {v}" for k, v in card["hypothesen"].items()),

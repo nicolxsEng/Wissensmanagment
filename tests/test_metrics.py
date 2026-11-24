@@ -83,3 +83,16 @@ def test_changes():
     assert rows["n_questions"]["cohens_h"] is None
     assert rows["unanswered_share"]["pct_change"] == pytest.approx(100.0)
     assert rows["unanswered_share"]["cohens_h"] == pytest.approx(cohens_h(0.2, 0.4))
+
+
+def test_top_tags_ties_alphabetical():
+    """Gleich häufige Tags: Rang nach Alphabet, damit jeder Lauf dieselbe Reihenfolge ergibt."""
+    import polars as pl
+
+    from sov.metrics import top_tags
+
+    q = pl.DataFrame({"year": [2024] * 3, "tags": [["swift", "kotlin"], ["kotlin"], ["swift"]]})
+    for _ in range(5):
+        t = top_tags(q.sample(fraction=1.0, shuffle=True), 2)
+        assert t["tag"].to_list() == ["kotlin", "swift"]
+        assert t["rank"].to_list() == [1, 2]

@@ -36,7 +36,7 @@ samples: ## AP06 Stichproben für Kalibrierung und Kodierung
 	$(PY) scripts/06_samples.py
 
 groups: ## AP07 Gruppenindex, Permutation, Weglassen, Placebo
-	$(PY) scripts/07_group_compare.py
+	$(PY) scripts/07_groups.py
 
 its: ## AP08 Unterbrochene Zeitreihe
 	$(PY) scripts/08_its.py

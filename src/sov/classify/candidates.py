@@ -67,7 +67,9 @@ class SetFitClassifier:
         from setfit import SetFitModel, Trainer, TrainingArguments  # noqa: PLC0415
 
         p = self.params
-        self.model = SetFitModel.from_pretrained(p["base_model"], device=device())
+        self.model = SetFitModel.from_pretrained(
+            p["base_model"], revision=config.MODEL_REVISIONS.get(p["base_model"]), device=device()
+        )
         self.model.model_body.max_seq_length = p["max_seq_length"]
         args = TrainingArguments(
             batch_size=p["batch_size"], num_epochs=p["num_epochs"],

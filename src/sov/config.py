@@ -89,7 +89,15 @@ EMBEDDING_MODEL_ALT = "sentence-transformers/all-mpnet-base-v2"
 SETFIT_BASE_MODEL = "sentence-transformers/all-mpnet-base-v2"  # SetFit (AP10)
 ZERO_SHOT_MODEL = "MoritzLaurer/deberta-v3-large-zeroshot-v2.0"  # Zero-Shot (AP10)
 ZERO_SHOT_MODEL_ALT = "MoritzLaurer/deberta-v3-base-zeroshot-v2.0"  # kleiner, schneller
-MODEL_REVISIONS: dict[str, str] = {}  # Modellname -> Commit-Hash, beim ersten Lauf füllen
+# Modellname -> Commit-Hash auf Hugging Face. Nachgetragen am 20.11.2026 aus dem lokalen Cache
+# (je Modell genau ein Snapshot vorhanden = die in AP10/AP11 benutzte Fassung; BERTopic-Karte
+# nennt für MiniLM denselben Hash). Geladen wird nur diese Fassung.
+MODEL_REVISIONS: dict[str, str] = {
+    "sentence-transformers/all-MiniLM-L6-v2": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "sentence-transformers/all-mpnet-base-v2": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+    "MoritzLaurer/deberta-v3-large-zeroshot-v2.0": "cf44676c28ba7312e5c5f8f8d2c22b3e0c9cdae2",
+    "MoritzLaurer/deberta-v3-base-zeroshot-v2.0": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
+}
 TOPIC_N_RANGE = (20, 40)
 
 # --- Sichtbare Antwortende (AP14)

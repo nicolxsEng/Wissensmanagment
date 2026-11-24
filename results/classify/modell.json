@@ -16,5 +16,10 @@
     "G": "The solution can be worked out from the code and information given in the question itself.",
     "U": "The solution depends on the asker's environment, such as the operating system, installed versions, configuration, build tools, servers or cloud services.",
     "S": "This is not a concrete programming problem but a request for opinions, recommendations or a general explanation."
-  }
+  },
+  "revisionen": {
+    "sentence-transformers/all-mpnet-base-v2": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+    "MoritzLaurer/deberta-v3-large-zeroshot-v2.0": "cf44676c28ba7312e5c5f8f8d2c22b3e0c9cdae2"
+  },
+  "revisionen_hinweis": "nachgetragen am 20.11.2026 aus dem lokalen Hugging-Face-Cache (einziger vorhandener Snapshot); kein neuer Lauf"
 }
