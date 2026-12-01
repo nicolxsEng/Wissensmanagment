@@ -1,0 +1,18 @@
+{
+  "setfit_tags": {
+    "datum": "2026-11-30T00:26:38",
+    "notiz": "Trainingsfragen: 354, Testfragen: 123"
+  },
+  "setfit_ohne_tags": {
+    "datum": "2026-11-30T00:46:48",
+    "notiz": "Trainingsfragen: 354, Testfragen: 123"
+  },
+  "tfidf_tags": {
+    "datum": "2026-11-30T00:46:52",
+    "notiz": "Trainingsfragen: 354, Testfragen: 123"
+  },
+  "tag_regel": {
+    "datum": "2026-11-30T00:46:53",
+    "notiz": "Trainingsfragen: 354, Testfragen: 123"
+  }
+}

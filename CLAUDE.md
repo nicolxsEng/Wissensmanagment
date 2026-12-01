@@ -1,6 +1,6 @@
 # CLAUDE.md – Forschungsprojekt „Sichtbares Wissen auf Stack Overflow vor und nach ChatGPT“
 
-Masterkurs „Studien zu Wissen in Organisationen“ (TH Nürnberg, WS 2026/27). Beschreibende Sekundärdatenanalyse: Stack-Overflow-Fragen aus dem Oktober jedes Jahres 2008–2026, Vergleich Grundlagen- gegen Umgebungsfragen, Bezug zu Leonardi (2014).
+Masterkurs „Studien zu Wissen in Organisationen“ (TH Nürnberg, WS 2026/27). Beschreibende Sekundärdatenanalyse: Stack-Overflow-Fragen aus dem Oktober jedes Jahres 2008–2026, Vergleich Grundlagen- gegen Umgebungsfragen. Der Leonardi-Teil der Forschungsfrage ist seit 29.11.2026 gestrichen (D34). Darstellung: absolute Zahlen, echte Anteile, Veränderung in %; kein Index als Hauptgröße, keine Log-Skalen in Hauptabbildungen (Feedback der Betreuerin).
 
 **Maßgeblich ist `plan.md`.** Dort stehen Definitionen (Abschnitt 5), Arbeitspakete (Abschnitt 6), Diagramm- und Tabellenkatalog (Abschnitte 7–8). Bei Widerspruch zwischen Code und Plan: nachfragen, nicht raten.
 

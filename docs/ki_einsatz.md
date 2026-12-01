@@ -10,7 +10,7 @@ In Absprache mit der Betreuerin (Gespräch vom 16.11.2026) werden die im Exposé
 
 | Arbeitsschritt | durchgeführt von | Werkzeug / Modell | Kontrolle |
 |---|---|---|---|
-| Fragestellung, Exposé, Theorie (Leonardi), Deutung | Autor:innen | – | – |
+| Fragestellung, Exposé, Theorie (Leonardi; seit 29.11.2026 aus der Forschungsfrage gestrichen, D34), Deutung | Autor:innen | – | – |
 | Datenerhebung über die Stack Exchange API | Skripte | Python | Abgleich mit Zählabfragen der API |
 | Planung der Auswertung, Programmierung aller Skripte | Autor:innen mit KI-Assistenz | Claude Code (Anthropic) | Durchsicht der Pläne und Ergebnisse |
 | Kennzahlen, Zeitreihen, Abbildungen | Skripte | Python (Polars, statsmodels, matplotlib) | Durchsicht der Abbildungen |
@@ -18,12 +18,16 @@ In Absprache mit der Betreuerin (Gespräch vom 16.11.2026) werden die im Exposé
 | Anweisungen (Prompts) für die Modelle, Kalibrierung an 10 Übungstags und 30 Kalibrierungsfragen | KI-Assistenz | Claude Code (Prompts aus den Leitfäden, Analyse der Abweichungen) | Durchsicht der Kalibrierungsberichte (`results/llm/bericht_kal-*`) |
 | Einordnung der 269 Tags (G/U/K) | zwei lokale Sprachmodelle | Qwen3.5-9B, Phi-4 14B | Prüfmodell Ministral 3 14B: 40 Tags (alle 14 U + 26 zufällige G); keine menschliche Prüfung |
 | Einordnung der 630 Fragetexte (G/U/S) | zwei lokale Sprachmodelle | Qwen3.5-9B, Phi-4 14B | Prüfmodell Ministral 3 14B: 100 zufällige Konsensfragen; keine menschliche Prüfung |
+| Einordnung der 630 Fragen **mit Tags** (G/U/S, D35; zweite Messung, die erste bleibt) | zwei lokale Sprachmodelle | Qwen3.5-9B, Phi-4 14B (Prompt `fragen_tags` v1) | Prüfmodell Ministral 3 14B: dieselben 100 Prüffragen; keine menschliche Prüfung. Ergebnis 30.11.2026: κ Qwen ↔ Phi-4 = 0,59, Konsens 477, Prüfmodell κ = 0,90 (bestätigt) |
+| Automatische Einordnung von ~22.800 Fragen aus Text + Tags (D35) | Klassifikator, trainiert auf den Modell-Labels mit Tags | SetFit / TF-IDF / Tag-Regel (lokal), Auswahl auf eigener gesperrter Testmenge | Macro-F1 gegen Modellkonsens. Ergebnis 30.11.2026: Gewinner SetFit (Eingabe nur Text) 0,60 < 0,70 → nur Gegenprobe; Korrektur nach Forman nicht bestimmt (S 0/3), daher rohe Anteile |
 | Automatische Einordnung von ~22.800 Fragen | Klassifikator, trainiert auf den Modell-Labels | TF-IDF/SetFit/Zero-Shot (lokal) | Macro-F1 auf 150 Testfragen (Modellkonsens) |
+| Einordnung **aller 1.291.695 klassischen Fragen** 2015–2026 mit beiden Text-Klassifikatoren (D36, Vollerhebung statt Stichprobe) | dieselben Klassifikatoren wie AP10 und D35, neu trainiert (gleiche Daten, gleicher Seed) | SetFit (lokal, Apple-GPU), `scripts/19_text_all.py` | Wiedergabe-Prüfung auf den 22.829 Stichprobenfragen: 98,2 % (AP10) bzw. 98,9 % (D35) gleiche Labels; keine neue Auswahl, keine Testmenge berührt; keine menschliche Prüfung |
 | Themen bilden | Themenmodell | BERTopic bzw. NMF (lokal) | – |
 | Themen benennen | lokales Sprachmodell | Qwen3.5-9B | Prüfung durch zwei Modelle (nächste Zeile); keine menschliche Durchsicht |
 | Themen prüfen (10 Titel je Thema) | zwei lokale Sprachmodelle | Qwen3.5-9B, Phi-4 14B | – |
 | Datenprüfung (20 Fragen und 10 Antworten gegen die Website) | Skript (erneute API-Abfrage) | Python | Abweichungen automatisch erklärt; Durchsicht `results/checks.md` |
 | Literaturabgleich (Zahlen aus Burtch et al. 2024; del Rio-Chanona et al. 2024) | KI-Assistenz | Claude Code (liest die frei zugänglichen Originalartikel und entnimmt Zahlen mit Fundstelle; Burtch et al. über PubMed Central) | Zitate vor der Verwendung im Paper an den Originalen prüfen |
+| Abgleich mit dem Feedback der Betreuerin und Literaturrecherche zu Klassifikationsansätzen (`docs/feedback_abgleich.md`) | KI-Assistenz | Claude Code (Prüfung aller Entscheidungen, Websuche, Lesen der Originalartikel) | Durchsicht; mit ○ markierte Quellen vor dem Zitieren am Original prüfen |
 | Kurzfassung der Ergebnisse (`results/ergebnisse.md`) und Tabellen | Skript (Textvorlage und Code von Claude Code) | Python; alle Zahlen aus `results/kennzahlen.json` | Durchsicht; Text für das Paper selbst formulieren |
 | Schreiben der Ausarbeitung | Autor:innen | *bitte selbst ergänzen, falls KI-Werkzeuge genutzt werden* | – |
 

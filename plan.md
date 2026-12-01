@@ -32,14 +32,20 @@ Dieses Dokument ist der Fahrplan für das Datenprojekt. Es legt fest, **was** be
 
 ---
 
+## 0 Forschungsfrage (Stand 29.11.2026)
+
+> Wie haben sich Umfang, Antwortverhalten und Inhalte der Fragen auf Stack Overflow im langfristigen Verlauf vor ChatGPT und in den Jahren danach verändert, insbesondere der Anteil von Grundlagen- und Umgebungsfragen?
+
+Der hintere Teil des Exposés („… und was bedeutet das für die Sichtbarkeit von Wissen im Sinne von Leonardi (2014)?“) ist auf Rat der Betreuerin **gestrichen**: Die Daten erlauben keine Langzeitanalyse einzelner Personen. Folgen (D34): AP14 nur noch als Teil des Antwortverhaltens (Zahl der Antwortenden), keine Expert:innen-, Konzentrations- oder Kontinuitätskennzahlen im Paper, F23 entfällt. Zugleich (Feedback zur Darstellung): Gruppenvergleich in absoluten Zahlen, echten Anteilen und Veränderung in % statt Index 2022 = 100; keine Log-Skalen in den Hauptabbildungen. Abgleich mit dem Feedback: `docs/feedback_abgleich.md`.
+
 ## 1 Kurzfassung
 
 - **Daten:** 19 Oktober-Monate (2008–2026), 2.013.828 Fragen, 3.025.782 Antworten, bereits vollständig geladen in `../Datentest/<Jahr>/*.jsonl.gz`.
 - **Schritt 1:** Rohdaten einmal in Parquet-Tabellen umwandeln, mit allen abgeleiteten Feldern (7-Tage-Fenster, Textlänge ohne Code, neue Fragetypen). Danach laufen alle Analysen in Sekunden.
 - **TF1:** Kennzahlen je Oktober, Abweichung vom Trend 2015–2022 (unterbrochene Zeitreihe), Gegenprobe Score ≥ 1.
-- **TF2:** Blinde Einordnung der 269 Tags (272 abzüglich 3 Synonyme, D15) durch beide, Cohens Kappa, Gruppenindex (2022 = 100), Permutationstest mit 10.000 Zufallsgruppen, Weglassen einzelner Tags, Placebo-Test. Dazu 600 von Hand kodierte Fragen, ein automatisches Verfahren (Macro-F1 ≥ 0,70) und dessen Anwendung auf 2.000 Fragen je Jahr.
+- **TF2:** Blinde Einordnung der 269 Tags (272 abzüglich 3 Synonyme, D15) durch beide, Cohens Kappa, Fragen je Gruppe absolut und als Anteil, Veränderung in % (früher Gruppenindex 2022 = 100, D34), Permutationstest mit 10.000 Zufallsgruppen, Weglassen einzelner Tags, Placebo-Test. Dazu 600 von Hand kodierte Fragen, ein automatisches Verfahren (Macro-F1 ≥ 0,70) und dessen Anwendung auf 2.000 Fragen je Jahr.
 - **TF3:** Textlänge, KI-Tags, Themenanalyse der Titel (BERTopic gegen NMF, Auswahl nach Probelauf).
-- **Sichtbare Antwortende (AP14):** Wie viele Personen zeigen öffentlich, dass sie sich mit Grundlagen bzw. Umgebungen auskennen? Das misst Leonardis „wer weiß was“ direkt.
+- **Antwortende (AP14):** Zahl der Konten mit mindestens einer Antwort je Oktober, gesamt und je Gruppe, als Teil des Antwortverhaltens (seit D34 ohne Leonardi-Deutung).
 - **Nur lokale Modelle:** Alle Modelle laufen auf dem eigenen Rechner. Es gibt keine Cloud-Sprachmodelle, keine API-Kosten, und kein Fragetext verlässt den Rechner.
 - **Ergebnis:** etwa 20 Abbildungen und 10 Tabellen, die `make figures tables` jederzeit neu erzeugt, dazu `results/kennzahlen.json` mit allen Zahlen fürs Paper.
 
@@ -54,7 +60,7 @@ Dieses Dokument ist der Fahrplan für das Datenprojekt. Es legt fest, **was** be
 | Grundlagen- gegen Umgebungsfragen, blind gebildet und gegengeprüft | Keine Schwierigkeitsstufen. Das machen Han et al. (2026) schon. |
 | Themen der Titel vor und nach ChatGPT | Keine Prüfung, welche Antwort eine KI gegeben hätte. Das war im Projektstand eine Idee, gehört aber nicht zu den Teilfragen und kostet viel. |
 | Ein Monat je Jahr (Oktober), voll ausgezählt | Keine Monatsreihen. Die Daten liegen nur für Oktober vor. |
-| Sichtbare Antwortende je Gruppe (AP14) als Messung von „wer weiß was“; optional KI-Erwähnungen im Fragetext (AP15) | Keine Daten aus Unternehmen und keine Befragung. Der Bezug zu Leonardi bleibt eine Analogie. |
+| Antwortende je Oktober und Gruppe (AP14) als Teil des Antwortverhaltens; optional KI-Erwähnungen im Fragetext (AP15) | Keine Daten aus Unternehmen, keine Befragung, keine Verfolgung einzelner Personen über Jahre (deshalb kein Leonardi-Teil mehr, D34). |
 | Nur lokale Modelle: TF-IDF, SetFit, Zero-Shot-Modell, BERTopic, NMF | Keine Cloud-Sprachmodelle (OpenAI, Anthropic usw.): keine Kosten, keine Weitergabe der Texte, Ergebnisse mit fester Modellversion wiederholbar |
 
 ---
@@ -90,11 +96,11 @@ Merksatz: **Was ins Paper kommt, entsteht durch ein Skript. Notebooks dienen nur
 
 ### 3.3 Diagramme: einheitliche Regeln
 
-- Ausgabe jeder Abbildung als **PDF (Vektor) und PNG (300 dpi)** in `figures/`, Dateiname = ID aus dem Diagrammkatalog, z. B. `F08_index_gruppen.pdf`.
+- Ausgabe jeder Abbildung als **PDF (Vektor) und PNG (300 dpi)** in `figures/`, Dateiname = ID aus dem Diagrammkatalog, z. B. `F08_gruppen.pdf`.
 - **Farben nach Bedeutung, immer gleich:** Grundlagen = Blau `#2a78d6`, Umgebung = Orange `#eb6834`, Sonstige/keine Gruppe = Grau `#898781`, Gesamt = Schwarz `#0b0b0b`, Trend-Fortschreibung = Grau gestrichelt mit hellem Band. Diese drei Farben sind auch bei Farbsehschwäche unterscheidbar (geprüft mit dem Palettenvalidator der dataviz-Vorgaben).
 - **ChatGPT-Markierung** in jedem Zeitverlauf: senkrechte gestrichelte Linie zwischen 2022 und 2023, Beschriftung „ChatGPT“. Jahre 2025/2026 heller oder hohl markiert („nur Bestätigung“, kleine Fallzahlen).
 - **Kein Titel im Bild** (der steht in der Bildunterschrift im Paper), Achsen auf Deutsch, Dezimalkomma, Tausenderpunkt.
-- **Eine y-Achse** je Diagramm. Zwei Größen mit verschiedenen Skalen kommen in zwei Felder (Small Multiples) oder werden indexiert.
+- **Eine y-Achse** je Diagramm. Zwei Größen mit verschiedenen Skalen kommen in zwei Felder (Small Multiples). **Seit D34:** zeigen, was tatsächlich passiert – absolute Zahlen und echte Anteile, lineare Achsen; keine Indexierung (2022 = 100) und keine Log-Skalen in Hauptabbildungen; Vergleiche als Veränderung in % bzw. Prozentpunkten.
 - Linien direkt beschriften statt Legendenkasten, wo es bei ≤ 4 Linien passt.
 - Breiten: ganze Seite 16 cm, halbe Seite 7,8 cm (Konstanten in `style.py`).
 
@@ -207,7 +213,7 @@ Zusätzlich für Abbildungen und Gegenproben (ohne eigene Teilfrage): Anteil Fra
 - Zählungen und Mediane: **Veränderung in Prozent** (2022 → 2024, 2022 → 2025, 2022 → 2026).
 - Anteile: zusätzlich **Cohens h** zwischen 2022 und dem Vergleichsjahr.
 - Abweichung vom Trend: **beobachtet / erwartet − 1** in Prozent, mit 95-%-Vorhersageintervall der Fortschreibung.
-- Gruppenvergleich: **Abstand der Indexwerte** (Umgebung − Grundlagen) und **Verhältnis der Behaltensquoten** (Anteil 2024 / Anteil 2022 je Gruppe, dann Umgebung ÷ Grundlagen).
+- Gruppenvergleich (seit D34): **Fragen je Gruppe absolut**, **Veränderung in %** je Gruppe und deren **Differenz in Prozentpunkten** (Umgebung − Grundlagen); dazu die Anteile an allen Fragen. Die Differenz ist mathematisch der frühere Index-Abstand × N 2024 / N 2022 (Permutationstest unverändert). Früher: Abstand der Indexwerte und Verhältnis der Behaltensquoten.
 
 ### 5.5 Unterbrochene Zeitreihe (Bernal et al. 2017)
 
@@ -393,6 +399,8 @@ Jedes AP hat: **Ziel · Eingaben · Ausgaben · Umsetzung · Akzeptanzkriterien*
 
 ### AP14 Sichtbare Antwortende: Wer zeigt, dass er sich auskennt? (fest eingeplant)
 
+> **Seit 29.11.2026 (D34):** Der Leonardi-Teil der Forschungsfrage ist gestrichen. Im Paper bleiben nur A1 (Antwortende je Oktober), Antwortende je 100 Fragen und A2 (Antwortende je Gruppe, absolut) als Teil des Antwortverhaltens. A3 (Expert:innen), A4 (Konzentration), A5 (Kontinuität über Jahre) und die Begründung unten (Metawissen) gelten nicht mehr; sie bleiben nur als Rechnung in `results/answerers_*.md` dokumentiert. F23 entfällt.
+
 - **Ziel:** messen, wessen Wissen auf Stack Overflow sichtbar bleibt, getrennt nach Grundlagen und Umgebung.
 - **Begründung (für Kapitel 2a und 3c des Papers):**
   1. **Metawissen ist Wissen über Personen.** Leonardi (2014) beschreibt Metawissen als Wissen darüber, *wer was weiß* und *wer wen kennt*. Es entsteht, weil Dritte fremde Kommunikation mitlesen und vom Inhalt einer Nachricht auf das Wissen der Absendenden schließen (*message transparency*). Auf Stack Overflow ist jede Antwort ein solches Signal: Sie verbindet einen Namen öffentlich mit einem Problem und seiner Lösung.
@@ -436,26 +444,27 @@ Jedes AP hat: **Ziel · Eingaben · Ausgaben · Umsetzung · Akzeptanzkriterien*
 | ID | Inhalt | Form | Daten | Status |
 |---|---|---|---|---|
 | F01 | Fragen je Oktober 2008–2026, neue Fragetypen als eigener Teil | Linie (lineare Achse) mit kleinem zweiten Feld in Log-Skala | metrics_yearly | Pflicht |
-| F02 | Fragen 2015–2026 gegen Fortschreibung des Trends 2015–2022 | Punkte + Trendlinie gestrichelt + Vorhersageband | its_fit | Pflicht |
+| F02 | Fragen 2015–2026 gegen Fortschreibung des Trends 2015–2022 | Punkte + Trendlinie gestrichelt + Vorhersageband, **lineare Achse** (D34) | its_fit | Pflicht |
 | F03 | Antwortverhalten: K2, K3, K4, K5, K6 mit Fortschreibung | 5 kleine Felder (Small Multiples), gemeinsame x-Achse | metrics_yearly, its_fit | Pflicht |
 | F04 | Abweichung vom Trend 2023–2026 je Kennzahl in % | Punktdiagramm (Kennzahlen als Zeilen, Jahre als Punkte), 0-Linie | its_fit | Pflicht |
 | F05 | Gegenprobe Score ≥ 1 für K2–K6 | wie F03, zwei Linien (alle / Score ≥ 1) | metrics_yearly | Anhang |
 | F06 | Verteilung der Zeit bis zur ersten Antwort 2019, 2022, 2023, 2024, 2025 | empirische Verteilungsfunktion, Log-x | questions | Pflicht |
-| F07 | Sichtbare Antwortende (A1), Konzentration (A4), Kontinuität (A5) 2008–2026 | 3 kleine Felder, gemeinsame x-Achse | answerers_yearly | Pflicht |
+| F07 | Antwortende (A1) und Antwortende je 100 Fragen 2008–2026 (seit D34 ohne A4/A5) | 2 Felder, linear | answerers_yearly | Pflicht |
 
 ### TF2 Grundlagen und Umgebung
 
 | ID | Inhalt | Form | Daten | Status |
 |---|---|---|---|---|
-| F08 | Index Grundlagen und Umgebung 2008–2026 (2022 = 100), Trendzeitraum ab 2015 hervorgehoben | 2 Linien, direkt beschriftet | group_index | Pflicht (Hauptabbildung) |
+| F08 | Fragen je Gruppe 2008–2026: Anzahl (links, mit Veränderung 2022 → 2024 in %) und Anteil an allen Fragen (rechts); seit D34 statt Index | 2 Felder, je 2 Linien, linear | group_index | Pflicht (Hauptabbildung) |
 | F09 | Anteile in % (nicht indexiert) für G, U und keine Gruppe | Linien | group_index | Anhang |
-| F10 | Permutationstest: Verteilung der 10.000 Zufallsabstände 2024 und beobachteter Abstand | Histogramm + senkrechte Linie; Felder für 2023–2026 | permutation | Pflicht |
-| F11 | Behaltensquote je Tag (Anteil 2024 / 2022), alle Tags beider Gruppen | sortiertes Punktdiagramm, Farbe = Gruppe, Linie bei 1 | tag_shift | Pflicht |
-| F12 | Vortrend (2019 → 2022) gegen Behaltensquote (2022 → 2024) je Tag | Streudiagramm, Farbe = Gruppe, Log-Achsen | tag_shift | Pflicht |
-| F13 | Weglassen einzelner Tags und Placebo-Test | Spanne als Punkt mit Balken | leave_one_out, placebo | Anhang |
-| F14 | Textbasierte Anteile G/U/S je Jahr 2015–2026 mit Intervall, daneben Tag-basierter Index | 2 Felder: Linien mit Band | text_group_shares, group_index | Pflicht |
+| F10 | Permutationstest: Differenz der Veränderung U − G in Prozentpunkten, 10.000 Zufallsgruppen und beobachteter Wert | Histogramm + senkrechte Linie; Felder für 2023–2026 | permutation | Pflicht |
+| F11 | Veränderung der Fragen je Tag 2022 → 2024 in %, alle Tags beider Gruppen (seit D34 statt Behaltensquote) | sortiertes Punktdiagramm, Farbe = Gruppe, Linie = alle Fragen | tag_shift | Pflicht |
+| F12 | Vortrend (Veränderung 2019 → 2022) gegen Veränderung 2022 → 2024 je Tag, in % | Streudiagramm, Farbe = Gruppe, lineare Achsen | tag_shift | Anhang |
+| F13 | Weglassen einzelner Tags, Gegenproben und Placebo-Test (Differenz in Pp.) | Spanne als Punkt mit Balken | leave_one_out, placebo | Anhang |
+| F14 | Textbasierte Anteile G/U/S je Jahr 2015–2026, seit D36 aus allen Fragen gezählt (roh und korrigiert), daneben Anteile aus Tags und Texten (seit D34 statt Index) | 2 Felder: Linien | text_counts_all, group_index | Pflicht |
 | F15 | Güte der Verfahren: Macro-F1 je Kandidat mit KI; Konfusionsmatrix des Gewinners | 2 Felder: Punkte mit Balken; Heatmap | classify | Anhang |
 | F16 | Gruppenindex nach Schließung: Anteil geschlossener Fragen je Gruppe | Linien | questions | Optional |
+| F24 | Drei Messwege (D35): Anteil Umgebung aus Tag-Gruppen, Text (AP10) und Text mit Referenz aus Text + Tags (D35), beide Text-Messungen roh, weil die Korrektur für D35 nicht bestimmt ist; seit D36 aus allen Fragen gezählt; rechts Fragen je Kategorie aus D35 gezählt | 2 Felder, Linien, linear | text_counts_all, group_index | Anhang (Gegenprobe) |
 
 ### TF3 Inhalte
 
@@ -472,7 +481,7 @@ Jedes AP hat: **Ziel · Eingaben · Ausgaben · Umsetzung · Akzeptanzkriterien*
 
 | ID | Inhalt | Form | Daten | Status |
 |---|---|---|---|---|
-| F23 | Antwortende (A2) und erkennbare Expert:innen (A3) je Gruppe, Index 2022 = 100 | 2 Felder, je 2 Linien (G blau, U orange), wie F08 | answerers_groups | Pflicht |
+| ~~F23~~ | ~~Antwortende (A2) und erkennbare Expert:innen (A3) je Gruppe, Index 2022 = 100~~ – **entfällt (D34)** | – | – | – |
 
 ---
 
@@ -480,16 +489,19 @@ Jedes AP hat: **Ziel · Eingaben · Ausgaben · Umsetzung · Akzeptanzkriterien*
 
 | ID | Inhalt | Kapitel |
 |---|---|---|
+| T0 | Datengrundlage je Oktober: Fragen, neue Typen, Score ≥ 1, Antworten, im Fenster, Fragen je Gruppe absolut, Stichprobengrößen (neu, D34) | 3a |
 | T1 | Kennzahlen K1–K9 je Oktober 2008–2026 (Basis für alle Linien) | Anhang |
 | T2 | Veränderung 2022 → 2024/2025/2026 in %, Cohens h | 4a |
 | T3 | Unterbrochene Zeitreihe: Abweichung vom Trend 2023/2024, β2, β3 | 4a |
 | T4 | Übereinstimmung: Kappa Tags, Kappa Fragen, Kreuztabellen | 3e |
 | T5 | Gruppen: Tags in G und U (vollständige Liste) | Anhang |
-| T6 | Gruppenvergleich: Index 2022/2024, Abstand, Perzentil im Permutationstest, Spanne beim Weglassen, Placebo | 4b |
+| T6 | Gruppenvergleich: Fragen je Gruppe 2022/2024, Veränderung in %, Differenz in Pp. mit p, Anteil U, Spanne beim Weglassen, Placebo (seit D34 ohne Index) | 4b |
 | T7 | Vergleich der Klassifikationsverfahren | 3d / Anhang |
+| T7b | Einordnung je Frage aus Text + Tags (D35): Kandidaten auf eigener gesperrter Testmenge, Referenz-κ, Prüfmodell | 3d / Anhang |
+| T7c | Alle klassischen Fragen 2015–2026 je Kategorie aus dem Fragetext, beide Text-Klassifikatoren, gezählt (D36), mit Wiedergabe-Prüfung | 3d / Anhang |
 | T8 | Themen: Name, Beschreibung, Beispiel mit Link, Anteil vorher/nachher, Prüfergebnis | 4c |
 | T9 | Neue Fragetypen 2025/2026: Anzahl, Antworten, akzeptiert, geschlossen | 4a |
-| T10 | Sichtbare Antwortende: A1–A5 für 2015, 2022, 2024, 2026, je Gruppe, Veränderung in % | 4a/4b |
+| T10 | Antwortende (A1), je 100 Fragen und je Gruppe (A2) für 2015, 2022, 2024, 2026, Veränderung in % (seit D34 ohne A3–A5) | 4a/4b |
 
 ---
 
@@ -538,9 +550,9 @@ Diese Punkte sind beim Planen aufgefallen. Sie sollten im Methodenteil stehen un
 4. **Placebo-Test 2019 → 2021** ergänzt den Permutationstest (AP07).
 5. **Antwortverhalten ohne neue Fragetypen:** Das Exposé nennt den Ausschluss nur für akzeptierte Antworten. Der Plan schließt sie bei allen Antwortkennzahlen aus, weil sie anders funktionieren.
 6. **Nur lokale Modelle.** Exposé 5.2 und 5.3 lassen das Verfahren offen und nennen „ein Sprachmodell ohne eigenes Training“ bzw. „Verfahren, bei denen ein Sprachmodell Themen vorschlägt“. Umgesetzt wird das mit lokalen Modellen: ein Zero-Shot-Klassifikationsmodell (AP10) und BERTopic mit lokalem Embedding-Modell gegen NMF (AP11). Themennamen vergeben die Autor:innen. Im Paper so beschreiben; Modellnamen und Revisionen kommen in den Anhang.
-7. **Sichtbare Antwortende (AP14)** kommen als Kennzahlen A1–A5 hinzu. Sie stehen nicht als eigene Teilfrage im Exposé, gehören aber zu „Antwortverhalten“ (TF1) und zur „Sichtbarkeit von Wissen im Sinne von Leonardi“ in der Forschungsfrage. Begründung siehe AP14. Im Paper: Abschnitt 3c um A1–A5 ergänzen, Ergebnisse in 4a (gesamt) und 4b (je Gruppe).
+7. **Antwortende (AP14)** gehören zu „Antwortverhalten“ (TF1). Seit 29.11.2026 (D34) ist der Leonardi-Teil der Forschungsfrage gestrichen; im Paper nur A1, Antwortende je 100 Fragen und A2 je Gruppe (Abschnitt 3c, Ergebnisse 4a/4b).
 8. **269 statt 272 Tags (D15, angenommen am 15.11.2026):** 3 der 272 Tags sind heute Synonyme anderer Kandidaten. Alte Fragen tragen bis 2022 oft noch das Synonym, neue werden automatisch abgebildet; ohne Zusammenführen entstünden künstliche Sprünge am Schnitt. Nach dem Zusammenführen bleiben 269 Tags. Im Paper die Zahl anpassen und den Grund nennen. Außerdem: 2 der 26 KI-Tags sind Synonyme anderer KI-Tags der Liste (effektiv 24).
-9. **Kodierung durch zwei lokale Sprachmodelle statt durch die Autor:innen (16.11.2026, Absprache mit der Betreuerin):** Kappa zwischen den Modellen statt zwischen Personen; die Autor:innen prüfen Stichproben (40 Tags, 100 Fragen, Themenliste). Offenlegen im Methodenteil; Textbausteine in `docs/ki_einsatz.md`, Begründung in `docs/modellwahl.md`.
+9. **Kodierung durch zwei lokale Sprachmodelle statt durch die Autor:innen (16.11.2026, Absprache mit der Betreuerin):** Kappa zwischen den Modellen statt zwischen Personen; seit D30 prüft ein drittes Modell statt der Autor:innen (40 Tags, 100 Fragen). Offenlegen im Methodenteil; Textbausteine in `docs/ki_einsatz.md`, Begründung in `docs/modellwahl.md`.
 10. ~~**Vorwissen bei der Tag-Einordnung**~~ entfällt, weil die Modelle die Tags einordnen (die Rückgänge aus der Voruntersuchung kennen sie nicht aus unseren Daten).
 
 ---
@@ -576,16 +588,16 @@ Diese Punkte sind beim Planen aufgefallen. Sie sollten im Methodenteil stehen un
 
 | Kapitel (Exposé 9) | Inhalte aus diesem Plan |
 |---|---|
-| 2a Leonardi (2014) | Begründung in AP14 (Metawissen = wer weiß was; Antworten als sichtbare Signale) |
-| 3a Daten und Zeitraum | Abschnitt 5.1–5.2, Datenprotokoll AP01, T9 |
+| 2a ~~Leonardi (2014)~~ → Stack Overflow als öffentlicher Wissensaustausch (D34) | Forschungsstand Exposé 3; Literaturabgleich `results/checks.md`; Klassifikationsliteratur `docs/feedback_abgleich.md` Abschnitt 4 |
+| 3a Daten und Zeitraum | Abschnitt 5.1–5.2, Datenprotokoll AP01, **T0**, T9 |
 | 3b Grundlagen- und Umgebungsfragen | Leitfäden, AP04–AP06, T4, T5 |
-| 3c Kennzahlen | Abschnitt 5.3–5.5, A1–A5 aus AP14 |
+| 3c Kennzahlen | Abschnitt 5.3–5.5, A1/A2 aus AP14 |
 | 3d Gruppenvergleich und Themenanalyse | AP07, AP10, AP11, T7 |
 | 3e Evaluation | Abschnitt 9, T4 |
 | 4a Umfang und Antwortverhalten | F01–F07, T2, T3, T10 |
-| 4b Grundlagen und Umgebung | F08, F10–F12, F14, F23, T6 |
+| 4b Grundlagen und Umgebung | F08, F10, F11, F14, T6 |
 | 4c Inhalte | F17–F20, T8 |
-| 5 Diskussion und Grenzen | Abschnitt 11–12, Gegenproben F05, F09, F13 |
+| 5 Diskussion und Grenzen | Abschnitt 11–12, Gegenproben F05, F09, F12, F13 |
 | Anhang | T1, T5, F05, F09, F13, F15, Leitfäden, Abfragen |
 
 ---
@@ -609,7 +621,9 @@ Claude Code setzt nach jedem abgeschlossenen AP den Haken und trägt das Datum e
 | AP10 | Klassifikation (Gewinner SetFit, Macro-F1 0,76 [0,56; 0,94] auf 121 Testfragen, nur G/U 0,89; 22.829 Fragen eingeordnet; U-Anteil 2021 29 % → 2024 49 %, korrigiert 23 % → 49 %; `results/classify/bericht.md`) | ☑ | 18.11.2026 |
 | AP11 | Themenanalyse (Probelauf unentschieden 1:1; Hauptlauf nach D28: BERTopic 1/30 bestanden, NMF 0/30 → Kriterium 80 % verfehlt, nur als Hinweis; `results/topics/themen.md`; offen: F19/F20; keine Durchsicht durch die Autor:innen, D30) | ☑ | 18.11.2026 |
 | AP12 | Datenprüfung, Literatur (20 Fragen: 2 mit Abweichungen, alle erklärt – 1 Frage gelöscht, 1 neue Frage mit gelöschten Antworten; 10/10 Antworten gleich; Literatur: Richtung gleich, Rückgang hier größer als die Schätzungen mit Vergleichsplattform; `results/checks.md`, D31) | ☑ | 18.11.2026 |
-| AP13 | Abbildungen, Tabellen, Kennzahlen (22 Abbildungen F01–F21, F23; Tabellen T1–T10; `results/kennzahlen.json`, `results/ergebnisse.md`; offen nur F22 aus AP15, optional) | ☑ | 19.11.2026 |
-| AP14 | Sichtbare Antwortende (A1–A5 und je Gruppe A2/A3 fertig, `results/answerers_groups.md`, F07, F23; 2024 Index U − G: Antwortende +6, Expert:innen +11, als Anteil an allen Antwortenden +21; Tabelle T10 offen) | ☑ | 18.11.2026 |
+| AP13 | Abbildungen, Tabellen, Kennzahlen (21 Abbildungen F01–F21 und F24 (D35); Tabellen T0–T10, T7b und T7c (D36); `results/kennzahlen.json`, `results/ergebnisse.md`; seit D34 ohne Index und Log-Skalen in den Hauptabbildungen; offen nur F22 aus AP15, optional) | ☑ | 29.11.2026 |
+| AP14 | Antwortende (seit D34 im Paper nur A1, je 100 Fragen und A2 je Gruppe; A3–A5 nur dokumentiert; F23 entfällt; 2022 → 2024: Antwortende −71,8 %, auf Grundlagenfragen −75,8 %, auf Umgebungsfragen −69,8 %) | ☑ | 29.11.2026 |
 | AP15 | KI-Erwähnungen (optional) | ☐ | |
 | AP16 | Kodierung durch lokale Sprachmodelle (Tags, Fragen, Themen benennen und prüfen abgeschlossen; Prüfung des Konsenses durch die dritte Modellfamilie bestanden: Tags κ = 0,85, Fragen κ = 0,82, D30; keine menschliche Prüfung) | ☑ | 18.11.2026 |
+| D35 | Zweite Messung je Frage aus Text + Tags (Feedback): Referenz κ 0,59, Prüfmodell κ 0,90 (bestätigt); Gewinner SetFit ohne Tags Macro-F1 0,60 < 0,70 (keine der 3 S-Testfragen erkannt, nur G/U 0,91) → nach Regel nur Gegenprobe; Forman-Korrektur nicht bestimmt → rohe Anteile; U roh 28 % → 43 % (2022 → 2024); `results/classify_tags/bericht.md`, F24, T7b; alter Weg unverändert | ☑ | 30.11.2026 |
+| D36 | Vollerhebung statt Stichprobe für beide Text-Klassifikatoren: alle 1.291.695 klassischen Fragen 2015–2026 eingeordnet (`scripts/19_text_all.py`, ≈ 20 h); Wiedergabe 98,2 % / 98,9 %; gezählt 2022 → 2024 AP10 G −83 %, U −67 %, D35 G −82 %, U −67 % (Differenz +15,2 Pp.); Rollen unverändert; `results/classify_all/bericht.md`, T7c, F14/F24 gezählt | ☑ | 01.12.2026 |

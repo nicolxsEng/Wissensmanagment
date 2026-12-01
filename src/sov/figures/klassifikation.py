@@ -15,7 +15,7 @@ from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.lines import Line2D
 
 from sov import config
-from sov.figures.common import num_axis, pct_axis, plot_observed
+from sov.figures.common import pct_axis, plot_observed
 from sov.plotting.style import (
     COLORS,
     FULL,
@@ -41,8 +41,9 @@ CANDIDATE_NAME = {
 # ----------------------------------------------------------------------------- F14
 def make_f14() -> list[str]:
     apply_style()
-    raw = pl.read_csv(P / "text_group_shares.csv").sort("year")
-    adj = pl.read_csv(P / "text_group_shares_adjusted.csv").sort("year")
+    # alle klassischen Fragen gezählt (D36), nicht mehr die Stichprobe
+    ca = pl.read_csv(P / "text_counts_all.csv").sort("year")
+    raw = ca.filter(pl.col("messung") == "ap10")
     gi = (
         pl.read_csv(P / "group_index.csv")
         .filter(
@@ -59,11 +60,8 @@ def make_f14() -> list[str]:
     for lab in ("G", "U", "S"):
         s = raw.filter(pl.col("label") == lab)
         yrs = s["year"].to_list()
-        a1.fill_between(yrs, s["ci_low"] * 100, s["ci_high"] * 100, color=LABEL_COLOR[lab],
-                        alpha=0.18, lw=0, zorder=1)  # fmt: skip
         plot_observed(a1, yrs, s["share"].to_list(), LABEL_COLOR[lab], scale=100, ms=2.8, lw=1.5)
-        k = adj.filter(pl.col("label") == lab)
-        a1.plot(k["year"], k["share_adjusted"] * 100, color=LABEL_COLOR[lab], lw=0.9,
+        a1.plot(yrs, s["share_adjusted"] * 100, color=LABEL_COLOR[lab], lw=0.9,
                 ls=(0, (3, 2)), zorder=2)  # fmt: skip
         r = s.filter(pl.col("year") == 2018).row(0, named=True)
         a1.annotate(
@@ -79,7 +77,7 @@ def make_f14() -> list[str]:
     a1.set_ylim(0, 90)
     pct_axis(a1)
     a1.set_ylabel("Anteil der Fragen")
-    a1.set_title("Einordnung der Fragetexte (SetFit)", loc="left", fontsize=8.5,
+    a1.set_title("Einordnung aller Fragetexte (SetFit)", loc="left", fontsize=8.5,
                  color=COLORS["gesamt"])  # fmt: skip
     a1.legend(
         handles=[
@@ -90,7 +88,7 @@ def make_f14() -> list[str]:
                 lw=1.5,
                 marker="o",
                 ms=2.8,
-                label="roh, Band = 95-%-KI",
+                label="gezählt (alle Fragen)",
             ),  # fmt: skip
             Line2D(
                 [],
@@ -107,31 +105,28 @@ def make_f14() -> list[str]:
         frameon=False,
     )
 
-    # rechts: Index 2022 = 100, Tags gegen Text
-    a2.axhline(100, color=COLORS["axis"], lw=0.8, zorder=1)
-    base = {lab: raw.filter((pl.col("label") == lab) & (pl.col("year") == config.BASE_YEAR))[
-        "share"].item() for lab in ("G", "U")}  # fmt: skip
+    # rechts: Anteile in % aus Tags und aus Texten (ohne Index, D34)
     for g in ("G", "U"):
         t = gi.filter(pl.col("gruppe") == g)
-        plot_observed(a2, t["year"].to_list(), t["index"].to_list(), LABEL_COLOR[g],
-                      ms=2.8, lw=1.5)  # fmt: skip
+        plot_observed(a2, t["year"].to_list(), t["share"].to_list(), LABEL_COLOR[g],
+                      scale=100, ms=2.8, lw=1.5)  # fmt: skip
         x = raw.filter(pl.col("label") == g)
-        a2.plot(x["year"], x["share"] / base[g] * 100, color=LABEL_COLOR[g], lw=1.1,
+        a2.plot(x["year"], x["share"] * 100, color=LABEL_COLOR[g], lw=1.1,
                 ls=(0, (1, 1.2)), marker="s", ms=2.4, mfc="white", mew=0.9, zorder=2)  # fmt: skip
         a2.annotate(
             LABEL_NAME[g],
-            (2016, t.filter(pl.col("year") == 2016)["index"].item()),
-            xytext=(0, 7 if g == "G" else -9),
+            (2016, 100 * t.filter(pl.col("year") == 2016)["share"].item()),
+            xytext=(0, 7),
             textcoords="offset points",
             ha="center",
-            va="bottom" if g == "G" else "top",
+            va="bottom",
             fontsize=7.5,
             color=LABEL_COLOR[g],
         )
-    a2.set_ylim(0, 200)
-    num_axis(a2)
-    a2.set_ylabel(f"Index ({config.BASE_YEAR} = 100)")
-    a2.set_title("Index aus Tags und aus Texten", loc="left", fontsize=8.5,
+    a2.set_ylim(0, 90)
+    pct_axis(a2)
+    a2.set_ylabel("Anteil an den Fragen")
+    a2.set_title("Anteil aus Tags und aus Texten (roh)", loc="left", fontsize=8.5,
                  color=COLORS["gesamt"])  # fmt: skip
     a2.legend(
         handles=[
@@ -147,7 +142,7 @@ def make_f14() -> list[str]:
                 marker="s",
                 ms=2.4,
                 mfc="white",
-                label="Texte (SetFit)",
+                label="Texte (SetFit, alle Fragen)",
             ),  # fmt: skip
         ],
         loc="upper left",
@@ -220,3 +215,56 @@ def make_f15() -> list[str]:
     a2.tick_params(length=0)
     fig.tight_layout(w_pad=2.5)
     return save_fig(fig, "F15_klassifikation_guete")
+
+
+# ----------------------------------------------------------------------------- F24
+def make_f24() -> list[str]:
+    """Drei Messwege für Grundlagen/Umgebung (D35, D36): Tags, Text, Text + Tags.
+
+    Links: Anteil Umgebung je Messweg; beide Text-Messungen auf alle klassischen Fragen
+    angewendet und gezählt, ohne Korrektur (für D35 nicht bestimmt, D35-Nachtrag). Rechts:
+    Fragen je Kategorie aus D35, gezählt (absolut, linear).
+    """
+    apply_style()
+    ca = pl.read_csv(P / "text_counts_all.csv")
+    new = ca.filter(pl.col("messung") == "d35")
+    old = ca.filter(pl.col("messung") == "ap10")
+    gi = pl.read_csv(P / "group_index.csv").filter(
+        (pl.col("variante") == "runde2") & (pl.col("population") == "klassisch")
+        & (pl.col("zaehlung") == "beide") & (pl.col("year") >= config.TREND_START)
+    )  # fmt: skip
+    col, art = "share", "gezählt"
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=FULL)
+    series = [
+        ("Tag-Gruppen", gi.filter(pl.col("gruppe") == "U").sort("year"), "share", "o", "-"),
+        (f"Text, AP10 ({art})", old.filter(pl.col("label") == "U")
+         .sort("year"), col, "s", ":"),
+        (f"Text, D35 ({art})", new.filter(pl.col("label") == "U")
+         .sort("year"), col, "D", "-"),
+    ]  # fmt: skip
+    shades = [COLORS["umgebung"], COLORS["umgebung"], COLORS["gesamt"]]
+    for (name, s, col, mk, ls), c in zip(series, shades, strict=True):
+        ys = s["year"].to_list()
+        vals = (s[col] * 100).to_list()
+        a1.plot(ys, vals, color=c, lw=1.4, ls=ls, marker=mk, ms=3, mfc="white" if mk == "s"
+                else c, zorder=3, label=name)  # fmt: skip
+    a1.set_ylim(0, 80)
+    pct_axis(a1)
+    a1.set_title("Anteil Umgebung je Messweg", loc="left", fontsize=8.5, color=COLORS["gesamt"])
+    a1.legend(loc="upper left", fontsize=7, frameon=False)
+    for lab in ("G", "U"):
+        s = new.filter(pl.col("label") == lab).sort("year")
+        ys = s["year"].to_list()
+        vals = s["n"].to_list()
+        plot_observed(a2, ys, vals, LABEL_COLOR[lab], ms=2.8, lw=1.5)
+        a2.annotate(LABEL_NAME[lab], (2017, vals[2]), xytext=(4, 7), textcoords="offset points",
+                    ha="left", va="bottom", fontsize=7.5, color=LABEL_COLOR[lab])  # fmt: skip
+    a2.set_ylim(0, None)
+    a2.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _p: _de_number(v, 0)))
+    a2.set_title("Fragen je Kategorie, D35 (gezählt)", loc="left",
+                 fontsize=8.5, color=COLORS["gesamt"])  # fmt: skip
+    for ax in (a1, a2):
+        year_axis(ax, config.TREND_START, 2026, 2)
+        add_chatgpt_marker(ax, label=ax is a2)
+    fig.tight_layout(w_pad=1.5)
+    return save_fig(fig, "F24_messwege")

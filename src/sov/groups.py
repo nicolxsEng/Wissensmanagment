@@ -174,6 +174,16 @@ def index_distance(
     return 100 * (sh_u[y] / sh_u[b] - sh_g[y] / sh_g[b])
 
 
+def gap_pp(index_gap, n_year: float, n_base: float):
+    """Index-Abstand (U − G, Basisjahr = 100) als Differenz der prozentualen Veränderung der
+    Anzahlen in Prozentpunkten: (Veränderung U − Veränderung G) × 100 = Abstand × N_Jahr / N_Basis.
+
+    Gleiche Information ohne Normierung auf ein Basisjahr (Feedback der Betreuerin, D34); Rangfolge,
+    Perzentil und p-Wert des Permutationstests ändern sich nicht (positiver Faktor).
+    """
+    return index_gap * n_year / n_base
+
+
 def permutation_summary(observed: float, random: np.ndarray) -> dict:
     """Einseitig: Anteil der Zufallsabstände ≥ beobachtet, p = (k + 1) / (N + 1)."""
     random = random[np.isfinite(random)]

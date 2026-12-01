@@ -25,6 +25,7 @@ from sov import config
 from sov.groups import (
     TagMatrix,
     distance,
+    gap_pp,
     group_question_metrics,
     group_shares,
     index_distance,
@@ -117,12 +118,25 @@ def main() -> None:
             | permutation_summary(d_pl, index_distance(tm, sg, su, PC, PB))
         )
         loo.append(leave_one_out(tm, g, u, POST, BASE).with_columns(variante=pl.lit(v)))
+    # Abstand zusätzlich als Differenz der prozentualen Veränderung (Pp., D34): × N_Jahr / N_Basis
+    n_tot = dict(q.group_by("year").len().iter_rows())
+    pp_cols = ["beobachtet", "median_zufall", "q95_zufall", "max_zufall"]
     perm = pl.DataFrame(perm_rows)
+    perm = perm.with_columns(
+        [gap_pp(pl.col(c), pl.col("year").replace_strict(n_tot), n_tot[BASE]).alias(f"{c}_pp")
+         for c in pp_cols]
+    )  # fmt: skip
     perm.write_csv(P / "permutation.csv")
-    pl.concat(draws).write_parquet(P / "permutation_draws.parquet")
+    pl.concat(draws).with_columns(
+        abstand_pp=gap_pp(pl.col("abstand"), pl.col("year").replace_strict(n_tot), n_tot[BASE])
+    ).write_parquet(P / "permutation_draws.parquet")
     placebo = pl.DataFrame(placebo_rows)
+    placebo = placebo.with_columns(
+        [gap_pp(pl.col(c), n_tot[PC], n_tot[PB]).alias(f"{c}_pp") for c in pp_cols]
+    )
     placebo.write_csv(P / "placebo.csv")
     loo_df = pl.concat(loo).select("variante", "gruppe", "ohne_tag", "abstand")
+    loo_df = loo_df.with_columns(abstand_pp=gap_pp(pl.col("abstand"), n_tot[POST], n_tot[BASE]))
     loo_df.write_csv(P / "leave_one_out.csv")
 
     # 5. Behaltensquote je Tag
@@ -176,7 +190,37 @@ def report(variants, gi, perm, placebo, loo, ts, its, secs) -> None:
         f"Index {BASE} = 100; Abstand = Index U − Index G. Gruppen: nur Tags, die beide Modelle "
         "gleich einordneten (D25, D26).",
         "",
-        "## Index je Gruppe",
+        "## Fragen je Gruppe (absolut) und Veränderung in % (Hauptdarstellung, D34)",
+        "",
+        "| Variante | G 2022 | G 2024 | Veränderung G | U 2022 | U 2024 | Veränderung U | "
+        "Differenz U − G (Pp.) | p (Permutation) |",
+        "|---|---|---|---|---|---|---|---|---|",
+    ]
+
+    def n(s, gname, y):
+        return s.filter((pl.col("gruppe") == gname) & (pl.col("year") == y))["n_group"].item()
+
+    def th(x: int) -> str:
+        return f"{x:,}".replace(",", ".")
+
+    for v in variants:
+        s = sel(v)
+        cg = 100 * (n(s, "G", POST) / n(s, "G", BASE) - 1)
+        cu = 100 * (n(s, "U", POST) / n(s, "U", BASE) - 1)
+        p = perm.filter((pl.col("variante") == v) & (pl.col("year") == POST)).row(0, named=True)
+        L.append(
+            f"| {names[v]} | {th(n(s, 'G', BASE))} | {th(n(s, 'G', POST))} | "
+            f"{de(cg, sign=True)} % | {th(n(s, 'U', BASE))} | {th(n(s, 'U', POST))} | "
+            f"{de(cu, sign=True)} % | **{de(p['beobachtet_pp'], sign=True)}** | "
+            f"{de(p['p'], 4)} |"
+        )
+    L += [
+        "",
+        "Beide Gruppen schrumpfen; die Differenz gibt an, um wie viele Prozentpunkte die "
+        "Umgebungsfragen weniger stark zurückgehen. Sie ist der Index-Abstand × N 2024 / N 2022 "
+        "(gleiche Rangfolge im Permutationstest).",
+        "",
+        "## Index je Gruppe (nachrangig)",
         "",
         "| Variante | Tags G / U | G 2023 | G 2024 | U 2023 | U 2024 | Abstand 2024 | "
         "Abstand 2025 | Abstand 2026 |",

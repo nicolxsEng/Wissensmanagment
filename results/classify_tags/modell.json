@@ -1,0 +1,15 @@
+{
+  "datum": "2026-11-30T01:23:54",
+  "verfahren": "setfit_ohne_tags",
+  "mit_tags": false,
+  "test_macro_f1": 0.5982129560685033,
+  "params": "{\"base_model\": \"sentence-transformers/all-mpnet-base-v2\", \"num_iterations\": 10, \"num_epochs\": 1, \"batch_size\": 16, \"max_seq_length\": 256, \"seed\": 20261116}",
+  "trainiert_auf": 477,
+  "angewendet_auf": 22829,
+  "prompt": "fragen_tags",
+  "prompt_hash": "2dfc55201c82",
+  "revisionen": {
+    "sentence-transformers/all-mpnet-base-v2": "e8c3b32edf5434bc2275fc9bab85f82640a19130"
+  },
+  "korrektur_forman": false
+}

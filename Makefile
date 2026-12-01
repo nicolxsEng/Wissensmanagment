@@ -3,7 +3,7 @@
 PY := uv run python
 
 .PHONY: help setup test lint data metrics tags coding-tags agreement-tags samples groups its \
-        agreement-questions classify topics checks answerers ai-mentions figures tables report all
+        agreement-questions classify text-tags topics checks answerers ai-mentions figures tables report all
 
 help:
 	@grep -E '^[a-z-]+:.*## ' Makefile | awk 'BEGIN{FS=":.*## "}{printf "  %-20s %s\n", $$1, $$2}'
@@ -46,6 +46,17 @@ agreement-questions: ## AP09 Kappa Doppelkodierung, Labels
 
 classify: ## AP10 Klassifikation (lokal; Zero-Shot läuft länger)
 	$(PY) scripts/10_classify.py
+
+text-tags: ## D35 Einordnung je Frage aus Text + Tags (LLM-Läufe dauern Stunden)
+	$(PY) scripts/18_text_tags.py prepare
+	$(PY) scripts/18_text_tags.py kal
+	$(PY) scripts/18_text_tags.py fragen
+	$(PY) scripts/18_text_tags.py pruef
+	$(PY) scripts/18_text_tags.py agree
+	$(PY) scripts/18_text_tags.py select
+	$(PY) scripts/18_text_tags.py test
+	$(PY) scripts/18_text_tags.py apply
+	$(PY) scripts/18_text_tags.py report
 
 topics: ## AP11 Themenanalyse
 	$(PY) scripts/11_topics.py

@@ -136,3 +136,35 @@ class ZeroShotClassifier:
         self.seconds = time.perf_counter() - t0
         out = out if isinstance(out, list) else [out]
         return [inv[o["labels"][0]] for o in out]
+
+
+class TagRule:
+    """Basislinie für die Variante Text + Tags (D35): Einordnung nur über die Tag-Gruppen.
+
+    U, wenn die Frage einen Umgebungs-Tag trägt; sonst G, wenn sie einen Grundlagen-Tag trägt;
+    sonst G (häufigste Klasse). S kann die Regel nicht vorhersagen. Liest die Zeile „Tags: …“.
+    """
+
+    name = "tag_rule"
+
+    def __init__(self, groups: dict[str, list[str]]):
+        self.g, self.u = set(groups["G"]), set(groups["U"])
+        self.params = {"regel": "U-Tag -> U, sonst G-Tag -> G, sonst G",
+                       "n_g": len(self.g), "n_u": len(self.u)}  # fmt: skip
+
+    def fit(self, texts=None, labels=None) -> "TagRule":
+        return self
+
+    @staticmethod
+    def _tags(text: str) -> set[str]:
+        for line in text.split("\n")[:3]:
+            if line.startswith("Tags: "):
+                return {t.strip() for t in line[6:].split(",")}
+        return set()
+
+    def predict(self, texts: list[str]) -> list[str]:
+        out = []
+        for t in texts:
+            tags = self._tags(t)
+            out.append("U" if tags & self.u else "G")
+        return out

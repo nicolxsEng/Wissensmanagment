@@ -41,3 +41,26 @@ def test_tfidf_baseline_learns_toy_data():
     labels = ["U"] * 15 + ["G"] * 15
     m = TfidfLogReg().fit(texts, labels)
     assert m.predict(["docker port mapping", "loop over list"]) == ["U", "G"]
+
+
+def test_model_input_tags_puts_tags_after_title():
+    from sov.classify.data import model_input_tags
+
+    s = model_input_tags("Title", ["python", "pip"], "Body", "x = 1")
+    assert s.startswith("Title\nTags: python, pip\n\nBody")
+    assert "Code (Auszug): x = 1" in s
+    assert model_input_tags("T", [], "B", "").startswith("T\nTags: (keine)\n\nB")
+
+
+def test_tag_rule():
+    from sov.classify.candidates import TagRule
+    from sov.classify.data import model_input_tags
+
+    rule = TagRule({"G": ["python", "arrays"], "U": ["docker", "pip"]}).fit([], [])
+    texts = [
+        model_input_tags("a", ["python", "pip"], "b", ""),  # U-Tag hat Vorrang
+        model_input_tags("a", ["arrays"], "b", ""),
+        model_input_tags("a", ["haskell"], "b", ""),  # keine Gruppe -> G (häufigste Klasse)
+        "Titel ohne Tag-Zeile",
+    ]
+    assert rule.predict(texts) == ["U", "G", "G", "G"]

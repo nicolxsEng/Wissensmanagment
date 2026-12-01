@@ -16,6 +16,9 @@ Abhaken mit `[x]`.
 
 ## 3 Ergebnisse durchsehen (beide, ca. 15 min)
 
+- [ ] `docs/feedback_abgleich.md` lesen: Abgleich mit dem Feedback der Betreuerin, Bewertung jeder Entscheidung, Literatur zu Klassifikationsansätzen. Punkt 5 (Klassifikation je Frage aus Text **und** Tags) ist umgesetzt (D35, `results/classify_tags/bericht.md`, F24, T7b): Kriterium Macro-F1 0,70 knapp verfehlt (0,60, weil keine der 3 S-Testfragen erkannt), daher nach der vorab festgelegten Regel nur Gegenprobe; gleiche Richtung wie Tags und Text. Seit 01.12.2026 sind beide Text-Klassifikatoren auf alle 1.291.695 klassischen Fragen angewendet (D36, `results/classify_all/bericht.md`, T7c): Zahlen gezählt statt hochgerechnet, Ergebnis praktisch gleich. Offen: kleiner menschlicher Goldstandard (Punkt 6) – im Coaching klären.
+- [ ] Quellen im Entscheidungsprotokoll (`docs/entscheidungen.md`, Spalte „Quelle“): mit ○ markierte am Original prüfen, bevor sie im Paper stehen.
+
 - [ ] `results/ergebnisse.md` lesen: Kurzfassung aller Ergebnisse je Teilfrage mit Verweis auf Abbildungen (`figures/`) und Tabellen (`tables/tabellen.md`). Zahlen fürs Paper nur aus `results/kennzahlen.json`.
 
 - [ ] `docs/ki_einsatz.md`: Tabelle „Ergebnisse der Prüfung“ ansehen (Prüfung durch Ministral bestanden: Tags κ 0,85, Fragen κ 0,82; `results/pruefung.md`)
@@ -24,8 +27,9 @@ Abhaken mit `[x]`.
 
 ## 4 Offene Entscheidungen
 
-- [ ] Schwelle für „erkennbare Expert:innen“: ≥ 3 Antworten (Gegenproben 2 und 5). Passt das?
+- [x] ~~Schwelle für „erkennbare Expert:innen“~~ entfällt (Leonardi-Teil gestrichen, D34)
 - [ ] AP15 (KI-Erwähnungen im Fragetext) machen oder weglassen?
+- [ ] D35 im Coaching zeigen: Soll die Messung aus Text + Tags trotz verfehltem Kriterium (nur wegen S, nur G/U 0,91) stärker gewichtet werden? Nach den vorab festgelegten Regeln bleibt sie Gegenprobe; jede Änderung müsste im Paper als nachträgliche Abweichung stehen.
 - [ ] Format des Papers (Word, LaTeX, Typst). Tabellen liegen schon als LaTeX (Präambel: `booktabs, amssymb, array, adjustbox`), Markdown und CSV vor; Abbildungen als PDF und PNG.
 
 ## 7 Fürs Paper

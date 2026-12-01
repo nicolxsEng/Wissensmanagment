@@ -1,6 +1,6 @@
 # Kodierleitfaden: Einordnung von Fragetexten (Entwurf)
 
-*Version 0.2 · 16.11.2026 (Zusatzregeln nach der Kalibrierung) · Version 0.1 · 15.11.2026 · nach der Kalibrierung (30 Fragen) schärfen, danach einfrieren. Aus diesem Leitfaden werden auch die Hypothesensätze des Zero-Shot-Modells in AP10 abgeleitet.*
+*Version 0.3 · 29.11.2026 (Variante Text + Tags, D35) · Version 0.2 · 16.11.2026 (Zusatzregeln nach der Kalibrierung) · Version 0.1 · 15.11.2026 · nach der Kalibrierung (30 Fragen) schärfen, danach einfrieren. Aus diesem Leitfaden werden auch die Hypothesensätze des Zero-Shot-Modells in AP10 abgeleitet.*
 
 ## Ziel
 
@@ -30,6 +30,17 @@ Jede Frage wird **allein anhand von Titel und Text** einer von drei Kategorien z
 - **Ein Framework-, Bibliotheks- oder Werkzeugname macht eine Frage nicht zu U.** Dokumentiertes, versionsunabhängiges Verhalten einer Sprache, eines Frameworks oder einer Bibliothek gilt als allgemeines Programmierwissen → G.
 - **Logikfehler, falsche Verwendung einer Schnittstelle, Rekursion, Zustand, zeitliche Abläufe oder Datenverarbeitung**, die sich aus dem gezeigten Code erklären lassen → G.
 - **„Wie mache ich X?“ mit konkretem technischem Ziel** ist eine Problemlösungsfrage (G oder U), nicht S. S nur für Meinungen, Empfehlungen, Vergleiche ohne konkretes Problem, rein konzeptionelle Fragen ohne Aufgabe oder unklare Fragen.
+
+## Variante Text + Tags (Version 0.3, 29.11.2026, D35)
+
+Für die zweite Messung je Frage (Feedback der Betreuerin: Text **und** Tags) sehen die Kodiermodelle zusätzlich die **Tags** der Frage. Jahr und Score bleiben ausgeblendet. Kategorien, Entscheidungsweg und Zusatzregeln gelten unverändert; dazu:
+
+- **Tags sind Kontext, keine Entscheidung.** Die Fragenden vergeben sie selbst; sie zeigen Sprache, Framework, Plattform oder Werkzeug.
+- Ein **Umgebungs-Tag** (z. B. `docker`, `azure`, `pip`) macht eine Frage nicht automatisch zu U: Liegt die Ursache im gezeigten Code, bleibt es G.
+- Ein **Sprach- oder Framework-Tag** macht eine Frage nicht automatisch zu G: Scheitert z. B. die Installation oder der Build, ist es U.
+- Tags helfen, wenn der Text allein unklar ist (z. B. welches Werkzeug oder welche Plattform betroffen ist). Entscheidend bleibt **die Ursache des Problems**.
+
+Die ursprüngliche Variante (nur Text, Version 0.2) bleibt unverändert bestehen und wird weiter berichtet.
 
 ## Grenzfälle
 

@@ -2,6 +2,7 @@
 
 Eingabe je Frage: Titel + Fließtext mit [CODE]-Platzhaltern + Auszug aus dem Code, gekürzt.
 Keine Tags, kein Jahr, kein Score (gleiche Information wie in der Kodier-App, D05/D18).
+Variante Text + Tags (D35): zusätzlich die Tags nach dem Titel (`model_input_tags`).
 """
 
 import polars as pl
@@ -19,6 +20,28 @@ def model_input(
     if body_code and body_code.strip():
         s += "\n\nCode (Auszug): " + body_code.strip()[:CODE_EXCERPT_CHARS]
     return s[:max_chars]
+
+
+def model_input_tags(
+    title: str, tags: list[str], body_text: str, body_code: str,
+    max_chars: int = config.CODING_VIEW_MAX_CHARS,
+) -> str:  # fmt: skip
+    """Variante Text + Tags (D35): Tags direkt nach dem Titel, damit sie auch bei gekürzter
+    Eingabe (SetFit: 256 Token) immer gesehen werden."""
+    s = f"{title}\nTags: {', '.join(tags) if tags else '(keine)'}\n\n{body_text}".strip()
+    if body_code and body_code.strip():
+        s += "\n\nCode (Auszug): " + body_code.strip()[:CODE_EXCERPT_CHARS]
+    return s[:max_chars]
+
+
+def with_inputs_tags(df: pl.DataFrame) -> pl.DataFrame:
+    """Wie with_inputs, mit Spalte `tags` (Liste, Synonyme zusammengeführt)."""
+    texts = [
+        model_input_tags(t, [] if g is None else list(g), b or "", c or "")
+        for t, g, b, c in zip(df["title"], df["tags"], df["body_text"], df["body_code"],
+                              strict=True)
+    ]  # fmt: skip
+    return df.with_columns(text=pl.Series(texts))
 
 
 def with_inputs(df: pl.DataFrame) -> pl.DataFrame:

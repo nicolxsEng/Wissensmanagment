@@ -165,3 +165,15 @@ def test_group_question_metrics():
     assert u22["n"] == 2 and u22["body_len_median"] == 400 and u22["closed_share"] == 1.0
     assert u22["body_len_q25"] == 350  # lineare Interpolation wie in metrics.py
     assert m.filter(pl.col("year") == 2024).height == 1  # G 2024 ohne Fragen: keine Zeile
+
+
+def test_gap_pp_equals_difference_of_percent_changes():
+    """Index-Abstand × N_y/N_b = Differenz der prozentualen Veränderung der Anzahlen (Pp.)."""
+    from sov.groups import gap_pp
+
+    n_b, n_y = 1000, 250  # alle Fragen Basisjahr / Vergleichsjahr
+    g_b, g_y, u_b, u_y = 500, 100, 60, 20  # Fragen je Gruppe
+    idx_g = (g_y / n_y) / (g_b / n_b) * 100  # 80
+    idx_u = (u_y / n_y) / (u_b / n_b) * 100  # 133,3
+    direct = ((u_y / u_b - 1) - (g_y / g_b - 1)) * 100  # −66,7 − (−80) = +13,3
+    assert abs(gap_pp(idx_u - idx_g, n_y, n_b) - direct) < 1e-9

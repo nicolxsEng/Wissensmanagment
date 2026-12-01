@@ -1,8 +1,19 @@
 # Gruppenvergleich Grundlagen gegen Umgebung (AP07)
 
-Erzeugt: 18.11.2026 22:29 (8 s). Klassische Fragen, Synonyme zusammengeführt. Anteil = Fragen mit ≥ 1 Tag der Gruppe / alle Fragen des Oktobers; Index 2022 = 100; Abstand = Index U − Index G. Gruppen: nur Tags, die beide Modelle gleich einordneten (D25, D26).
+Erzeugt: 29.11.2026 18:28 (7 s). Klassische Fragen, Synonyme zusammengeführt. Anteil = Fragen mit ≥ 1 Tag der Gruppe / alle Fragen des Oktobers; Index 2022 = 100; Abstand = Index U − Index G. Gruppen: nur Tags, die beide Modelle gleich einordneten (D25, D26).
 
-## Index je Gruppe
+## Fragen je Gruppe (absolut) und Veränderung in % (Hauptdarstellung, D34)
+
+| Variante | G 2022 | G 2024 | Veränderung G | U 2022 | U 2024 | Veränderung U | Differenz U − G (Pp.) | p (Permutation) |
+|---|---|---|---|---|---|---|---|---|
+| Runde 2 (Hauptauswertung) | 56.056 | 10.282 | -81,7 % | 7.110 | 1.996 | -71,9 % | **+9,7** | 0,0043 |
+| Runde 1 (Gegenprobe) | 29.264 | 4.049 | -86,2 % | 10.221 | 2.747 | -73,1 % | **+13,0** | 0,0001 |
+| Kern beider Runden (Gegenprobe) | 28.365 | 3.891 | -86,3 % | 4.792 | 1.236 | -74,2 % | **+12,1** | 0,0023 |
+| von der Prüfinstanz bestätigt (Gegenprobe, D30) | 55.329 | 10.118 | -81,7 % | 7.110 | 1.996 | -71,9 % | **+9,8** | 0,0030 |
+
+Beide Gruppen schrumpfen; die Differenz gibt an, um wie viele Prozentpunkte die Umgebungsfragen weniger stark zurückgehen. Sie ist der Index-Abstand × N 2024 / N 2022 (gleiche Rangfolge im Permutationstest).
+
+## Index je Gruppe (nachrangig)
 
 | Variante | Tags G / U | G 2023 | G 2024 | U 2023 | U 2024 | Abstand 2024 | Abstand 2025 | Abstand 2026 |
 |---|---|---|---|---|---|---|---|---|

@@ -1,10 +1,10 @@
-**T6** Gruppenvergleich: Index (2022 = 100), Abstand Umgebung − Grundlagen, Gegenproben
+**T6** Gruppenvergleich: Fragen je Gruppe 2022 und 2024, Veränderung und Gegenproben
 
-| Variante | Tags G/U | Index G 2024 | Index U 2024 | Abstand 2023 | Abstand 2024 | Perzentil (p) | Spanne Weglassen | Placebo 2019→2021 (p) |
-|---|---|---|---|---|---|---|---|---|
-| Runde 2 (Hauptauswertung) | 155/14 | 83,7 | 128,2 | +29,2 | +44,4 | 99,6 (0,004) | +27,3 bis +53,6 | +3,1 (0,51) |
-| Runde 1 | 63/28 | 63,2 | 122,7 | +42,0 | +59,5 | 100,0 (0,000) | +56,9 bis +62,2 | −9,1 (0,80) |
-| Kern beider Runden | 59/12 | 62,6 | 117,8 | +38,4 | +55,1 | 99,8 (0,002) | +50,0 bis +61,6 | −1,3 (0,57) |
-| von der Prüfinstanz bestätigt | 147/14 | 83,5 | 128,2 | +29,5 | +44,7 | 99,7 (0,003) | +27,6 bis +53,9 | +3,2 (0,50) |
+| Variante | Tags G/U | Fragen G 2022→2024 | Δ G | Fragen U 2022→2024 | Δ U | Anteil U | Δ U − Δ G (p) | Weglassen | Placebo 2019→2021 (p) |
+|---|---|---|---|---|---|---|---|---|---|
+| Runde 2 (Hauptauswertung) | 155/14 | 56.056 → 10.282 | −81,7 % | 7.110 → 1.996 | −71,9 % | 6,7 % → 8,6 % | +9,7 Pp. (0,004) | +6,0 bis +11,7 | +2,4 (0,51) |
+| Runde 1 | 63/28 | 29.264 → 4.049 | −86,2 % | 10.221 → 2.747 | −73,1 % | 9,7 % → 11,9 % | +13,0 Pp. (0,000) | +12,5 bis +13,6 | −7,1 (0,80) |
+| Kern beider Runden | 59/12 | 28.365 → 3.891 | −86,3 % | 4.792 → 1.236 | −74,2 % | 4,5 % → 5,3 % | +12,1 Pp. (0,002) | +10,9 bis +13,5 | −1,0 (0,57) |
+| von der Prüfinstanz bestätigt | 147/14 | 55.329 → 10.118 | −81,7 % | 7.110 → 1.996 | −71,9 % | 6,7 % → 8,6 % | +9,8 Pp. (0,003) | +6,0 bis +11,8 | +2,5 (0,50) |
 
-*Klassische Fragen; eine Frage zählt zu jeder Gruppe, von der sie einen Tag trägt. Perzentil/p: Permutationstest mit 10.000 Zufallsgruppen gleicher Größe aus den 269 Kandidaten-Tags (einseitig). Spanne Weglassen: Abstand 2024 ohne jeweils einen Tag. Placebo: dieselbe Rechnung für 2019 → 2021.*
+*Klassische Fragen; eine Frage zählt zu jeder Gruppe, von der sie einen Tag trägt. Δ U − Δ G: um wie viele Prozentpunkte Umgebungsfragen weniger stark zurückgehen; p aus dem Permutationstest mit 10.000 Zufallsgruppen gleicher Größe aus den 269 Kandidaten-Tags (einseitig). Weglassen: Spanne ohne jeweils einen Tag. Placebo: dieselbe Rechnung für 2019 → 2021 vor ChatGPT.*

@@ -1,6 +1,6 @@
 # Ergebnisse (Kurzfassung, AP13)
 
-Erzeugt: 19.11.2026 13:55 aus `results/kennzahlen.json`. Beschreibend: Veränderungen und Abweichungen vom Trend, keine Ursachen. Hauptvergleich 2022 → 2024; 2025/2026 nur Bestätigung (kleine Fallzahlen).
+Erzeugt: 01.12.2026 06:07 aus `results/kennzahlen.json`. Beschreibend: Veränderungen und Abweichungen vom Trend, keine Ursachen. Hauptvergleich 2022 → 2024; 2025/2026 nur Bestätigung (kleine Fallzahlen).
 
 ## Datenbasis
 
@@ -10,16 +10,18 @@ Erzeugt: 19.11.2026 13:55 aus `results/kennzahlen.json`. Beschreibend: Veränder
 
 - **Fragen:** 2022 → 2023 −50,5 %, → 2024 −78,1 %; Abweichung vom Trend 2015–2022 −50,2 % (2023) bzw. −76,2 % (2024), jeweils unterhalb des Vorhersageintervalls (F01, F02, T2, T3).
 - **Antwortverhalten 2022 → 2024:** unbeantwortet 27,5 % → 32,0 %; Antwort in 24 h 64,4 % → 55,8 %; akzeptierte Antwort 38,0 % → 33,0 %; Median der Wartezeit 0,9 → 2,6 h. Alle vier weichen 2024 außerhalb des Vorhersageintervalls vom Trend ab (F03, F04, T3); die Gegenprobe Score ≥ 1 zeigt dieselbe Richtung (F05).
-- **Sichtbare Antwortende (A1):** 30.538 → 8.623 (−71,8 %), erkennbare Expert:innen −78,6 %; je 100 Fragen mehr Antwortende (28,9 → 37,2), Konzentration auf die aktivsten 10 % 58,0 % → 49,4 % (F07, T10).
+- **Antwortende:** 30.538 → 8.623 Konten mit mindestens einer Antwort (−71,8 %); je 100 Fragen 28,9 → 37,2 (F07, T10). Gezählt je Oktober, ohne Verfolgung einzelner Konten über Jahre.
 
 ## TF2 Grundlagen und Umgebung
 
 - **Gruppen:** 155 Grundlagen- und 14 Umgebungs-Tags, die beide Kodiermodelle gleich einordneten (κ = 0,22, Kriterium 0,61 nicht erfüllt); ein drittes Modell bestätigte die Gruppen (κ = 0,85); keine menschliche Prüfung (T4, T5).
-- **Index 2024 (2022 = 100):** Grundlagen 83,7, Umgebung 128,2, Abstand **+44,4** (2023: +29,2). Zufallsgruppen gleicher Größe erreichen das nur selten (Perzentil 99,6, p = 0,004); ohne einzelne Tags +27,3 (ohne azure) bis +53,6; Placebo 2019 → 2021 +3,1 (p = 0,51) (F08, F10, F13, T6).
-- **Gegenproben:** Runde 1 +59,5, Kern +55,1, von der Prüfinstanz bestätigte Tags +44,7 – Richtung in allen Varianten gleich (T6).
-- **Abweichung vom Trend 2024:** Grundlagen −22,2 % (unterhalb des Intervalls), Umgebung +5,9 % (innerhalb). Behaltensquote je Tag (Median): G 0,79, U 1,23 (F11, F12).
-- **Ohne Tags (Fragetexte, AP10):** Klassifikator setfit mit Macro-F1 0,76 [0,56; 0,94] gegen den Modellkonsens. Anteil Umgebung (korrigiert) 28 % (2022) → 48 % (2024) (F14, F15, T7).
-- **Antwortende je Gruppe (AP14), Index 2024:** Antwortende G 24,2, U 30,2; als Anteil an allen Antwortenden Abstand +21,3 (F23, T10).
+- **Beide Gruppen schrumpfen:** Fragen mit Grundlagen-Tag 56.056 → 10.282 (−81,7 %), mit Umgebungs-Tag 7.110 → 1.996 (−71,9 %); alle Fragen −78,1 %. Umgebungsfragen gehen um **9,7 Prozentpunkte** weniger stark zurück; ihr Anteil an allen Fragen steigt dadurch von 6,7 % auf 8,6 %, der der Grundlagenfragen sinkt von 53,0 % auf 44,4 % (F08, T6).
+- **Einordnung der Differenz:** Zufallsgruppen gleicher Größe erreichen sie nur selten (p = 0,004); ohne einzelne Tags +6,0 (ohne azure) bis +11,7 Pp.; Placebo 2019 → 2021 +2,4 Pp. (p = 0,51). 2025/2026 schrumpfen beide Gruppen um 94 % oder mehr, die Differenz wird klein (+2,0 bzw. +0,1 Pp.) (F10, F13).
+- **Gegenproben (Differenz in Pp.):** Runde 1 +13,0, Kern +12,1, von der Prüfinstanz bestätigte Tags +9,8; nur Fragen mit Score ≥ 1 deutlich kleiner (+2,7) – Richtung in allen Varianten gleich (T6).
+- **Abweichung vom Trend 2024:** Grundlagen −22,2 % (unterhalb des Intervalls), Umgebung +5,9 % (innerhalb). Veränderung je Tag (Median): G −83 %, U −73 % (F11, F12).
+- **Ohne Tags (Fragetexte, AP10):** Klassifikator setfit mit Macro-F1 0,76 [0,56; 0,94] gegen den Modellkonsens. Auf **alle 1.291.695 klassischen Fragen** 2015–2026 angewendet (D36, gezählt statt hochgerechnet): Anteil Umgebung 31 % (2022) → 46 % (2024), korrigiert 25 % → 45 %; Grundlagen 71.901 → 12.169 (−83 %, korrigiert −84 %), Umgebung 32.538 → 10.716 (−67 %, korrigiert −61 %). Der Fehler des Klassifikators bleibt; die neu trainierten Modelle vergeben auf den Stichprobenfragen zu 98,2 % dasselbe Label wie im Stichprobenlauf. Text und Tags messen nicht dasselbe (Umgebung 31 % gegen 7 % der Fragen 2022), zeigen aber dieselbe Richtung (F14, F15, T7, T7c).
+- **Je Frage aus Text + Tags (D35):** Referenz aus Qwen/Phi-4 mit Tags (κ = 0,59, Prüfmodell κ = 0,90); bester Klassifikator SetFit (nur Text) mit Macro-F1 0,60 [0,56; 0,63], nur G/U 0,91 (3 S-Testfragen). Auf alle Fragen angewendet (D36, gezählt; ohne Korrektur, weil sie für D35 nicht bestimmt ist): Anteil Umgebung 27 % (2022) → 41 % (2024) (AP10 ebenfalls gezählt: 31 % → 46 %); Grundlagen −82 %, Umgebung −67 % (Differenz +15,2 Pp.; Wiedergabe 98,9 %). Rolle: nur Gegenprobe (Kriterien aus D35 nicht erfüllt); F24, T7b, T7c.
+- **Antwortende je Gruppe:** auf Grundlagenfragen 19.137 → 4.626 (−75,8 %), auf Umgebungsfragen 3.062 → 924 (−69,8 %) (T10).
 
 ## TF3 Inhalte
 

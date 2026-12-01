@@ -2,6 +2,33 @@
 
 Erzeugt mit `scripts/13_tables.py`. Je Tabelle liegen in `tables/` CSV (ungerundet), Markdown und LaTeX (booktabs).
 
+**T0** Datengrundlage je Oktober 2008–2026 (Fallzahlen)
+
+| Jahr | Fragen | davon neue Typen | Score ≥ 1 | Antworten | im 7-Tage-Fenster | nur G-Tag | nur U-Tag | G und U | keine Gruppe | LLM-kodiert | klassifiziert | Themen-Titel |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2008 | 14.572 | 0 | 13.148 | 79.263 | 48.878 | 4.938 | 445 | 90 | 9.099 | 0 | 0 | 0 |
+| 2009 | 36.316 | 0 | 25.309 | 110.779 | 81.333 | 13.651 | 840 | 149 | 21.676 | 0 | 0 | 0 |
+| 2010 | 63.754 | 0 | 43.854 | 153.513 | 114.187 | 23.397 | 1.434 | 295 | 38.628 | 0 | 0 | 0 |
+| 2011 | 101.000 | 0 | 64.449 | 207.663 | 160.876 | 37.414 | 2.811 | 508 | 60.267 | 0 | 0 | 0 |
+| 2012 | 149.906 | 0 | 91.612 | 274.912 | 219.787 | 56.343 | 4.459 | 819 | 88.285 | 0 | 0 | 0 |
+| 2013 | 183.847 | 0 | 92.712 | 314.076 | 252.591 | 76.444 | 4.754 | 1.118 | 101.531 | 0 | 0 | 0 |
+| 2014 | 172.630 | 0 | 78.743 | 256.761 | 208.229 | 69.900 | 5.728 | 1.009 | 95.993 | 0 | 0 | 0 |
+| 2015 | 186.030 | 0 | 93.697 | 263.796 | 218.595 | 75.466 | 6.841 | 1.313 | 102.410 | 50 | 2.000 | 882 |
+| 2016 | 175.227 | 0 | 82.799 | 238.845 | 197.479 | 75.279 | 7.117 | 1.459 | 91.372 | 50 | 2.000 | 882 |
+| 2017 | 169.633 | 0 | 77.522 | 225.214 | 186.476 | 77.131 | 7.206 | 1.451 | 83.845 | 50 | 2.000 | 882 |
+| 2018 | 160.371 | 0 | 73.712 | 208.828 | 175.269 | 72.216 | 7.813 | 1.465 | 78.877 | 50 | 2.000 | 882 |
+| 2019 | 152.587 | 0 | 66.871 | 192.077 | 161.959 | 71.789 | 7.593 | 1.734 | 71.471 | 50 | 2.000 | 882 |
+| 2020 | 141.748 | 0 | 59.548 | 168.276 | 144.074 | 71.385 | 7.351 | 1.897 | 61.115 | 50 | 2.000 | 882 |
+| 2021 | 118.763 | 0 | 47.570 | 135.790 | 116.536 | 60.155 | 6.358 | 1.718 | 50.532 | 50 | 2.000 | 882 |
+| 2022 | 105.739 | 0 | 37.034 | 114.622 | 100.313 | 54.426 | 5.480 | 1.630 | 44.203 | 50 | 2.000 | 882 |
+| 2023 | 52.333 | 0 | 18.334 | 52.274 | 44.401 | 23.992 | 3.232 | 960 | 24.149 | 50 | 2.000 | 882 |
+| 2024 | 23.161 | 0 | 8.888 | 23.309 | 20.167 | 9.821 | 1.535 | 461 | 11.344 | 50 | 2.000 | 882 |
+| 2025 | 5.262 | 41 | 2.499 | 4.769 | 4.163 | 1.981 | 319 | 87 | 2.834 | 50 | 2.000 | 882 |
+| 2026 | 949 | 67 | 377 | 1.015 | 954 | 300 | 39 | 10 | 533 | 50 | 829 | 882 |
+
+*Vollerhebung über die Stack Exchange API (Download 11.–14.11.2026). Gruppenspalten: klassische Fragen nach Tags der Hauptauswertung (G 155, U 14 Tags; „G und U“ zählt in beiden Gruppen). Stichproben: LLM-kodiert = Referenzfragen (50 je Jahr 2015–2026), klassifiziert = 2.000 je Jahr (2026 alle klassischen ohne die LLM-kodierten), Themen = 882 Titel je Jahr. Gelöschte Fragen und Antworten sind nicht enthalten.*
+
+
 **T1** Kennzahlen K1–K9 je Oktober 2008–2026
 
 | Jahr | K1 Fragen | neue Typen | K2 Antw./Frage | K3 unbeantw. | K4 Std. | K5 in 24 h | K6 akzept. | K8 Zeichen | K9 KI-Tag |
@@ -103,16 +130,16 @@ Erzeugt mit `scripts/13_tables.py`. Je Tabelle liegen in `tables/` CSV (ungerund
 *Runde 2 (Prompt v3, D25/D26); Synonyme zusammengeführt (D15).*
 
 
-**T6** Gruppenvergleich: Index (2022 = 100), Abstand Umgebung − Grundlagen, Gegenproben
+**T6** Gruppenvergleich: Fragen je Gruppe 2022 und 2024, Veränderung und Gegenproben
 
-| Variante | Tags G/U | Index G 2024 | Index U 2024 | Abstand 2023 | Abstand 2024 | Perzentil (p) | Spanne Weglassen | Placebo 2019→2021 (p) |
-|---|---|---|---|---|---|---|---|---|
-| Runde 2 (Hauptauswertung) | 155/14 | 83,7 | 128,2 | +29,2 | +44,4 | 99,6 (0,004) | +27,3 bis +53,6 | +3,1 (0,51) |
-| Runde 1 | 63/28 | 63,2 | 122,7 | +42,0 | +59,5 | 100,0 (0,000) | +56,9 bis +62,2 | −9,1 (0,80) |
-| Kern beider Runden | 59/12 | 62,6 | 117,8 | +38,4 | +55,1 | 99,8 (0,002) | +50,0 bis +61,6 | −1,3 (0,57) |
-| von der Prüfinstanz bestätigt | 147/14 | 83,5 | 128,2 | +29,5 | +44,7 | 99,7 (0,003) | +27,6 bis +53,9 | +3,2 (0,50) |
+| Variante | Tags G/U | Fragen G 2022→2024 | Δ G | Fragen U 2022→2024 | Δ U | Anteil U | Δ U − Δ G (p) | Weglassen | Placebo 2019→2021 (p) |
+|---|---|---|---|---|---|---|---|---|---|
+| Runde 2 (Hauptauswertung) | 155/14 | 56.056 → 10.282 | −81,7 % | 7.110 → 1.996 | −71,9 % | 6,7 % → 8,6 % | +9,7 Pp. (0,004) | +6,0 bis +11,7 | +2,4 (0,51) |
+| Runde 1 | 63/28 | 29.264 → 4.049 | −86,2 % | 10.221 → 2.747 | −73,1 % | 9,7 % → 11,9 % | +13,0 Pp. (0,000) | +12,5 bis +13,6 | −7,1 (0,80) |
+| Kern beider Runden | 59/12 | 28.365 → 3.891 | −86,3 % | 4.792 → 1.236 | −74,2 % | 4,5 % → 5,3 % | +12,1 Pp. (0,002) | +10,9 bis +13,5 | −1,0 (0,57) |
+| von der Prüfinstanz bestätigt | 147/14 | 55.329 → 10.118 | −81,7 % | 7.110 → 1.996 | −71,9 % | 6,7 % → 8,6 % | +9,8 Pp. (0,003) | +6,0 bis +11,8 | +2,5 (0,50) |
 
-*Klassische Fragen; eine Frage zählt zu jeder Gruppe, von der sie einen Tag trägt. Perzentil/p: Permutationstest mit 10.000 Zufallsgruppen gleicher Größe aus den 269 Kandidaten-Tags (einseitig). Spanne Weglassen: Abstand 2024 ohne jeweils einen Tag. Placebo: dieselbe Rechnung für 2019 → 2021.*
+*Klassische Fragen; eine Frage zählt zu jeder Gruppe, von der sie einen Tag trägt. Δ U − Δ G: um wie viele Prozentpunkte Umgebungsfragen weniger stark zurückgehen; p aus dem Permutationstest mit 10.000 Zufallsgruppen gleicher Größe aus den 269 Kandidaten-Tags (einseitig). Weglassen: Spanne ohne jeweils einen Tag. Placebo: dieselbe Rechnung für 2019 → 2021 vor ChatGPT.*
 
 
 **T7** Vergleich der Klassifikationsverfahren auf der gesperrten Testmenge
@@ -124,6 +151,38 @@ Erzeugt mit `scripts/13_tables.py`. Je Tabelle liegen in `tables/` CSV (ungerund
 | Zero-Shot (DeBERTa-v3-large) | 0,51 [0,22; 0,59] | 44 % | 0,08 | 0,58 | 0,86 | 121 |
 
 *Referenz: Konsens der beiden Modelle; Kriterium Macro-F1 ≥ 0,70. Jeder Kandidat einmal auf der Testmenge ausgewertet (Sperrdatei). Nur 3 S-Testfragen, daher breites Intervall.*
+
+
+**T7b** Einordnung je Frage aus Text + Tags (D35): Vergleich der Verfahren
+
+| Verfahren | Eingabe | Macro-F1 [95-%-KI] | Genauigkeit | F1 G | F1 U | F1 S | Testfragen |
+|---|---|---|---|---|---|---|---|
+| SetFit (Gewinner) | nur Text | 0,60 [0,56; 0,63] | 89 % | 0,92 | 0,87 | 0,00 | 123 |
+| SetFit | Text + Tags | 0,60 [0,55; 0,63] | 89 % | 0,93 | 0,87 | 0,00 | 123 |
+| TF-IDF + log. Regression | Text + Tags | 0,55 [0,50; 0,59] | 83 % | 0,87 | 0,76 | 0,00 | 123 |
+| Tag-Regel (nur Tag-Gruppen) | nur Tags | 0,40 [0,33; 0,46] | 71 % | 0,81 | 0,38 | 0,00 | 123 |
+
+*Referenz: Konsens von Qwen3.5-9B und Phi-4 mit Tags (κ = 0,59, 477 Fragen); Prüfung durch Ministral 3: κ = 0,90 (bestätigt). Eigene gesperrte Testmenge, jeder Kandidat einmal. „nur Text“ = gleiche neue Referenz, aber ohne Tags in der Eingabe. Macro-F1 ≥ 0,70 nötig für die Hauptmessung (D35); unter den 3 S-Testfragen traf kein Verfahren eine. Die Variante aus AP10 (T7) bleibt bestehen.*
+
+
+**T7c** Alle klassischen Fragen 2015–2026 nach Kategorie aus dem Fragetext (D36, gezählt)
+
+| Jahr | Fragen | G AP10 | U AP10 | S AP10 | G D35 | U D35 | S D35 |
+|---|---|---|---|---|---|---|---|
+| 2015 | 186.030 | 126.537 (68,0 %) | 55.224 (29,7 %) | 4.269 (2,3 %) | 134.789 (72,5 %) | 48.454 (26,0 %) | 2.787 (1,5 %) |
+| 2016 | 175.227 | 117.902 (67,3 %) | 53.676 (30,6 %) | 3.649 (2,1 %) | 126.213 (72,0 %) | 46.734 (26,7 %) | 2.280 (1,3 %) |
+| 2017 | 169.633 | 113.668 (67,0 %) | 52.563 (31,0 %) | 3.402 (2,0 %) | 121.818 (71,8 %) | 45.740 (27,0 %) | 2.075 (1,2 %) |
+| 2018 | 160.371 | 107.037 (66,7 %) | 50.377 (31,4 %) | 2.957 (1,8 %) | 114.703 (71,5 %) | 43.860 (27,3 %) | 1.808 (1,1 %) |
+| 2019 | 152.587 | 102.422 (67,1 %) | 47.499 (31,1 %) | 2.666 (1,7 %) | 109.665 (71,9 %) | 41.304 (27,1 %) | 1.618 (1,1 %) |
+| 2020 | 141.748 | 96.979 (68,4 %) | 42.909 (30,3 %) | 1.860 (1,3 %) | 103.393 (72,9 %) | 37.292 (26,3 %) | 1.063 (0,7 %) |
+| 2021 | 118.763 | 80.542 (67,8 %) | 36.615 (30,8 %) | 1.606 (1,4 %) | 85.955 (72,4 %) | 31.934 (26,9 %) | 874 (0,7 %) |
+| 2022 | 105.739 | 71.901 (68,0 %) | 32.538 (30,8 %) | 1.300 (1,2 %) | 76.483 (72,3 %) | 28.546 (27,0 %) | 710 (0,7 %) |
+| 2023 | 52.333 | 29.761 (56,9 %) | 21.947 (41,9 %) | 625 (1,2 %) | 32.789 (62,7 %) | 19.207 (36,7 %) | 337 (0,6 %) |
+| 2024 | 23.161 | 12.169 (52,5 %) | 10.716 (46,3 %) | 276 (1,2 %) | 13.619 (58,8 %) | 9.424 (40,7 %) | 118 (0,5 %) |
+| 2025 | 5.221 | 2.291 (43,9 %) | 2.896 (55,5 %) | 34 (0,7 %) | 2.685 (51,4 %) | 2.519 (48,2 %) | 17 (0,3 %) |
+| 2026 | 882 | 428 (48,5 %) | 440 (49,9 %) | 14 (1,6 %) | 475 (53,9 %) | 400 (45,4 %) | 7 (0,8 %) |
+
+*Beide Text-Klassifikatoren auf jede Frage angewendet (Gegenproben; Hauptmessung bleiben die Tag-Gruppen). G = Grundlagen, U = Umgebung, S = Sonstige; Werte gezählt, nicht hochgerechnet, ohne Korrektur. Der Fehler des Klassifikators (T7, T7b) bleibt. Neu trainierte Modelle geben auf den 22.829 Stichprobenfragen 98,2 % (AP10) bzw. 98,9 % (D35) dieselben Labels wie im Stichprobenlauf.*
 
 
 **T8** Themen der Fragetitel (BERTopic), sortiert nach Veränderung des Anteils
@@ -178,18 +237,13 @@ Erzeugt mit `scripts/13_tables.py`. Je Tabelle liegen in `tables/` CSV (ungerund
 *Antworten im 7-Tage-Fenster; Score und Schließung heutige Werte. Kleine Fallzahlen.*
 
 
-**T10** Sichtbare Antwortende (Antworten im 7-Tage-Fenster auf klassische Fragen)
+**T10** Antwortende (Antworten im 7-Tage-Fenster auf klassische Fragen)
 
 | Kennzahl | 2015 | 2022 | 2024 | 2026 | Δ 2022→2024 |
 |---|---|---|---|---|---|
-| A1 Sichtbare Antwortende | 54.685 | 30.538 | 8.623 | 468 | −71,8 % |
+| Antwortende (Konten mit ≥ 1 Antwort) | 54.685 | 30.538 | 8.623 | 468 | −71,8 % |
 | Antwortende je 100 Fragen | 29,4 | 28,9 | 37,2 | 53,1 | +28,9 % |
-| A3 Erkennbare Expert:innen (≥ 3 Antworten) | 15.373 | 6.695 | 1.434 | 71 | −78,6 % |
-| A4 Anteil der Antworten der aktivsten 10 % | 57,9 % | 58,0 % | 49,4 % | 38,9 % | −14,8 % |
-| A5 Kontinuität (auch im Vorjahr aktiv) | 18,5 % | 16,8 % | 23,1 % | 31,6 % | +37,9 % |
-| A2 Antwortende, Grundlagen | 30.338 | 19.137 | 4.626 | 237 | −75,8 % |
-| A2 Antwortende, Umgebung | 4.648 | 3.062 | 924 | 29 | −69,8 % |
-| A3 Expert:innen, Grundlagen | 7.806 | 4.057 | 759 | 25 | −81,3 % |
-| A3 Expert:innen, Umgebung | 453 | 296 | 89 | 0 | −69,9 % |
+| Antwortende auf Grundlagenfragen | 30.338 | 19.137 | 4.626 | 237 | −75,8 % |
+| Antwortende auf Umgebungsfragen | 4.648 | 3.062 | 924 | 29 | −69,8 % |
 
-*Konten, nicht Personen; Antworten ohne Konto nicht gezählt (D17). Gruppen: Hauptauswertung. 2026 nur Bestätigung.*
+*Konten, nicht Personen; Antworten ohne Konto nicht gezählt (D17). Je Oktober gezählt, keine Verfolgung einzelner Konten über Jahre (D34). Gruppen: Hauptauswertung. 2026 nur Bestätigung.*

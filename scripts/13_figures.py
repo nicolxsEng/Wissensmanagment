@@ -45,12 +45,12 @@ FIGURES: dict[str, Callable[[], list[str]]] = {
     "F14": klassifikation.make_f14,
     "F15": klassifikation.make_f15,
     "F16": gruppen.make_f16,
-    "F23": gruppen.make_f23,
     "F17": F17_textlaenge.make,
     "F18": F18_ki_bezug.make,
     "F19": themen.make_f19,
     "F20": themen.make_f20,
     "F21": F21_top_tags.make,
+    "F24": klassifikation.make_f24,
 }
 
 

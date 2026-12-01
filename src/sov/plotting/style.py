@@ -5,7 +5,7 @@ Verwendung:
     apply_style()
     fig, ax = plt.subplots(figsize=FULL)
     ...
-    save_fig(fig, "F08_index_gruppen")
+    save_fig(fig, "F08_gruppen")
 """
 
 from collections.abc import Iterable
