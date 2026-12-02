@@ -40,6 +40,7 @@ from sov import config
 from sov.ai_mentions import context, scan_rows
 from sov.classify.data import model_input
 from sov.coding import write_sheet
+from sov.device import torch_device
 from sov.io import load_questions, load_texts
 from sov.pruefung import compare, questions_confirmed
 from sov.topics.core import N_KEYWORDS, vectorizer_kwargs
@@ -124,8 +125,7 @@ def st_model(key: str):
 
     spec = EMB[key]
     kw = {"model_kwargs": {"torch_dtype": torch.float16}} if spec["fp16"] else {}
-    device = "mps" if torch.backends.mps.is_available() else "cpu"
-    return SentenceTransformer(spec["name"], device=device,
+    return SentenceTransformer(spec["name"], device=torch_device(),
                                revision=config.MODEL_REVISIONS[spec["name"]], **kw)  # fmt: skip
 
 
@@ -286,8 +286,9 @@ def fastopic() -> None:
     np.random.seed(config.SEED)
     torch.manual_seed(config.SEED)
     t0 = time.perf_counter()
+    device = config.FASTOPIC_DEVICE or torch_device()
     model = FASTopic(k, preprocess=Preprocess(vocab_size=config.FASTOPIC_VOCAB),
-                     doc_embed_model=_Preset(), device=config.FASTOPIC_DEVICE,
+                     doc_embed_model=_Preset(), device=device,
                      low_memory=True, low_memory_batch_size=config.FASTOPIC_BATCH,
                      num_top_words=N_KEYWORDS, verbose=True)  # fmt: skip
     _top, theta = model.fit_transform(t["title"].to_list(), epochs=config.FASTOPIC_EPOCHS,
@@ -302,7 +303,7 @@ def fastopic() -> None:
     write_card("fastopic", {
         "datum": datetime.now().isoformat(timespec="seconds"), "titel": t.height, "themen": k,
         "epochen": config.FASTOPIC_EPOCHS, "batch": config.FASTOPIC_BATCH,
-        "vokabular": config.FASTOPIC_VOCAB, "geraet": config.FASTOPIC_DEVICE,
+        "vokabular": config.FASTOPIC_VOCAB, "geraet": device,
         "embedding_modell": EMB["qwen"]["name"], "seed": config.SEED,
         "pakete": {p: version(p) for p in ("fastopic", "topmost", "torch")},
         "laufzeit_s": round(time.perf_counter() - t0, 1),

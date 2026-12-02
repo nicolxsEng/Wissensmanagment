@@ -28,12 +28,22 @@ topics = [
     "umap-learn>=0.5",
     "hdbscan>=0.8.40",
     "fastopic>=1.0",
+    "torch>=2.7",
 ]
 # Klassifikation mit wenigen Beispielen (AP10)
-ml = ["setfit>=1.1", "sentence-transformers>=3.3", "transformers>=4.45", "sentencepiece>=0.2", "protobuf>=5"]
+ml = ["setfit>=1.1", "sentence-transformers>=3.3", "transformers>=4.45", "sentencepiece>=0.2", "protobuf>=5", "torch>=2.7"]
 
 [tool.uv]
 default-groups = ["dev"]
+
+# PyTorch mit CUDA für NVIDIA-GPUs unter Windows/Linux (D38); macOS nimmt PyPI (mps)
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu132", marker = "sys_platform == 'win32' or sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
 
 [build-system]
 requires = ["hatchling"]

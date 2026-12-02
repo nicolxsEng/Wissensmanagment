@@ -91,7 +91,7 @@ Merksatz: **Was ins Paper kommt, entsteht durch ein Skript. Notebooks dienen nur
 | Diagramme | **matplotlib** mit eigenem Stil (`src/sov/plotting/style.py`) | volle Kontrolle für druckfähige Abbildungen, Vektor-PDF für Word und LaTeX |
 | Themenanalyse | `bertopic`, `sentence-transformers` (optionale Gruppe `topics`) | etabliertes Verfahren, läuft auf dem M4 |
 | Klassifikation | `scikit-learn` (Basislinie), `setfit` und ein Zero-Shot-Modell über `transformers` (Gruppe `ml`) | die drei Kandidaten aus AP10 |
-| Modelle | alle lokal; Gewichte werden einmal von Hugging Face geladen, Name und Revision stehen in `config.py`; Rechnen auf der Apple-GPU (`mps`) | wiederholbar, kostenlos, Texte verlassen den Rechner nicht |
+| Modelle | alle lokal; Gewichte werden einmal von Hugging Face geladen, Name und Revision stehen in `config.py`; Rechnen auf der GPU (Apple `mps` oder NVIDIA `cuda`, D38) | wiederholbar, kostenlos, Texte verlassen den Rechner nicht |
 | Tests und Stil | `pytest`, `ruff` | Definitionen absichern |
 
 ### 3.3 Diagramme: einheitliche Regeln

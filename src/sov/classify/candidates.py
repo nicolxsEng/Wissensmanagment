@@ -14,12 +14,11 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 
 from sov import config
+from sov.device import torch_device
 
 
 def device() -> str:
-    import torch  # noqa: PLC0415
-
-    return "mps" if torch.backends.mps.is_available() else "cpu"
+    return torch_device()
 
 
 class TfidfLogReg:

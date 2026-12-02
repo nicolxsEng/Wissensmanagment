@@ -111,7 +111,7 @@ MODEL_REVISIONS[EMBEDDING_MODEL_D37] = "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
 FASTOPIC_VOCAB = 10_000  # Wörter im Vokabular (topmost Preprocess, englische Stoppwörter)
 FASTOPIC_BATCH = 20_000  # low_memory: Optimal Transport je Stapel (sonst dichte N×V-Matrix)
 FASTOPIC_EPOCHS = 200  # Standard des Pakets
-FASTOPIC_DEVICE = "mps"  # Apple-GPU (Machbarkeitstest 01.12.: läuft)
+FASTOPIC_DEVICE = None  # None = automatisch: cuda, mps, cpu (D38); Mac-Lauf 01.12.: mps
 
 # --- Sichtbare Antwortende (AP14)
 EXPERT_MIN_ANSWERS = 3  # erkennbare Expert:innen: >= 3 Antworten je Gruppe und Oktober

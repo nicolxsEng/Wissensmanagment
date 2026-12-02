@@ -23,6 +23,7 @@ import polars as pl
 
 from sov import config
 from sov.coding import write_sheet
+from sov.device import torch_device
 from sov.io import load_questions
 from sov.topics.core import (
     balanced_titles,
@@ -56,11 +57,9 @@ def model_revision(name: str) -> str:
 def embedding_model():
     """Lokales Satz-Embedding-Modell (einmal geladen, danach aus dem Zwischenspeicher)."""
     if not hasattr(embedding_model, "_m"):
-        import torch  # noqa: PLC0415
         from sentence_transformers import SentenceTransformer  # noqa: PLC0415
 
-        device = "mps" if torch.backends.mps.is_available() else "cpu"
-        embedding_model._m = SentenceTransformer(config.EMBEDDING_MODEL, device=device)
+        embedding_model._m = SentenceTransformer(config.EMBEDDING_MODEL, device=torch_device())
     return embedding_model._m
 
 
@@ -384,6 +383,7 @@ def main_run() -> None:
         "wie_vorheriger_lauf": same,
         "embedding_modell": config.EMBEDDING_MODEL,
         "embedding_revision": model_revision(config.EMBEDDING_MODEL),
+        "geraet": torch_device(),
         **info,
         "pakete": {p: version(p) for p in ("bertopic", "sentence-transformers", "umap-learn",
                                            "hdbscan", "scikit-learn", "torch")},

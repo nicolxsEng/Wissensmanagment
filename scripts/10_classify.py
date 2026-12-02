@@ -31,6 +31,7 @@ from sov.classify.candidates import (
 )
 from sov.classify.data import application_sample, coded_texts, with_inputs
 from sov.classify.evaluate import HoldoutLock, confusion, cross_validate, macro_f1_ci
+from sov.device import torch_device
 from sov.io import load_questions, load_texts
 
 OUT = Path(os.environ.get("SOV_CLASSIFY_OUT", config.RESULTS_DIR / "classify"))
@@ -100,7 +101,7 @@ def benchmark(n: int = 200) -> None:
         "# Laufzeittest AP10 (ohne Labels)",
         "",
         f"Erzeugt: {datetime.now():%d.%m.%Y %H:%M}. {n} zufällige Fragen der Anwendungsstichprobe "
-        f"({apply_df.height} Fragen gesamt). Gerät: Apple-GPU (mps), falls verfügbar.",
+        f"({apply_df.height} Fragen gesamt). Gerät: {torch_device()}.",
         "",
         "| Verfahren | Sekunden je Frage | Hochrechnung Anwendung |",
         "|---|---|---|",
@@ -221,7 +222,7 @@ def apply() -> None:
     card = {"datum": datetime.now().isoformat(timespec="seconds"), "verfahren": best["kandidat"],
             "test_macro_f1": best["macro_f1"], "params": best["params"],
             "trainiert_auf": len(tr_x) + len(te_x), "angewendet_auf": df.height,
-            "pakete": pkg_versions(), "hypothesen": HYPOTHESES_V1,
+            "pakete": pkg_versions(), "geraet": torch_device(), "hypothesen": HYPOTHESES_V1,
             "revisionen": {m: config.MODEL_REVISIONS.get(m, "unbekannt")
                            for m in (config.SETFIT_BASE_MODEL,
                                      config.ZERO_SHOT_MODEL)}}  # fmt: skip
