@@ -68,5 +68,51 @@
   "kodierinstanzen": [
     "qwen3.5:9b",
     "phi4:14b"
-  ]
+  ],
+  "pc": {
+    "stand": "2026-12-03",
+    "zweck": "neue TF2-Runde (D39, AP19); Wiedergabe-Prüfung AP17: results/tf2_mixed/umgebung.md",
+    "ollama_version": "0.40.19",
+    "server": "Ollama-Standard; scripts/ollama_projekt.ps1 entfernt OLLAMA_FLASH_ATTENTION, OLLAMA_KV_CACHE_TYPE (u. a.) nur für den Projekt-Server",
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 5070 Ti",
+      "treiber": "621.40",
+      "speicher": "16303 MiB"
+    },
+    "modelle": {
+      "qwen3.5:9b": {
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "gleich_wie_mac": false,
+        "groesse_bytes": 6550825550,
+        "parameter": "9.0B",
+        "quantisierung": "Q4_K_M",
+        "familie": "qwen35"
+      },
+      "phi4:14b": {
+        "digest": "ac896e5b8b34a1f4efa7b14d7520725140d5512484457fab45d2a4ea14c69dba",
+        "gleich_wie_mac": true,
+        "groesse_bytes": 9053116391,
+        "parameter": "14.7B",
+        "quantisierung": "Q4_K_M",
+        "familie": "phi3"
+      },
+      "ministral-3:14b": {
+        "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+        "gleich_wie_mac": true,
+        "groesse_bytes": 9082537546,
+        "parameter": "13.9B",
+        "quantisierung": "Q4_K_M",
+        "familie": "mistral3"
+      }
+    },
+    "einstellungen": {
+      "temperature": 0,
+      "seed": 20261116,
+      "think": false,
+      "format": "JSON-Schema",
+      "num_ctx": 4096,
+      "num_predict": 512,
+      "timeout_s": 300
+    }
+  }
 }

@@ -406,10 +406,14 @@ def report(k: dict) -> str:
         "",
         "## TF2 Grundlagen und Umgebung",
         "",
+        "- **Stand der Messung (D39):** TF2 wird als Einordnung je Frage aus Text + Tags "
+        "neu gemessen (AP17–AP24, `docs/methode_tf2.md`). Bis dahin ist keine Messung die "
+        "Hauptmessung: Tag-Gruppen, Fragetext (AP10, auch Abbildung F25) und Text + Tags "
+        "(D35) sind Gegenproben.",
         f"- **Gruppen:** {n('tf2.tags_g', 0)} Grundlagen- und {n('tf2.tags_u', 0)} "
         "Umgebungs-Tags, die beide Kodiermodelle gleich einordneten (κ = "
         f"{n('kodierung.kappa_tags_runde2.kappa', 2)}, Kriterium 0,61 nicht erfüllt); ein "
-        f"drittes Modell bestätigte die Gruppen (κ = {n('kodierung.pruefung_kappa_tags.kappa', 2)}"
+        f"drittes Modell stützte die Gruppen (κ = {n('kodierung.pruefung_kappa_tags.kappa', 2)}"
         "); keine menschliche Prüfung (T4, T5).",
         f"- **Beide Gruppen schrumpfen:** Fragen mit Grundlagen-Tag "
         f"{n(f'tf2.fragen_g_{B}', 0)} → {n(f'tf2.fragen_g_{M}', 0)} "
@@ -432,8 +436,9 @@ def report(k: dict) -> str:
         "(F10, F13).",
         f"- **Gegenproben (Differenz in Pp.):** Runde 1 "
         f"{n(f'tf2.gegenprobe_runde1.differenz_pp_{M}', 1, True)}, Kern "
-        f"{n(f'tf2.gegenprobe_kern.differenz_pp_{M}', 1, True)}, von der Prüfinstanz bestätigte "
-        f"Tags {n(f'tf2.gegenprobe_pruef.differenz_pp_{M}', 1, True)}; nur Fragen mit Score ≥ 1 "
+        f"{n(f'tf2.gegenprobe_kern.differenz_pp_{M}', 1, True)}, von der Prüfinstanz gleich "
+        f"eingeordnete Tags {n(f'tf2.gegenprobe_pruef.differenz_pp_{M}', 1, True)}; nur Fragen "
+        f"mit Score ≥ 1 "
         f"deutlich kleiner ({n(f'tf2.score_ge_1.differenz_pp_{M}', 1, True)}) – Richtung "
         + (
             "in allen Varianten gleich (T6)."
@@ -448,7 +453,9 @@ def report(k: dict) -> str:
         f"{n('tf2.tag_veraenderung_median_u_pct', 0, True)} % (F11, F12).",
         f"- **Ohne Tags (Fragetexte, AP10):** Klassifikator {get(k, 'tf2.text.gewinner')} mit "
         f"Macro-F1 {n('tf2.text.macro_f1', 2)} [{n('tf2.text.ci_low', 2)}; "
-        f"{n('tf2.text.ci_high', 2)}] gegen den Modellkonsens. Auf **alle "
+        f"{n('tf2.text.ci_high', 2)}] gegen den Modellkonsens; Genauigkeit "
+        f"{p('tf2.text.accuracy', 0)} = Übereinstimmung mit dem Modellkonsens bei "
+        "eindeutigen Fragen, Grenzfälle wurden nicht geprüft. Auf **alle "
         f"{n('tf2.text.fragen_alle', 0)} klassischen Fragen** 2015–2026 angewendet (D36, gezählt "
         f"statt hochgerechnet): Anteil Umgebung {p(f'tf2.text.anteil_u_{B}', 0)} ({B}) → "
         f"{p(f'tf2.text.anteil_u_{M}', 0)} ({M}), korrigiert "
@@ -460,12 +467,15 @@ def report(k: dict) -> str:
         f"{n(f'tf2.text.veraenderung_g_{M}_pct_korrigiert', 0, True)} %), Umgebung "
         f"{n(f'tf2.text.fragen_u_{B}_gezaehlt', 0)} → {n(f'tf2.text.fragen_u_{M}_gezaehlt', 0)} "
         f"({n(f'tf2.text.veraenderung_u_{M}_pct_gezaehlt', 0, True)} %, korrigiert "
-        f"{n(f'tf2.text.veraenderung_u_{M}_pct_korrigiert', 0, True)} %). Der Fehler des "
-        "Klassifikators bleibt; die neu trainierten Modelle vergeben auf den Stichprobenfragen "
+        f"{n(f'tf2.text.veraenderung_u_{M}_pct_korrigiert', 0, True)} %). Die Abweichung "
+        "des Klassifikators bleibt; die neu trainierten Modelle vergeben auf den Stichprobenfragen "
         f"zu {p('tf2.text.wiedergabe_gleich', 1)} dasselbe Label wie im Stichprobenlauf. "
         f"Text und Tags messen nicht dasselbe (Umgebung {p(f'tf2.text.anteil_u_{B}', 0)} gegen "
         f"{p(f'tf2.anteil_u_{B}', 0)} der Fragen {B}), zeigen aber dieselbe "
-        "Richtung (F14, F15, T7, T7c).",
+        "Richtung (F14, F15, T7, T7c). **Sonstige** (keine konkrete Problemlösungsfrage) ist "
+        "eng definiert; der Klassifikator vergibt S noch seltener als die Sprachmodelle, "
+        f"weil er S aus nur {n('kodierung.konsens_fragen_S', 0)} Beispielen lernte. "
+        "Gezählte S-Anteile sind deshalb zu niedrig.",
         f"- **Antwortende je Gruppe:** auf Grundlagenfragen "
         f"{n(f'antwortende.answerers_g_{B}', 0)} → {n(f'antwortende.answerers_g_{M}', 0)} "
         f"({n('antwortende.answerers_g_veraenderung_pct', 1, True)} %), auf Umgebungsfragen "
@@ -495,8 +505,10 @@ def report(k: dict) -> str:
         "",
         "- Alle Einordnungen (Tags, Fragen, Themen) stammen von lokalen Sprachmodellen; keine "
         f"Person hat sie geprüft (D30). Die Kodiermodelle stimmten nur gering bis mäßig überein "
-        f"(κ {fmt_num(min(kappas), 2)}–{fmt_num(max(kappas), 2)}); ein drittes Modell bestätigte "
-        "den Konsens (T4).",
+        f"(κ {fmt_num(min(kappas), 2)}–{fmt_num(max(kappas), 2)}); ein drittes Modell stützte "
+        "den Konsens, geprüft nur an eindeutigen Fällen (T4). Die Testmengen der "
+        "Klassifikatoren enthielten nur Fragen, bei denen beide Kodiermodelle einig waren; "
+        "bei Grenzfällen weicht der Klassifikator häufiger ab (`docs/methode_tf2.md`).",
         "- Score, Schließung und `answer_count` sind heutige Werte; Antwortkennzahlen nutzen "
         "deshalb nur das 7-Tage-Fenster. 2025/2026 haben kleine Fallzahlen.",
         "- Ein Oktober je Jahr; keine Vergleichsplattform. Literaturabgleich in "

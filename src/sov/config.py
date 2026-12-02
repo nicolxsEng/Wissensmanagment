@@ -119,7 +119,10 @@ EXPERT_MIN_ANSWERS_ROBUST = (2, 5)  # Gegenproben
 TOP_ANSWERER_SHARE = 0.10  # Konzentration: Anteil der Antworten der aktivsten 10 %
 
 # --- Lokale Sprachmodelle als Kodierinstanzen (AP16, D22; Begründung docs/modellwahl.md)
-OLLAMA_URL = os.environ.get("OLLAMA_HOST", "http://localhost:11434")
+# OLLAMA_HOST darf wie bei Ollama selbst ohne Schema stehen (z. B. "127.0.0.1:11435");
+# Projektläufe auf dem PC über scripts/ollama_projekt.ps1 (Standardeinstellungen, AP17)
+_OLLAMA_HOST = os.environ.get("OLLAMA_HOST", "http://localhost:11434")
+OLLAMA_URL = _OLLAMA_HOST if "://" in _OLLAMA_HOST else f"http://{_OLLAMA_HOST}"
 LLM_MODELS = {
     "qwen": "qwen3.5:9b",
     "olmo": "olmo-3:7b-instruct",  # in der Kalibrierung ausgeschieden (D24), nur dokumentiert
@@ -135,3 +138,27 @@ LLM_NUM_PREDICT = 512  # Obergrenze der Antwortlänge (Schutz vor Endlosschleife
 LLM_INPUT_MAX_CHARS = 3000  # Fragetext für die Modelle (Titel, Text, Code-Auszug)
 PROMPT_DIR = CONFIG_DIR / "prompts"
 LLM_DIR = RESULTS_DIR / "llm"
+
+# --- TF2 neu aufgebaut: Text + Tags als Hauptmessung, vorab festgelegt in D39 (AP17–AP24)
+TF2_DIR = RESULTS_DIR / "tf2_mixed"
+TF2_INTERIM = INTERIM_DIR / "tf2_mixed"
+TF2_PROMPT = "fragen_tags"  # Prompt v1 unverändert (D39 Regel 2)
+TF2_PROMPT_HASH = "2dfc55201c82"  # Hash des Prompts aus D35; ein anderer Hash bricht ab
+TF2_PROJECT_PORT = 11435  # Projekt-Server mit Standardeinstellungen (scripts/ollama_projekt.ps1)
+# AP17 Wiedergabe-Prüfung (PC gegen Mac): je Modell 30 Fragen außerhalb der Testmenge
+TF2_REPRO_N = 30
+TF2_REPRO_SEED = SEED + 17  # Auswahl der 30 Fragen des Trainingsteils für Ministral
+TF2_REPRO_MIN_EQUAL = 29  # Akzeptanz: mindestens 29 von 30 Labels wie auf dem Mac
+# AP17 Determinismus: kleines SetFit-Modell zweimal in getrennten Prozessen trainieren
+TF2_DET_N_TRAIN = 128
+TF2_DET_ITERATIONS = 5
+# AP19–AP22, vorab festgelegt in D39 (Kriterien: KAPPA_MIN für die Referenz, MACRO_F1_MIN)
+TF2_SEED_OFFSET = 200  # Stichprobe je Jahr mit Seed SEED + TF2_SEED_OFFSET + Jahr
+TF2_POOL_PER_YEAR = 200  # neuer Trainingspool je Jahr 2015–2026 (+ 450 alte Trainingsfragen)
+TF2_HOLDOUT_PER_YEAR = 100  # gesperrte Prüfmenge je Jahr …
+TF2_HOLDOUT_PER_YEAR_MAIN = {2022: 200, 2024: 200}  # … außer im Hauptvergleich
+TF2_ENCODER = "microsoft/deberta-v3-base"  # Kandidat 3 in AP20 (E5); Revision vor dem Lauf
+TF2_CV_FOLDS = 5  # Auswahl nur per Kreuzvalidierung auf dem Trainingspool
+TF2_UNSURE_SHARE = 0.10  # „unsicher“: niedrigste kalibrierte Wahrscheinlichkeit im Pool
+TF2_PERIODS = ((2015, 2022), (2023, 2024), (2025, 2026))  # Korrektur je Zeitraum (PPI)
+TF2_BOOTSTRAP = 2000  # Wiederholungen für die Intervalle der Korrektur

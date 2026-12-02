@@ -56,7 +56,9 @@ Keine KI-Modelle, nur Statistik: Regression mit Python/statsmodels.
 
 - **Grundlagen (G):** Die Lösung steht in der Frage selbst, z. B. Schleifen, Algorithmen, SQL, reguläre Ausdrücke.
 - **Umgebung (U):** Die Lösung hängt am Rechner der fragenden Person, z. B. Betriebssystem, Versionen, Build, Docker, Cloud.
-- **Sonstige (S):** weder noch, z. B. Meinungsfragen (nur bei den Text-Messungen).
+- **Sonstige (S):** keine konkrete Problemlösungsfrage, z. B. Meinungs- oder Empfehlungsfragen (nur bei den Text-Messungen). **Bewusst eng:** Fragen zwischen G und U sind Grenzfälle, nicht S. Die Sprachmodelle ordnen ≈ 5 % der Fragen als S ein, der Klassifikator nur ≈ 1 %, weil er S aus 16 Beispielen lernte. Die gezählten S-Anteile sind deshalb zu niedrig.
+
+> **Stand 03.12.2026 (D39):** TF2 wird neu gemessen: Einordnung je Frage aus Text + Tags durch drei Sprachmodelle und einen Klassifikator, geprüft an einer gesperrten Prüfmenge von 1.400 Fragen (AP17–AP24). **Bis dahin ist keine der drei Messungen unten die Hauptmessung, alle sind Gegenproben.** Wie die Tags festgelegt wurden, wie viele Fragen G, U oder S sind und was ein Grenzfall ist: [docs/methode_tf2.md](docs/methode_tf2.md).
 
 **Ergebnis in einem Satz:** Bis 2022 bleibt das Verhältnis von G zu U acht Jahre lang fast gleich. Ab 2023 schrumpfen beide stark, Umgebungsfragen aber weniger, deshalb steigt ihr Anteil. Das zeigen alle drei Messwege.
 
@@ -64,17 +66,17 @@ Keine KI-Modelle, nur Statistik: Regression mit Python/statsmodels.
 
 Die drei Wege werden **nie zusammengezählt**. Jede Frage hat je Weg genau ein Ergebnis. Widersprechen sich zwei Wege bei einer Frage, zählt sie im einen als G und im anderen als U.
 
-**Weg 1: Tags (Hauptmessung)**
+**Weg 1: Tags (bis D39 Hauptmessung, jetzt Gegenprobe)**
 1. **Tags einordnen:** Qwen und Phi-4 ordnen die **269 Tags** mit ≥ 150 Fragen im Okt. 2022 einzeln in G, U oder „keins“ ein. Sie sehen nur Name und Beschreibung des Tags, keine Zahlen.
 2. **Nur Übereinstimmung zählt:** **155 G-Tags, 14 U-Tags.** Wo die Modelle uneinig sind, kommt der Tag in keine Gruppe.
-3. **Prüfung:** Ministral ordnet 40 Tags ohne Kenntnis der anderen Urteile ein: κ = 0,85, bestätigt.
+3. **Prüfung:** Ministral ordnet 40 Tags ohne Kenntnis der anderen Urteile ein: κ = 0,85, gestützt (geprüft wurden nur Tags, bei denen Qwen und Phi-4 einig waren).
 4. **Fragen zählen:** Eine Frage mit ≥ 1 G-Tag zählt als G, mit ≥ 1 U-Tag als U, mit beiden in beiden. Rund 40 % der Fragen haben keinen Gruppen-Tag und zählen nicht mit.
 5. **Absichern:** 10.000 Zufallsgruppen gleicher Größe, einzelne Tags weglassen, Placebo-Zeitraum 2019 → 2021.
 
 **Weg 2: Fragetext (AP10, Gegenprobe)**
 1. **Lernbeispiele:** 600 zufällige Fragen (50 je Jahr 2015–2026). Qwen und Phi-4 lesen Titel und Text, aber **ohne Tags, Jahr und Score**, und vergeben G/U/S.
 2. **Einig → Referenz, uneinig → weggelassen:** **456 einig**, **143 uneinig**, 1 ungültig. Die Uneinigen werden weder zum Lernen noch zum Testen verwendet.
-3. **Prüfung:** Ministral ordnet 100 Konsensfragen ein: κ = 0,82, bestätigt.
+3. **Prüfung:** Ministral ordnet 100 Konsensfragen ein: κ = 0,82, gestützt (nur eindeutige Fragen; Grenzfälle wurden nie geprüft).
 4. **Klassifikator wählen:** 335 Fragen zum Lernen, **121 als gesperrte Testmenge**. Drei Verfahren werden je einmal getestet, **SetFit gewinnt** (Macro-F1 0,76).
 5. **Alle Fragen einordnen (D36):** SetFit vergibt für **alle 1.291.695 Fragen** je ein Label (≈ 20 h). Gezählt, nicht hochgerechnet. Auch Grenzfälle wie die 143 uneinigen bekommen ein Label.
 6. **Fehler herausrechnen:** Im Test landen ≈ 10 % der G-Fragen bei U und ≈ 11 % der U-Fragen bei G. Die Korrektur nach Forman (2008) rechnet das für die Anteile je Jahr zurück.
@@ -82,14 +84,15 @@ Die drei Wege werden **nie zusammengezählt**. Jede Frage hat je Weg genau ein E
 **Weg 3: Fragetext, Referenz mit Tags (D35, Gegenprobe)**
 - Wie Weg 2, nur sehen die Sprachmodelle beim Einordnen zusätzlich die Tags: **477 einig, 123 uneinig** (weggelassen), Prüfung κ = 0,90.
 - SetFit erreicht hier nur Macro-F1 0,60 (Kriterium 0,70), deshalb nur Gegenprobe. Eine Korrektur ist nicht bestimmbar (keine S-Testfrage erkannt), es gibt nur rohe Zahlen.
+- Gescheitert ist das an der Menge (nur 3 S-Testfragen), nicht am Verfahren. Deshalb wird dieser Weg in D39 mit rund 4.250 Fragen neu aufgebaut.
 
 ### Modelle
 
 | Modell | Was ist das? | Aufgabe | Güte |
 |---|---|---|---|
 | **Qwen3.5-9B** + **Phi-4 14B** (lokal, Ollama) | Sprachmodelle (9 bzw. 14 Mrd. Parameter) | Tags und Lernbeispiele einordnen | κ = 0,22 (Tags), 0,55 (Texte), 0,59 (Texte mit Tags) |
-| **Ministral 3 14B** (lokal) | Sprachmodell eines dritten Herstellers | prüft den Konsens der beiden | κ = 0,85 / 0,82 / 0,90, bestätigt |
-| **SetFit** (all-mpnet-base-v2) | **kein Sprachmodell**: kleines Satzmodell (≈ 110 Mio. Parameter) + log. Regression, gibt nur ein Label aus | ordnet alle 1,29 Mio. Fragen ein | Macro-F1 **0,76** (nur G/U: 0,89), Genauigkeit 88 % |
+| **Ministral 3 14B** (lokal) | Sprachmodell eines dritten Herstellers | prüft den Konsens der beiden | κ = 0,85 / 0,82 / 0,90, gestützt (nur eindeutige Fälle) |
+| **SetFit** (all-mpnet-base-v2) | **kein Sprachmodell**: kleines Satzmodell (≈ 110 Mio. Parameter) + log. Regression, gibt nur ein Label aus | ordnet alle 1,29 Mio. Fragen ein | Macro-F1 **0,76** (nur G/U: 0,89); 88 % Übereinstimmung mit dem Modellkonsens bei eindeutigen Fragen |
 | TF-IDF + log. Regression | zählt Wörter | Konkurrent | Macro-F1 0,58 |
 | Zero-Shot (DeBERTa-v3-large) | ohne Training | Konkurrent | Macro-F1 0,51 |
 
@@ -100,7 +103,7 @@ Die drei Wege werden **nie zusammengezählt**. Jede Frage hat je Weg genau ein E
 
 | Messweg | Grundlagen | Umgebung | Unterschied | Anteil U an G + U |
 |---|---|---|---|---|
-| **Tags (Hauptmessung)** | 56.056 → 10.282 (−82 %) | 7.110 → 1.996 (−72 %) | **+9,7 Pp.** | 11 % → 16 % |
+| Tags | 56.056 → 10.282 (−82 %) | 7.110 → 1.996 (−72 %) | **+9,7 Pp.** | 11 % → 16 % |
 | Text (AP10), gezählt | 71.901 → 12.169 (−83 %) | 32.538 → 10.716 (−67 %) | +16,0 Pp. | 31 % → 47 % |
 | Text (AP10), korrigiert | −84 % | −61 % | +23 Pp. | 26 % → 46 % |
 | Text mit Tags (D35), gezählt | 76.483 → 13.619 (−82 %) | 28.546 → 9.424 (−67 %) | +15,2 Pp. | 27 % → 41 % |
@@ -114,7 +117,7 @@ Die drei Wege werden **nie zusammengezählt**. Jede Frage hat je Weg genau ein E
 
 ![Zusammensetzung aller Fragen](figures/F25_zusammensetzung.png)
 
-*F25 (Hauptabbildung):* Oben steht jede Frage 2015–2026, eingeordnet nach Fragetext; die Balkenhöhe ist die echte Zahl der Fragen. Unten dieselben Fragen als Anteil: Umgebung 30–31 % bis 2022, dann 42 % und 46 %. Der schwarze Strich ist die Grenze G/U nach der Korrektur. 2025/2026 sind heller dargestellt (wenige Fragen, nur Bestätigung).
+*F25 (bis AP24 eine Gegenprobe: Text-Weg AP10, nicht die Hauptmessung):* Oben steht jede Frage 2015–2026, eingeordnet nach Fragetext; die Balkenhöhe ist die echte Zahl der Fragen. Unten dieselben Fragen als Anteil: Umgebung 30–31 % bis 2022, dann 42 % und 46 %. Der schwarze Strich ist die Grenze G/U nach der Korrektur. 2025/2026 sind heller dargestellt (wenige Fragen, nur Bestätigung).
 
 ![Vorher und nachher](figures/F26_vorher_nachher.png)
 
@@ -126,7 +129,7 @@ Die drei Wege werden **nie zusammengezählt**. Jede Frage hat je Weg genau ein E
 
 ### Was das Ergebnis einschränkt
 
-- **Klassifikator-Fehler:** Auf eindeutigen Fragen liegt SetFit bei 12 % falsch. Für Anteile wird das korrigiert, für einzelne Fragen nicht. Die Korrektur setzt gleiche Fehlerquoten in allen Jahren voraus.
+- **Abweichung des Klassifikators:** Auf eindeutigen Fragen weicht SetFit in 12 % vom Modellkonsens ab, bei Grenzfällen in 32–43 %. Grob geschätzt weicht damit etwa jede sechste Frage (≈ 17 %) vom Urteil der Sprachmodelle ab. Für Anteile wird das korrigiert, für einzelne Fragen nicht. Die Korrektur setzt gleiche Fehlerquoten in allen Jahren voraus.
 - **Grenzfälle:** Bei rund einem Viertel der Lernbeispiele waren die Sprachmodelle uneinig. Solche Fragen fehlen in Training und Test, bekommen im Vollauf aber trotzdem ein Label. Die echte Fehlerquote ist deshalb unbekannt und eher höher.
 - **„Richtig“ heißt: wie der Konsens zweier Sprachmodelle,** nicht wie ein Mensch (D30).
 

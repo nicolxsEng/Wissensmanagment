@@ -58,6 +58,9 @@ text-tags: ## D35 Einordnung je Frage aus Text + Tags (LLM-Läufe dauern Stunden
 	$(PY) scripts/18_text_tags.py apply
 	$(PY) scripts/18_text_tags.py report
 
+tf2-umgebung: ## AP17 TF2: Inventar, Wiedergabe PC/Mac, Determinismus (vorher scripts/ollama_projekt.ps1 start)
+	$(PY) scripts/21_tf2_umgebung.py alle
+
 topics: ## AP11 Themenanalyse
 	$(PY) scripts/11_topics.py
 

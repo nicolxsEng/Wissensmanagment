@@ -1,0 +1,134 @@
+{
+  "inventar": {
+    "stand": "2026-12-03",
+    "rechner": "Windows 11",
+    "ollama_version": "0.40.19",
+    "server": "http://127.0.0.1:11435",
+    "projekt_server": true,
+    "server_einstellungen": "Ollama-Standard; scripts/ollama_projekt.ps1 entfernt OLLAMA_FLASH_ATTENTION, OLLAMA_KV_CACHE_TYPE (u. a.) nur für den Projekt-Server",
+    "variablen_hauptserver": {
+      "OLLAMA_FLASH_ATTENTION": "1",
+      "OLLAMA_KV_CACHE_TYPE": "q8_0"
+    },
+    "modelle": {
+      "qwen3.5:9b": {
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "gleich_wie_mac": false,
+        "groesse_bytes": 6550825550,
+        "parameter": "9.0B",
+        "quantisierung": "Q4_K_M",
+        "familie": "qwen35"
+      },
+      "phi4:14b": {
+        "digest": "ac896e5b8b34a1f4efa7b14d7520725140d5512484457fab45d2a4ea14c69dba",
+        "gleich_wie_mac": true,
+        "groesse_bytes": 9053116391,
+        "parameter": "14.7B",
+        "quantisierung": "Q4_K_M",
+        "familie": "phi3"
+      },
+      "ministral-3:14b": {
+        "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+        "gleich_wie_mac": true,
+        "groesse_bytes": 9082537546,
+        "parameter": "13.9B",
+        "quantisierung": "Q4_K_M",
+        "familie": "mistral3"
+      }
+    },
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 5070 Ti",
+      "treiber": "621.40",
+      "speicher": "16303 MiB"
+    },
+    "torch": {
+      "geraet": "cuda",
+      "cuda": "13.2",
+      "cudnn": 92600
+    },
+    "pakete": {
+      "torch": "2.15.0+cu132",
+      "setfit": "1.2.0",
+      "sentence-transformers": "6.3.0",
+      "transformers": "5.23.0",
+      "scikit-learn": "1.9.1",
+      "polars": "2.1.0"
+    },
+    "python": "3.12.16"
+  },
+  "wiedergabe": {
+    "prompt_hash": "2dfc55201c82",
+    "seed_auswahl": 20261133,
+    "server": "http://127.0.0.1:11435",
+    "modelle": {
+      "qwen": {
+        "modell": "qwen3.5:9b",
+        "menge": "30 Kalibrierungsfragen",
+        "mac_lauf": "kal-fragen-tags",
+        "digest_pc": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "digest_mac": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911",
+        "digest_gleich": false,
+        "n": 30,
+        "gleich": 26,
+        "anteil_gleich": 0.8666666666666667,
+        "ungueltig": 0,
+        "abweichungen": {
+          "G→S": 1,
+          "G→U": 1,
+          "S→U": 2
+        },
+        "s_je_frage_median": 0.56,
+        "laufzeit_s": 24.7
+      },
+      "phi": {
+        "modell": "phi4:14b",
+        "menge": "30 Kalibrierungsfragen",
+        "mac_lauf": "kal-fragen-tags",
+        "digest_pc": "ac896e5b8b34a1f4efa7b14d7520725140d5512484457fab45d2a4ea14c69dba",
+        "digest_mac": "ac896e5b8b34a1f4efa7b14d7520725140d5512484457fab45d2a4ea14c69dba",
+        "digest_gleich": true,
+        "n": 30,
+        "gleich": 30,
+        "anteil_gleich": 1.0,
+        "ungueltig": 0,
+        "abweichungen": {},
+        "s_je_frage_median": 0.65,
+        "laufzeit_s": 28.9
+      },
+      "ministral": {
+        "modell": "ministral-3:14b",
+        "menge": "30 zufällige Fragen des Trainingsteils",
+        "mac_lauf": "pruef-fragen-tags",
+        "digest_pc": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+        "digest_mac": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+        "digest_gleich": true,
+        "n": 30,
+        "gleich": 30,
+        "anteil_gleich": 1.0,
+        "ungueltig": 0,
+        "abweichungen": {},
+        "s_je_frage_median": 0.98,
+        "laufzeit_s": 40.7
+      }
+    }
+  },
+  "determinismus": {
+    "modell": "sentence-transformers/all-mpnet-base-v2",
+    "revision": "12e86a3c702fc3c50205a8db88f0ec7c0b6b94a0",
+    "revision_festgelegt": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+    "n_training": 128,
+    "iterationen": 5,
+    "seed": 20261116,
+    "seed_auswahl": 20261133,
+    "geraet": "cuda",
+    "laufzeit_s": [
+      39.6,
+      33.8
+    ],
+    "warnungen_determinismus": [],
+    "n": 450,
+    "labels_gleich": 450,
+    "max_abweichung_wahrscheinlichkeit": 0.0,
+    "bitgleich": true
+  }
+}
