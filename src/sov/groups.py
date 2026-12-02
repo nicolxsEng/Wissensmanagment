@@ -77,6 +77,16 @@ def group_question_metrics(q: pl.DataFrame, groups: Mapping[str, Sequence[str]])
     )
 
 
+def share_within_pair(n_u: float, n_g: float) -> float:
+    """Anteil Umgebung an Grundlagen + Umgebung in % (ohne Gruppe bzw. „Sonstige“ zählen nicht).
+
+    Macht Messwege mit verschiedenem Nenner vergleichbar (Tag-Gruppen erfassen nur einen Teil der
+    Fragen, die Text-Klassifikatoren alle). Bei Tag-Gruppen zählt eine Frage mit Tags aus beiden
+    Gruppen in beiden (plan.md 5.6).
+    """
+    return n_u / (n_u + n_g) * 100
+
+
 def distance(shares: pl.DataFrame, year: int, a: str = "U", b: str = "G") -> float:
     """Index a − Index b in einem Jahr."""
     idx = dict(

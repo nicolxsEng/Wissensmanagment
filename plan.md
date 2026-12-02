@@ -465,6 +465,9 @@ Jedes AP hat: **Ziel · Eingaben · Ausgaben · Umsetzung · Akzeptanzkriterien*
 | F15 | Güte der Verfahren: Macro-F1 je Kandidat mit KI; Konfusionsmatrix des Gewinners | 2 Felder: Punkte mit Balken; Heatmap | classify | Anhang |
 | F16 | Gruppenindex nach Schließung: Anteil geschlossener Fragen je Gruppe | Linien | questions | Optional |
 | F24 | Drei Messwege (D35): Anteil Umgebung aus Tag-Gruppen, Text (AP10) und Text mit Referenz aus Text + Tags (D35), beide Text-Messungen roh, weil die Korrektur für D35 nicht bestimmt ist; seit D36 aus allen Fragen gezählt; rechts Fragen je Kategorie aus D35 gezählt | 2 Felder, Linien, linear | text_counts_all, group_index | Anhang (Gegenprobe) |
+| F25 | Zusammensetzung aller Fragen 2015–2026 nach Fragetext (AP10, alle Fragen gezählt, D36): oben Anzahl je Kategorie (Balkenhöhe = alle klassischen Fragen), unten Anteil in %, Strich = Grenze G/U nach Korrektur (Forman 2008); 2025/2026 heller (Bestätigung) | 2 Felder, gestapelte Balken, linear | text_counts_all | Pflicht (Hauptabbildung TF2, seit 01.12.2026) |
+| F26 | Vorher/nachher: Veränderung der Fragen je Gruppe in %, 2019 → 2021 (Placebo) gegen 2022 → 2024, je Messweg (Tags, AP10, D35); Differenz U − G in Pp.; Linie = alle Fragen | 2 Felder, horizontale Balken | group_index, text_counts_all | Pflicht |
+| F27 | Anteil Umgebung an Grundlagen + Umgebung je Messweg 2015–2026, Band = Spannweite 2015–2022 (ersetzt die Niveau-Vermischung in F24 links) | 3 kleine Felder, gleiche Achse | group_index, text_counts_all | Anhang (Gegenprobe) |
 
 ### TF3 Inhalte
 

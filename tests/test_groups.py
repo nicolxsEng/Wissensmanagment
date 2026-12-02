@@ -177,3 +177,12 @@ def test_gap_pp_equals_difference_of_percent_changes():
     idx_u = (u_y / n_y) / (u_b / n_b) * 100  # 133,3
     direct = ((u_y / u_b - 1) - (g_y / g_b - 1)) * 100  # −66,7 − (−80) = +13,3
     assert abs(gap_pp(idx_u - idx_g, n_y, n_b) - direct) < 1e-9
+
+
+def test_share_within_pair():
+    """Anteil U an G + U: 25 U und 75 G -> 25 %; Rest der Fragen spielt keine Rolle."""
+    from sov.groups import share_within_pair
+
+    assert share_within_pair(25, 75) == pytest.approx(25.0)
+    assert share_within_pair(10_716, 12_169) == pytest.approx(10_716 / 22_885 * 100)  # AP10 2024
+    assert share_within_pair(0, 10) == 0.0

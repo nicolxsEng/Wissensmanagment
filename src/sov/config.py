@@ -100,6 +100,19 @@ MODEL_REVISIONS: dict[str, str] = {
 }
 TOPIC_N_RANGE = (20, 40)
 
+# --- Themen auf allen Fragen (D37, scripts/20_topics_all.py)
+# Vektormodell der Hauptmessung: Qwen3-Embedding-0.6B (Alibaba, 06/2025, Apache 2.0), gleiche
+# Familie wie Qwen3.5-9B; fp16 auf der Apple-GPU. Anweisung wie bei Clustering-Aufgaben üblich.
+EMBEDDING_MODEL_D37 = "Qwen/Qwen3-Embedding-0.6B"
+EMBEDDING_PROMPT_D37 = (
+    "Instruct: Identify the topic or theme of the given Stack Overflow question title\nQuery: "
+)
+MODEL_REVISIONS[EMBEDDING_MODEL_D37] = "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
+FASTOPIC_VOCAB = 10_000  # Wörter im Vokabular (topmost Preprocess, englische Stoppwörter)
+FASTOPIC_BATCH = 20_000  # low_memory: Optimal Transport je Stapel (sonst dichte N×V-Matrix)
+FASTOPIC_EPOCHS = 200  # Standard des Pakets
+FASTOPIC_DEVICE = "mps"  # Apple-GPU (Machbarkeitstest 01.12.: läuft)
+
 # --- Sichtbare Antwortende (AP14)
 EXPERT_MIN_ANSWERS = 3  # erkennbare Expert:innen: >= 3 Antworten je Gruppe und Oktober
 EXPERT_MIN_ANSWERS_ROBUST = (2, 5)  # Gegenproben

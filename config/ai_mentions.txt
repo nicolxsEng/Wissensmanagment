@@ -1,0 +1,50 @@
+# KI im Titel oder Text (AP15, D37). Festgelegt am 01.12.2026 vor dem ersten Suchlauf;
+# wird nach dem Suchlauf nicht geändert.
+# Eine Zeile = ein regulärer Ausdruck (Python `re`, ohne Groß-/Kleinschreibung). Jeder Ausdruck
+# wird automatisch in Wortgrenzen eingeschlossen: (?<![A-Za-z0-9_])AUSDRUCK(?![A-Za-z0-9_]).
+# Durchsucht werden Titel, Fließtext und Code jeder klassischen Frage 2015–2026.
+#
+# Gemessen wird generative KI / große Sprachmodelle (dieselbe Abgrenzung wie die 26 KI-Tags,
+# ohne klassisches maschinelles Lernen).
+# Bewusst NICHT allein gesucht, weil mehrdeutig (vor ChatGPT häufig in anderer Bedeutung):
+#   GPT (GUID-Partitionstabelle), Gemini (Protokoll, Börse), Claude (Vorname), AI (Spiele-KI),
+#   Copilot (Microsoft-Produkte), Bard, Llama, Cursor, Chatbot, Transformer, Hugging Face.
+#   „OpenAI Gym“ (Reinforcement Learning, seit 2016) ist ausgenommen.
+# Treffer vor Ende 2022 zeigen das Grundrauschen der Liste.
+
+# ChatGPT und GPT-Modelle (nur mit Versionsnummer)
+chat[- ]?gpt
+gpt[- ]?(3|3\.5|4|4o|4\.1|4\.5|5)(-turbo|-mini)?
+openai(?![- ]?gym)
+open[- ]ai(?![- ]?gym)
+# allgemeine Begriffe
+llms?
+large[- ]language[- ]models?
+generative[- ]ai
+gen[- ]ai
+ai[- ]generated
+generated[- ]by[- ](ai|chat[- ]?gpt|copilot)
+ai[- ](assistant|chatbot|coding[- ]assistant|tools?)
+prompt[- ]engineering
+retrieval[- ]augmented[- ]generation
+model[- ]context[- ]protocol
+vibe[- ]coding
+# Assistenten und Modelle (nur eindeutige Formen)
+github[- ]copilot
+copilot[- ]chat
+claude[- ](ai|code|3|3\.5|3\.7|4|sonnet|opus|haiku)
+anthropic
+google[- ]gemini
+gemini[- ](api|pro|flash|ai|1\.5|2\.0|2\.5|cli)
+google[- ]bard
+llama[- ]?(2|3|3\.1|3\.2|\.cpp)
+code[- ]?llama
+ollama
+deepseek
+mistral[- ]ai
+mixtral
+cursor[- ](ai|ide)
+# Bibliotheken für LLM-Anwendungen
+langchain
+langgraph
+llama[-_ ]?index

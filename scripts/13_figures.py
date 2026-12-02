@@ -25,6 +25,7 @@ from sov.figures import (  # noqa: E402
     F21_top_tags,
     gruppen,
     klassifikation,
+    tf2_ueberblick,
     themen,
 )
 
@@ -51,6 +52,9 @@ FIGURES: dict[str, Callable[[], list[str]]] = {
     "F20": themen.make_f20,
     "F21": F21_top_tags.make,
     "F24": klassifikation.make_f24,
+    "F25": tf2_ueberblick.make_f25,
+    "F26": tf2_ueberblick.make_f26,
+    "F27": tf2_ueberblick.make_f27,
 }
 
 
