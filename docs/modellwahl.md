@@ -36,6 +36,7 @@ Grundlage ist jeweils derselbe Kodierleitfaden wie für Menschen (`docs/kodierle
 | Qwen3.5-27B / 35B-A3B | Alibaba, 2026 | Apache 2.0 | 27 bzw. 35 Mrd. | zu groß für 24 GB mit Spielraum (K3) → nicht gewählt |
 | **Ministral 3 14B Instruct** | Mistral AI, 2025 | Apache 2.0 | 14 Mrd., dicht (≈ 9 GB) | erfüllt K1–K4, K7; dritter Entwickler (K6) → **Prüfinstanz seit 18.11.2026** (D30) |
 | Gemma 4 (E4B / 26B-MoE / 31B) | Google, 2026 | Apache 2.0 | 4 bzw. 26/31 Mrd. | E4B deutlich kleiner als die Kodiermodelle; 26B/31B passen kaum in 24 GB (K3) → nicht gewählt (Stand 18.11.2026) |
+| **Gemma 4 12B** (`gemma4:12b`) | Google, 2026 | Apache 2.0 | 11,9 Mrd., dicht (8,0 GB, Q4_K_M) | erfüllt K1–K4, K7; vierter Entwickler (K6) → **viertes Modell der TF2-Runde seit 03.12.2026** (D40): prüft die Referenz auf der Prüfmenge; auf dem PC (16 GB GPU) lauffähig |
 
 Verfügbarkeit geprüft am 16.11.2026: `qwen3.5:9b` und `olmo-3:7b-instruct` in der Ollama-Bibliothek.
 
@@ -111,3 +112,12 @@ Vorab festgelegt: Die Prompts werden höchstens zweimal an den Kalibrierungsdate
 - **Zweite Runde Tags (D25):** Weil Runde 1 über alle 269 Tags nur κ = 0,37 erreichte, wurde – wie im Exposé vorgesehen – der Leitfaden geschärft (v0.2) und eine zweite Runde gerechnet. Die 10 Übungstags reichten als Kalibrierungsdaten nicht, deshalb wurden 30 weitere Tags außerhalb der 269 gezogen (100–149 Fragen im Oktober 2022, Seed + 5). Die Kalibrierungsmenge bildet Runde 1 gut ab (v1: κ 0,40 gegenüber 0,37). v2 erhöhte die Übereinstimmung, weil beide Modelle fast alles als G einordneten, auch ganze Programmiersprachen, entgegen Regel 2 und der Zwei-Drittel-Regel; v3 hält beide Regeln ein. v3 wurde vor dem vollen Lauf als endgültig festgelegt. Die Modelle ordnen die Tags nach dem geschätzten G-Anteil fast gleich (Spearman 0,79 bis 0,88), Phi-4 schätzt aber im Mittel etwa 10 Punkte weniger G – die Abweichungen sind vor allem Schwellenfälle.
 - **Stand nach der Kalibrierung:** Kappa 0,50 bei 30 Fragen liegt unter 0,61, das Intervall ist aber sehr breit, und die ungleiche Verteilung (fast nur G) drückt Kappa bei hoher Übereinstimmung (80 %). Maßgeblich ist das Kappa über alle 600 Fragen; wird 0,61 dort nicht erreicht, wird das offen berichtet (Exposé Abschnitt 6).
 - Berichte je Lauf: `results/llm/bericht_kal-*.md`.
+
+## Viertes Modell der neuen TF2-Runde (03.12.2026, D40)
+
+Vor dem Lauf ausgewählt, weil die Autor:innen die Referenz nicht selbst prüfen (D40, Variante B aus D39). Gesucht war ein Modell eines **vierten Entwicklers** (Panel: Alibaba, Microsoft, Mistral AI), das K1–K4 und K7 erfüllt und auf dem PC (RTX 5070 Ti, 16 GB) läuft.
+
+- **Gewählt: Gemma 4 12B** (`gemma4:12b`, Digest `6114515d63c1…`, aus der Ollama-Bibliothek `registry.ollama.ai/library/gemma4`), Google, Apache 2.0 (laut `ollama show`), 11,9 Mrd. Parameter in Q4_K_M. Andere lokal vorhandene Modelle stammen von Alibaba (Qwen 3.6) und scheiden nach K6 aus.
+- **Lauffähigkeit** an den 30 Kalibrierungsfragen mit dem unveränderten Prompt `fragen_tags` v1: 0 ungültige Antworten, ≈ 2,5 s je Frage (`results/tf2_mixed/viertes_modell.md`). Der Prompt wurde nicht angepasst.
+- **Aufgabe:** ordnet alle 1.400 Prüffragen mit denselben Einstellungen wie das Panel ein, ohne die Panel-Urteile zu kennen. Kriterium (a): κ(Gemma, Panel-Mehrheit) ≥ 0,61.
+- **Grenze:** Ein viertes Modell kann Verzerrungen mit den drei anderen teilen. Es ersetzt keine menschliche Prüfung; das steht im Paper als Grenze.

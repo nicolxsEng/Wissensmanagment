@@ -304,6 +304,75 @@ def collect() -> dict:
             get(k, f"{sp}.veraenderung_u_{M}_pct_hochgerechnet")
             - get(k, f"{sp}.veraenderung_g_{M}_pct_hochgerechnet"))  # fmt: skip
 
+    # TF2 neu (D39, AP19–AP23): Einordnung je Frage aus Text + Tags, korrigiert je Zeitraum
+    t2 = config.TF2_DIR
+    if (t2 / "zaehlung.json").exists() and (t2 / "gegenproben.json").exists():
+        pa = json.loads((t2 / "panel.json").read_text(encoding="utf-8"))
+        fe = json.loads((t2 / "fehler.json").read_text(encoding="utf-8"))
+        sel = json.loads((t2 / "auswahl.json").read_text(encoding="utf-8"))
+        za = json.loads((t2 / "zaehlung.json").read_text(encoding="utf-8"))
+        gp = json.loads((t2 / "gegenproben.json").read_text(encoding="utf-8"))
+        an = json.loads((t2 / "anwendung.json").read_text(encoding="utf-8"))
+        vt = pl.read_csv(t2 / "vergleich.csv")
+        h = "tf2.haupt"
+        put(k, f"{h}.hauptmessung", bool(fe["hauptmessung"]))
+        put(k, f"{h}.rolle", fe["rolle"])
+        put(k, f"{h}.fragen_panel", pa["n"])
+        put(k, f"{h}.ungueltig_panel", sum(pa["ungueltig"].values()))
+        for key in ("fleiss_kappa", "krippendorff_alpha", "gwet_ac1"):
+            put(k, f"{h}.panel.{key}", pa["panel"][key])
+        put(k, f"{h}.panel.grenzfaelle_anteil", pa["sicherheit"]["2:1"] / pa["n"])
+        put(k, f"{h}.panel.ohne_mehrheit", pa["sicherheit"]["keine"])
+        ka = pa["kriterium_a"]
+        for key in ("kappa", "ci_low", "ci_high", "n", "uebereinstimmung", "erfuellt"):
+            put(k, f"{h}.kriterium_a.{key}", ka[key])
+        for x, lab_ in (("3:0", "einstimmig"), ("2:1", "grenzfall")):
+            kx = pa["kappa_viertes_je_sicherheit"].get(x)
+            if kx:
+                put(k, f"{h}.kriterium_a.kappa_{lab_}", kx["kappa"])
+        win = sel["gewinner"]
+        put(k, f"{h}.verfahren", win)
+        put(k, f"{h}.cv_macro_f1", sel["cv_macro_f1"][win])
+        wr = vt.filter(pl.col("kandidat") == win).row(0, named=True)
+        for key in ("macro_f1", "ci_low", "ci_high", "accuracy", "n", "f1_G", "f1_U", "f1_S"):
+            put(k, f"{h}.kriterium_b.{key}", wr[key])
+        put(k, f"{h}.kriterium_b.erfuellt", bool(fe["kriterium_b"]["erfuellt"]))
+        b = fe["je_kandidat"][win]
+        put(k, f"{h}.abweichung.alle", b["gesamt"]["anteil"])
+        for grp in ("zeitraum", "sicherheit", "sicher"):
+            for r in b[grp]:
+                g = {"3:0": "einstimmig", "2:1": "grenzfall"}.get(r["gruppe"], r["gruppe"])
+                put(k, f"{h}.abweichung.{g.replace('–', '_')}", r["anteil"])
+        put(k, f"{h}.unsicher_mehr_abweichungen", bool(fe["unsicher_mehr_abweichungen"]))
+        put(k, f"{h}.fragen_alle", za["fragen_gesamt"])
+        put(k, f"{h}.wiedergabe_gleich", an["wiedergabe"]["labels_gleich"]
+            / an["wiedergabe"]["fragen"])  # fmt: skip
+        for y in (config.PLACEBO_BASE_YEAR, config.PLACEBO_COMPARE_YEAR, B, 2023, M, 2026):
+            jy = za["je_jahr"][str(y)]
+            for lab_ in ("g", "u", "s"):
+                put(k, f"{h}.anteil_{lab_}_{y}", jy[f"anteil_{lab_}"])
+                put(k, f"{h}.anteil_{lab_}_{y}_gezaehlt", jy[f"anteil_{lab_}_gezaehlt"])
+                put(k, f"{h}.fragen_{lab_}_{y}", jy[f"fragen_{lab_}"])
+        for pre, pair in (("", za["haupt"]), ("placebo_", za["placebo"])):
+            for m in ("veraenderung_g_pct", "veraenderung_u_pct", "veraenderung_s_pct",
+                      "differenz_pp", "anteil_u_gu_von", "anteil_u_gu_bis"):  # fmt: skip
+                for art in ("korrigiert", "ci_low", "ci_high", "gezaehlt", "forman"):
+                    put(k, f"{h}.{pre}{m}_{art}", pair[m][art])
+        tr = za["fortschreibung"]["anteil_u_gu"][str(M)]
+        put(k, f"{h}.trend_anteil_u_gu_{M}_abweichung_pct", tr["deviation_pct"])
+        put(k, f"{h}.trend_anteil_u_gu_{M}_ausserhalb", tr["outside_pi"] or "innerhalb")
+        for name in ("fragen_g", "fragen_u"):
+            tr = za["fortschreibung"][name][str(M)]
+            put(k, f"{h}.trend_{name}_{M}_abweichung_pct", tr["deviation_pct"])
+            put(k, f"{h}.trend_{name}_{M}_ausserhalb", tr["outside_pi"] or "innerhalb")
+        for art in ("tags", "laenge"):
+            for pk in ("haupt", "placebo"):
+                for teil in ("gesamt", "zwischen", "innerhalb"):
+                    put(k, f"{h}.zerlegung_{art}.{pk}.{teil}_pp", gp[f"zerlegung_{art}"][pk][teil])
+        for key in ("ohne_unsicher", "score_ge_1", "ohne_ki", "alle_gezaehlt"):
+            put(k, f"{h}.gegenprobe.{key}.differenz_pp", gp[key]["differenz_pp"])
+        put(k, f"{h}.gegenprobe.ohne_unsicher.gueltig", bool(gp["ohne_unsicher"]["gueltig"]))
+
     # TF3: Themen
     th = pl.read_csv(R / "topics" / "themen_bertopic.csv").sort("diff")
     put(k, "tf3.themen.anzahl", th.height)
@@ -337,6 +406,99 @@ def collect() -> dict:
         put(k, f"antwortende.answerers_{grp.lower()}_veraenderung_pct",
             pct_change(gv(grp, M), gv(grp, B)))  # fmt: skip
     return k
+
+
+def tf2_new_lines(k: dict, n, p) -> list[str]:
+    """TF2 neu (D39–D42): Messung, Kriterien, Ergebnis und Gegenproben als Spiegelpunkte."""
+    h = "tf2.haupt"
+    if "haupt" not in k.get("tf2", {}):
+        return [
+            "- **Stand der Messung (D39):** TF2 wird als Einordnung je Frage aus Text + Tags "
+            "neu gemessen (AP17–AP24, `docs/methode_tf2.md`). Bis dahin ist keine Messung die "
+            "Hauptmessung: Tag-Gruppen, Fragetext (AP10, auch Abbildung F25) und Text + Tags "
+            "(D35) sind Gegenproben."
+        ]
+    haupt = get(k, f"{h}.hauptmessung")
+    ok = {True: "erfüllt", False: "verfehlt"}
+    where = {"darunter": "unterhalb", "darüber": "oberhalb", "innerhalb": "innerhalb"}
+    verfahren = {"tfidf": "TF-IDF + logistische Regression", "setfit": "SetFit",
+                 "deberta": "DeBERTa-v3-base"}[get(k, f"{h}.verfahren")]  # fmt: skip
+
+    def ci(key, d=1):
+        return f"[{n(f'{h}.{key}_ci_low', d, True)}; {n(f'{h}.{key}_ci_high', d, True)}]"
+
+    role = ("Hauptmessung für TF2 (Kriterien (a) und (b) erfüllt); Tag-Gruppen und Fragetext "
+            "(AP10) sind Gegenproben" if haupt else "keine Hauptmessung (Kriterium verfehlt, "
+            "D39 Regel 8); alle Wege stehen gleichrangig nebeneinander")  # fmt: skip
+    return [
+        f"- **Neue Messung je Frage aus Text + Tags (D39–D42):** {role}. "
+        f"{n(f'{h}.fragen_panel', 0)} Zufallsfragen 2015–2026 ordnen drei lokale "
+        "Sprachmodelle (Qwen3.5 9B, Phi-4 14B, Ministral 3 14B) mit Titel, Text, Code und Tags "
+        f"ein; die Mehrheit ist die Referenz (Fleiss-κ {n(f'{h}.panel.fleiss_kappa', 2)}; "
+        f"{p(f'{h}.panel.grenzfaelle_anteil', 0)} Grenzfälle 2:1, "
+        f"{n(f'{h}.panel.ohne_mehrheit', 0)} ohne Mehrheit). **Kriterium (a):** Ein viertes "
+        "Modell eines anderen Entwicklers (Gemma 4 12B) stimmt mit der Mehrheit überein, κ = "
+        f"{n(f'{h}.kriterium_a.kappa', 2)} [{n(f'{h}.kriterium_a.ci_low', 2)}; "
+        f"{n(f'{h}.kriterium_a.ci_high', 2)}] (Schwelle 0,61: "
+        f"{ok[get(k, f'{h}.kriterium_a.erfuellt')]}); bei einstimmigen Fragen κ = "
+        f"{n(f'{h}.kriterium_a.kappa_einstimmig', 2)}, bei Grenzfällen "
+        f"{n(f'{h}.kriterium_a.kappa_grenzfall', 2)}. **Kriterium (b):** {verfahren} (in der "
+        f"Kreuzvalidierung gewählt, Macro-F1 {n(f'{h}.cv_macro_f1', 2)}) erreicht auf der "
+        f"gesperrten Prüfmenge Macro-F1 {n(f'{h}.kriterium_b.macro_f1', 2)} "
+        f"[{n(f'{h}.kriterium_b.ci_low', 2)}; {n(f'{h}.kriterium_b.ci_high', 2)}] (n = "
+        f"{n(f'{h}.kriterium_b.n', 0)}, Schwelle 0,70: "
+        f"{ok[get(k, f'{h}.kriterium_b.erfuellt')]}). Abweichung vom Modellpanel "
+        f"{p(f'{h}.abweichung.alle', 0)}, bei einstimmigen Fragen "
+        f"{p(f'{h}.abweichung.einstimmig', 0)}, bei Grenzfällen "
+        f"{p(f'{h}.abweichung.grenzfall', 0)}; 2015–2022 {p(f'{h}.abweichung.2015_2022', 0)}, "
+        f"2023–2024 {p(f'{h}.abweichung.2023_2024', 0)}, deshalb wird je Zeitraum korrigiert "
+        "(T11, T12, F29).",
+        f"- **Ergebnis {B} → {M} (neue Messung):** alle {n(f'{h}.fragen_alle', 0)} klassischen "
+        "Fragen 2015–2026 eingeordnet, je Zeitraum mit den Prüffragen korrigiert (95-%-Intervall "
+        f"aus dem Bootstrap). Grundlagenfragen {n(f'{h}.veraenderung_g_pct_korrigiert', 1, True)}"
+        f" % {ci('veraenderung_g_pct')}, Umgebungsfragen "
+        f"{n(f'{h}.veraenderung_u_pct_korrigiert', 1, True)} % {ci('veraenderung_u_pct')}; "
+        f"Umgebungsfragen gehen um **{n(f'{h}.differenz_pp_korrigiert', 1)} Prozentpunkte** "
+        f"{ci('differenz_pp')} weniger stark zurück (Differenz U − G). Anteil Umgebung an "
+        "Grundlagen + Umgebung "
+        f"{p(f'{h}.anteil_u_gu_von_korrigiert', 1)} → {p(f'{h}.anteil_u_gu_bis_korrigiert', 1)}. "
+        f"Ohne Korrektur (gezählt) {n(f'{h}.differenz_pp_gezaehlt', 1, True)} Pp., mit der "
+        f"Korrektur nach Forman {n(f'{h}.differenz_pp_forman', 1, True)} Pp. Placebo "
+        f"{config.PLACEBO_BASE_YEAR} → {config.PLACEBO_COMPARE_YEAR}: "
+        f"{n(f'{h}.placebo_differenz_pp_korrigiert', 1, True)} Pp. {ci('placebo_differenz_pp')} "
+        "(das Intervall ist eng, weil beide Jahre im selben Zeitraum liegen und denselben "
+        "Korrekturterm haben; es enthält keine Unterschiede der Abweichung zwischen den beiden "
+        f"Jahren). Der Anteil Umgebung an G + U weicht {M} um "
+        f"{n(f'{h}.trend_anteil_u_gu_{M}_abweichung_pct', 1, True)} % von der Fortschreibung "
+        f"des Trends 2015–2022 ab ({where[get(k, f'{h}.trend_anteil_u_gu_{M}_ausserhalb')]} des "
+        "Vorhersageintervalls, das die Unsicherheit der Korrektur nicht enthält) (F25–F27, T13).",
+        f"- **Gegenproben der neuen Messung (Differenz U − G in Pp., gezählt):** alle Fragen "
+        f"{n(f'{h}.gegenprobe.alle_gezaehlt.differenz_pp', 1, True)}, nur Score ≥ 1 "
+        f"{n(f'{h}.gegenprobe.score_ge_1.differenz_pp', 1, True)}, ohne KI-Bezug "
+        f"{n(f'{h}.gegenprobe.ohne_ki.differenz_pp', 1, True)}, ohne die unsicheren 10 % "
+        f"{n(f'{h}.gegenprobe.ohne_unsicher.differenz_pp', 1, True)}"
+        + (
+            ""
+            if get(k, f"{h}.gegenprobe.ohne_unsicher.gueltig")
+            else " (nur Hinweis: unsichere Fragen weichen auf der Prüfmenge nicht nachweislich "
+            "häufiger ab, D39 Regel 10)"
+        )
+        + f". Zerlegung des Anteils Umgebung an allen Fragen ({B} → {M}: "
+        f"{n(f'{h}.zerlegung_tags.haupt.gesamt_pp', 1, True)} Pp.): "
+        f"{n(f'{h}.zerlegung_tags.haupt.zwischen_pp', 1, True)} Pp. aus der veränderten "
+        "Verteilung auf die Tags, "
+        f"{n(f'{h}.zerlegung_tags.haupt.innerhalb_pp', 1, True)} Pp. innerhalb der Tags; nach "
+        f"Textlänge {n(f'{h}.zerlegung_laenge.haupt.zwischen_pp', 1, True)} bzw. "
+        f"{n(f'{h}.zerlegung_laenge.haupt.innerhalb_pp', 1, True)} Pp. Wiedergabe: "
+        f"{p(f'{h}.wiedergabe_gleich', 1)} der Fragen erhalten beim erneuten Einordnen "
+        "dasselbe Label (F29, F30).",
+        "- **Bisherige Wege, unverändert als Gegenproben (D39):** Tag-Gruppen (AP07), Fragetext "
+        "(AP10) und Text + Tags (D35) zeigen dieselbe Richtung; Differenz U − G "
+        f"{B} → {M}: Tags {n(f'tf2.differenz_pp_{M}', 1, True)} Pp., Fragetext gezählt "
+        f"{n(f'tf2.text.differenz_pp_{M}_gezaehlt', 1, True)} Pp., D35 gezählt "
+        f"{n(f'tf2.text_tags.differenz_pp_{M}_gezaehlt', 1, True)} Pp. Die folgenden Punkte "
+        "beschreiben diese Wege.",
+    ]
 
 
 def report(k: dict) -> str:
@@ -406,10 +568,7 @@ def report(k: dict) -> str:
         "",
         "## TF2 Grundlagen und Umgebung",
         "",
-        "- **Stand der Messung (D39):** TF2 wird als Einordnung je Frage aus Text + Tags "
-        "neu gemessen (AP17–AP24, `docs/methode_tf2.md`). Bis dahin ist keine Messung die "
-        "Hauptmessung: Tag-Gruppen, Fragetext (AP10, auch Abbildung F25) und Text + Tags "
-        "(D35) sind Gegenproben.",
+        *tf2_new_lines(k, n, p),
         f"- **Gruppen:** {n('tf2.tags_g', 0)} Grundlagen- und {n('tf2.tags_u', 0)} "
         "Umgebungs-Tags, die beide Kodiermodelle gleich einordneten (κ = "
         f"{n('kodierung.kappa_tags_runde2.kappa', 2)}, Kriterium 0,61 nicht erfüllt); ein "
@@ -507,8 +666,17 @@ def report(k: dict) -> str:
         f"Person hat sie geprüft (D30). Die Kodiermodelle stimmten nur gering bis mäßig überein "
         f"(κ {fmt_num(min(kappas), 2)}–{fmt_num(max(kappas), 2)}); ein drittes Modell stützte "
         "den Konsens, geprüft nur an eindeutigen Fällen (T4). Die Testmengen der "
-        "Klassifikatoren enthielten nur Fragen, bei denen beide Kodiermodelle einig waren; "
-        "bei Grenzfällen weicht der Klassifikator häufiger ab (`docs/methode_tf2.md`).",
+        "Klassifikatoren AP10 und D35 enthielten nur Fragen, bei denen beide Kodiermodelle "
+        "einig waren; bei Grenzfällen weicht der Klassifikator häufiger ab "
+        "(`docs/methode_tf2.md`)."
+        + (
+            " Die neue Messung (D39) wurde dagegen auf einer Zufallsprüfmenge mit Grenzfällen "
+            "bewertet; ihre Referenz ist die Mehrheit dreier Sprachmodelle, geprüft durch ein "
+            "viertes (D40). Alle Abweichungen sind Abweichungen vom Modellpanel, keine "
+            "Fehlerquoten gegenüber Menschen."
+            if "haupt" in k["tf2"]
+            else ""
+        ),
         "- Score, Schließung und `answer_count` sind heutige Werte; Antwortkennzahlen nutzen "
         "deshalb nur das 7-Tage-Fenster. 2025/2026 haben kleine Fallzahlen.",
         "- Ein Oktober je Jahr; keine Vergleichsplattform. Literaturabgleich in "
@@ -517,11 +685,12 @@ def report(k: dict) -> str:
     ]
     if "text_tags" in k.get("tf2", {}):
         tt = "tf2.text_tags"
-        role = (
-            "Hauptmessung für den Anteil Grundlagen/Umgebung (Kriterien aus D35 erfüllt)"
-            if get(k, f"{tt}.hauptmessung")
-            else "nur Gegenprobe (Kriterien aus D35 nicht erfüllt)"
-        )
+        if "haupt" in k["tf2"]:  # seit D39 ersetzt die neue Messung die Runde aus D35
+            role = "Gegenprobe; ersetzt durch die neue Messung (D39)"
+        elif get(k, f"{tt}.hauptmessung"):
+            role = "Hauptmessung für den Anteil Grundlagen/Umgebung (Kriterien aus D35 erfüllt)"
+        else:
+            role = "nur Gegenprobe (Kriterien aus D35 nicht erfüllt)"
         bullet = (
             f"- **Je Frage aus Text + Tags (D35):** Referenz aus Qwen/Phi-4 mit Tags (κ = "
             f"{n(f'{tt}.kappa_modelle', 2)}, Prüfmodell κ = {n(f'{tt}.pruefung_kappa', 2)}); "

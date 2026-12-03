@@ -9,6 +9,7 @@ Große Bibliotheken werden erst beim Gebrauch importiert.
 
 import time
 
+import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
@@ -19,6 +20,15 @@ from sov.device import torch_device
 
 def device() -> str:
     return torch_device()
+
+
+def _reorder(probs: np.ndarray, classes: list[str]) -> np.ndarray:
+    """Spalten eines Klassifikators (z. B. alphabetisch G, S, U) in die Reihenfolge G, U, S."""
+    cats = list(config.QUESTION_CATEGORIES)
+    out = np.zeros((probs.shape[0], len(cats)))
+    for j, c in enumerate(classes):
+        out[:, cats.index(c)] = probs[:, j]
+    return out
 
 
 class TfidfLogReg:
@@ -37,6 +47,10 @@ class TfidfLogReg:
 
     def predict(self, texts: list[str]) -> list[str]:
         return list(self.pipe.predict(texts))
+
+    def predict_proba(self, texts: list[str]) -> "np.ndarray":
+        """Wahrscheinlichkeiten in der Reihenfolge config.QUESTION_CATEGORIES."""
+        return _reorder(self.pipe.predict_proba(texts), list(self.pipe.classes_))
 
 
 class SetFitClassifier:
@@ -84,6 +98,12 @@ class SetFitClassifier:
 
     def predict(self, texts: list[str]) -> list[str]:
         return [str(x) for x in self.model.predict(texts)]
+
+    def predict_proba(self, texts: list[str], batch_size: int = 64) -> "np.ndarray":
+        """Wahrscheinlichkeiten des Klassifikationskopfes, Reihenfolge QUESTION_CATEGORIES."""
+        p = self.model.predict_proba(texts, batch_size=batch_size, as_numpy=True)
+        classes = [str(c) for c in self.model.model_head.classes_]
+        return _reorder(np.asarray(p, dtype=float), classes)
 
 
 # Entwurf (Version 1): aus docs/kodierleitfaden_fragen.md; nur an den 450 Trainingsfragen schärfen

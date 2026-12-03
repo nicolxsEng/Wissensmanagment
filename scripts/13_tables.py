@@ -364,7 +364,9 @@ def t6() -> str:
     return write_table(
         "T6", "gruppenvergleich", pl.DataFrame(raw), pl.DataFrame(shown),
         f"Gruppenvergleich: Fragen je Gruppe {B} und {M}, Veränderung und Gegenproben",
-        "Klassische Fragen; eine Frage zählt zu jeder Gruppe, von der sie einen Tag trägt. "
+        ("Tag-Weg (AP07), seit D39 Gegenprobe; Hauptmessung siehe T13. "
+         if _tf2_role() == "Hauptmessung" else "Tag-Weg (AP07). ")
+        + "Klassische Fragen; eine Frage zählt zu jeder Gruppe, von der sie einen Tag trägt. "
         "Δ U − Δ G: um wie viele Prozentpunkte Umgebungsfragen weniger stark zurückgehen; p aus "
         "dem Permutationstest mit 10.000 Zufallsgruppen gleicher Größe aus den 269 "
         "Kandidaten-Tags (einseitig). Weglassen: Spanne ohne jeweils einen Tag. Placebo: dieselbe "
@@ -430,12 +432,30 @@ def t7b() -> str:
     )  # fmt: skip
 
 
+def _tf2_role() -> str:
+    """Rolle der neuen Messung nach D39 Regel 8 (aus AP20), sonst „offen“."""
+    f = config.TF2_DIR / "fehler.json"
+    if not f.exists():
+        return "offen"
+    return (
+        "Hauptmessung"
+        if json.loads(f.read_text(encoding="utf-8"))["hauptmessung"]
+        else ("keine Hauptmessung")
+    )
+
+
 def t7c() -> str:
     """Alle Fragen statt Stichprobe (D36): gezählte Fragen je Kategorie und Jahr."""
     f = P / "text_counts_all.csv"
     if not f.exists():
         return ""
     c = pl.read_csv(f).sort("year")
+    mixed = None
+    if (P / "tf2_counts.csv").exists():
+        mc = pl.read_csv(P / "tf2_counts.csv").filter(pl.col("label").is_in(["G", "U", "S"]))
+        mixed = {}
+        for r in mc.iter_rows(named=True):
+            mixed.setdefault((r["year"], r["label"]), {})[r["metric"]] = r["value"]
     rows, raw = [], []
     for y in c["year"].unique().sort():
         s = c.filter(pl.col("year") == y)
@@ -449,14 +469,32 @@ def t7c() -> str:
                 rec[f"{m}_{lab}_n"] = r["n"]
                 rec[f"{m}_{lab}_share"] = r["share"]
             rec[f"{m}_U_share_adjusted"] = val[(m, "U")]["share_adjusted"]
+        if mixed is not None:
+            for lab in ("G", "U", "S"):
+                r = mixed[(y, lab)]
+                row[f"{lab} D39"] = (
+                    f"{fmt_num(r['n_gezaehlt'], 0)} ({fmt_pct(r['anteil_gezaehlt'], 1)})"
+                )
+                rec[f"d39_{lab}_n"] = r["n_gezaehlt"]
+                rec[f"d39_{lab}_share"] = r["anteil_gezaehlt"]
+                rec[f"d39_{lab}_share_korrigiert"] = r["anteil_korrigiert"]
         rows.append(row)
         raw.append(rec)
     rep = json.loads((R / "classify_all" / "wiedergabe.json").read_text())
+    role = _tf2_role()
+    lead = (
+        "Alle drei Text-Klassifikatoren auf jede Frage angewendet. D39 = neue Messung aus Text + "
+        f"Tags ({role}; korrigierte Werte mit Intervall in T13); AP10 und D35 sind Gegenproben. "
+        if mixed is not None and role == "Hauptmessung"
+        else "Text-Klassifikatoren auf jede Frage angewendet; keine Messung ist Hauptmessung "
+        "(D39 Regel 8). "
+        if mixed is not None
+        else "Beide Text-Klassifikatoren auf jede Frage angewendet (Gegenproben). "
+    )
     return write_table(
         "T7c", "alle_fragen", pl.DataFrame(raw), pl.DataFrame(rows),
-        "Alle klassischen Fragen 2015–2026 nach Kategorie aus dem Fragetext (D36, gezählt)",
-        "Beide Text-Klassifikatoren auf jede Frage angewendet (Gegenproben; Hauptmessung "
-        "bleiben die Tag-Gruppen). G = Grundlagen, U = Umgebung, S = Sonstige; Werte gezählt, "
+        "Alle klassischen Fragen 2015–2026 nach Kategorie aus dem Fragetext (gezählt)",
+        lead + "G = Grundlagen, U = Umgebung, S = Sonstige; Werte gezählt, "
         "nicht hochgerechnet, ohne Korrektur. Der Fehler des Klassifikators (T7, T7b) bleibt. "
         f"Neu trainierte Modelle geben auf den 22.829 Stichprobenfragen "
         f"{fmt_pct(rep['ap10']['gleich'], 1)} (AP10) bzw. {fmt_pct(rep['d35']['gleich'], 1)} "
@@ -548,8 +586,217 @@ def t10() -> str:
     )  # fmt: skip
 
 
+# ----------------------------------------------------------------------------- TF2 neu (D39)
+T2 = config.TF2_DIR
+PERIODS = [f"{a}–{b}" for a, b in config.TF2_PERIODS]
+MNAME = {"qwen": "Qwen3.5-9B", "phi": "Phi-4 14B", "ministral": "Ministral 3 14B",
+         "gemma": "Gemma 4 12B", "label": "Mehrheit"}  # fmt: skip
+KNAME = {"tfidf": "TF-IDF + log. Regression", "setfit": "SetFit (mpnet)",
+         "deberta": "DeBERTa-v3-base (weiche Labels)"}  # fmt: skip
+
+
+def _period(y: int) -> str:
+    return next(p for p, (a, b) in zip(PERIODS, config.TF2_PERIODS, strict=True) if a <= y <= b)
+
+
+def _ci(d: dict | None, k: str = "kappa", dd: int = 2) -> str:
+    if not d:
+        return "–"
+    return f"{fmt_num(d[k], dd)} [{fmt_num(d['ci_low'], dd)}; {fmt_num(d['ci_high'], dd)}]"
+
+
+def t11() -> str:
+    """Panel der neuen TF2-Runde (D39) und Prüfung durch das vierte Modell (D40)."""
+    f = T2 / "panel.json"
+    if not f.exists():
+        return ""
+    r = json.loads(f.read_text(encoding="utf-8"))
+    sj = pl.DataFrame(r["sicherheit_je_jahr"]).with_columns(
+        zeitraum=pl.col("year").map_elements(_period, return_dtype=pl.String)
+    )
+    sz = {z: sj.filter(pl.col("zeitraum") == z).select(pl.col("n", "grenz", "keine").sum()).row(
+        0, named=True) for z in PERIODS}  # fmt: skip
+    cols = ["alle", *PERIODS]
+    mz = r["mehrheit_je_zeitraum"]
+    mall = r["verteilung"]["label"]
+
+    def gus(d: dict) -> str:
+        n = sum(d.values())
+        return " / ".join(fmt_pct(d[c] / n, 0) for c in ("G", "U", "S"))
+
+    rows = [
+        {"Kennzahl": "Fragen", "alle": fmt_num(r["n"], 0),
+         **{z: fmt_num(sz[z]["n"], 0) for z in PERIODS}},
+        {"Kennzahl": "Mehrheit G / U / S", "alle": gus(mall), **{z: gus(mz[z]) for z in PERIODS}},
+        {"Kennzahl": "Grenzfälle (2:1)",
+         "alle": fmt_pct(r["sicherheit"]["2:1"] / r["n"], 1),
+         **{z: fmt_pct(sz[z]["grenz"] / sz[z]["n"], 1) for z in PERIODS}},
+        {"Kennzahl": "ohne Mehrheit", "alle": fmt_num(r["sicherheit"]["keine"], 0),
+         **{z: fmt_num(sz[z]["keine"], 0) for z in PERIODS}},
+    ]  # fmt: skip
+    for key, name in (("fleiss_kappa", "Fleiss-κ"), ("krippendorff_alpha", "Krippendorffs α"),
+                      ("gwet_ac1", "Gwets AC1")):  # fmt: skip
+        rows.append(
+            {
+                "Kennzahl": name,
+                "alle": fmt_num(r["panel"][key], 2),
+                **{z: fmt_num(r["panel_je_zeitraum"][z][key], 2) for z in PERIODS},
+            }
+        )
+    kz = r["kappa_viertes_je_zeitraum"]
+    rows.append({"Kennzahl": "κ Gemma 4 ↔ Mehrheit (Prüfmenge)", "alle": _ci(r["kriterium_a"]),
+                 **{z: _ci(kz.get(z)) for z in PERIODS}})  # fmt: skip
+    ks = r["kappa_viertes_je_sicherheit"]
+    dist = "; ".join(f"{MNAME[k]} " + gus(v) for k, v in r["verteilung"].items() if k != "label")
+    shown = pl.DataFrame(rows).select("Kennzahl", *cols)
+    raw = pl.DataFrame([{"kennzahl": x["Kennzahl"], **{c: x[c] for c in cols}} for x in rows])
+    return write_table(
+        "T11", "panel_tf2", raw, shown,
+        "Panel der neuen TF2-Messung (D39): Verteilung, Grenzfälle, Übereinstimmung, Prüfung",
+        f"Pool 2.850 und Prüfmenge 1.400 Fragen, eingeordnet von drei lokalen Sprachmodellen mit "
+        f"dem unveränderten Prompt aus Titel, Tags, Text und Code-Auszug; Referenz = Mehrheit. "
+        f"Je Modell G / U / S: {dist}. Prüfung der Referenz durch ein viertes Modell eines "
+        f"weiteren Entwicklers (Gemma 4 12B) auf der Prüfmenge, Kriterium κ ≥ "
+        f"{fmt_num(config.KAPPA_MIN, 2)} (D40); nur einstimmige Fragen κ = "
+        f"{_ci(ks.get('3:0'))}, nur Grenzfälle κ = {_ci(ks.get('2:1'))}. Keine Person hat die "
+        "Einordnungen geprüft.",
+    )  # fmt: skip
+
+
+def t12() -> str:
+    """Klassifikator der neuen TF2-Runde (D39): Auswahl per Kreuzvalidierung, Prüfmenge."""
+    if not (T2 / "fehler.json").exists():
+        return ""
+    sel = json.loads((T2 / "auswahl.json").read_text(encoding="utf-8"))
+    fe = json.loads((T2 / "fehler.json").read_text(encoding="utf-8"))
+    v = pl.read_csv(T2 / "vergleich.csv")
+    cvr = pl.read_csv(T2 / "auswahl_cv.csv")
+    raw, shown = [], []
+    for name in ("tfidf", "setfit", "deberta"):
+        c = cvr.filter(pl.col("kandidat") == name).sort("macro_f1", descending=True).row(
+            0, named=True)  # fmt: skip
+        t = v.filter(pl.col("kandidat") == name).row(0, named=True)
+        k = sel["kalibrierung"][name]
+        keys = ("macro_f1", "ci_low", "ci_high", "accuracy", "f1_G", "f1_U", "f1_S", "n")
+        raw.append({"kandidat": name, "cv_macro_f1": c["macro_f1"], "cv_ci_low": c["ci_low"],
+                    "cv_ci_high": c["ci_high"], **{f"pruef_{x}": t[x] for x in keys},
+                    "temperatur": k["temperatur"],
+                    "gewaehlt": name == sel["gewinner"]})  # fmt: skip
+        shown.append({
+            "Verfahren": KNAME[name] + (" (gewählt)" if name == sel["gewinner"] else ""),
+            "Macro-F1 Kreuzvalidierung": _ci(c, "macro_f1"),
+            "Macro-F1 Prüfmenge": _ci(t, "macro_f1"),
+            "Übereinstimmung": fmt_pct(t["accuracy"], 0),
+            "F1 G / U / S": " / ".join(fmt_num(t[f"f1_{x}"], 2) for x in ("G", "U", "S")),
+        })  # fmt: skip
+    b = fe["je_kandidat"][sel["gewinner"]]
+    dev = [("alle Prüffragen", b["gesamt"])]
+    dev += [(r["gruppe"], r) for r in b["zeitraum"]]
+    dev += [({"3:0": "einstimmig (3:0)", "2:1": "Grenzfall (2:1)"}[r["gruppe"]], r)
+            for r in b["sicherheit"]]  # fmt: skip
+    dev += [(f"Klassifikator {r['gruppe']}", r) for r in b["sicher"]]
+    md1 = write_table(
+        "T12", "klassifikator_tf2", pl.DataFrame(raw), pl.DataFrame(shown),
+        "Klassifikator der neuen TF2-Messung (D39): Kandidaten, Kreuzvalidierung und Prüfmenge",
+        f"Auswahl nur per 5-facher Kreuzvalidierung auf dem Pool ({fmt_num(sel['pool_n'], 0)} "
+        "Fragen mit Mehrheit); bei Abstand < 0,01 das einfachere Verfahren. Jeder Kandidat "
+        "genau einmal auf der Prüfmenge; der Gewinner stand vorher fest. Kriterium Macro-F1 ≥ "
+        f"{fmt_num(config.MACRO_F1_MIN, 2)} (b): "
+        f"{'erfüllt' if fe['kriterium_b']['erfuellt'] else 'nicht erfüllt'}. "
+        "Übereinstimmung = gleiches Label wie die Panel-Mehrheit.",
+    )  # fmt: skip
+    rows2 = [{"Prüffragen": n, "Fragen": fmt_num(r["n"], 0),
+              "Abweichung [95-%-KI]": f"{fmt_pct(r['anteil'], 1)} [{fmt_pct(r['ci_low'], 1)}; "
+                                      f"{fmt_pct(r['ci_high'], 1)}]"} for n, r in dev]  # fmt: skip
+    raw2 = pl.DataFrame(
+        [
+            {
+                "gruppe": n,
+                "n": r["n"],
+                "anteil": r["anteil"],
+                "ci_low": r["ci_low"],
+                "ci_high": r["ci_high"],
+            }
+            for n, r in dev
+        ]
+    )
+    md2 = write_table(
+        "T12b", "abweichung_tf2", raw2, pl.DataFrame(rows2),
+        f"Abweichung des gewählten Klassifikators ({KNAME[sel['gewinner']]}) von der "
+        "Panel-Mehrheit auf der Prüfmenge",
+        "Wilson-Intervalle. Grenzfall = die drei Panel-Modelle sind nicht einstimmig; unsicher = "
+        "kalibrierte Wahrscheinlichkeit unter der Schwelle der unsichersten 10 % im Pool. "
+        "Abweichung heißt nicht Fehler: die Referenz stammt von Sprachmodellen (D39 Regel 11).",
+    )  # fmt: skip
+    return md1 + "\n\n" + md2
+
+
+def t13() -> str:
+    """Zerlegung und Gegenproben der neuen TF2-Messung (D39 Regel 10)."""
+    if not (T2 / "gegenproben.json").exists():
+        return ""
+    g = json.loads((T2 / "gegenproben.json").read_text(encoding="utf-8"))
+    z = json.loads((T2 / "zaehlung.json").read_text(encoding="utf-8"))
+    h = z["haupt"]
+
+    def kci(m: str, unit: str) -> str:  # korrigierter Wert mit 95-%-Intervall
+        x = h[m]
+        lo, hi = fmt_num(x["ci_low"], 1, sign=True), fmt_num(x["ci_high"], 1, sign=True)
+        return f"{fmt_num(x['korrigiert'], 1, sign=True)}{unit} [{lo}; {hi}]"
+
+    rows = [{"Variante": "Hauptmessung, korrigiert [95-%-KI]",
+             "Δ G": kci("veraenderung_g_pct", " %"), "Δ U": kci("veraenderung_u_pct", " %"),
+             "Δ U − Δ G": kci("differenz_pp", " Pp.")}]  # fmt: skip
+    for key, name in (("alle_gezaehlt", "Hauptmessung, gezählt"),
+                      ("ohne_unsicher", "ohne die unsicheren 10 %"),
+                      ("score_ge_1", "nur Score ≥ 1"),
+                      ("ohne_ki", "ohne KI-Tag und KI-Erwähnung")):  # fmt: skip
+        r = g[key]
+        rows.append({"Variante": name,
+                     "Δ G": fmt_num(r["veraenderung_g_pct"], 1, sign=True) + " %",
+                     "Δ U": fmt_num(r["veraenderung_u_pct"], 1, sign=True) + " %",
+                     "Δ U − Δ G": fmt_num(r["differenz_pp"], 1, sign=True) + " Pp."})  # fmt: skip
+    pb = z["placebo"]
+    rows.append({"Variante": f"Placebo {pb['von']} → {pb['bis']}, korrigiert",
+                 "Δ G": fmt_num(pb["veraenderung_g_pct"]["korrigiert"], 1, sign=True) + " %",
+                 "Δ U": fmt_num(pb["veraenderung_u_pct"]["korrigiert"], 1, sign=True) + " %",
+                 "Δ U − Δ G": f"{fmt_num(pb['differenz_pp']['korrigiert'], 1, sign=True)} Pp. "
+                              f"[{fmt_num(pb['differenz_pp']['ci_low'], 1)}; "
+                              f"{fmt_num(pb['differenz_pp']['ci_high'], 1)}]"})  # fmt: skip
+    zt, zl = g["zerlegung_tags"], g["zerlegung_laenge"]
+    for key, name in (("haupt", f"{B} → {M}"), ("placebo", "2019 → 2021")):
+        rows.append({"Variante": f"Zerlegung U-Anteil {name}: gesamt / zwischen / innerhalb der "
+                                 "Tags (Pp.)",
+                     "Δ G": "", "Δ U": "",
+                     "Δ U − Δ G": " / ".join(
+                         fmt_num(zt[key][x], 2, sign=True)
+                         for x in ("gesamt", "zwischen", "innerhalb"))})  # fmt: skip
+        rows.append({"Variante": f"Zerlegung U-Anteil {name}: zwischen / innerhalb der Längen",
+                     "Δ G": "", "Δ U": "",
+                     "Δ U − Δ G": " / ".join(fmt_num(zl[key][x], 2, sign=True)
+                                            for x in ("zwischen", "innerhalb"))})  # fmt: skip
+    raw = pl.DataFrame(rows)
+    return write_table(
+        "T13", "gegenproben_tf2", raw, raw,
+        f"Neue TF2-Messung: Veränderung {B} → {M}, Gegenproben und Zerlegung",
+        "Δ = Veränderung der Fragen in %; Δ U − Δ G in Prozentpunkten (D34). Gegenproben gezählt, "
+        "ohne Korrektur. „Ohne die unsicheren 10 %“ "
+        + ("gültig. " if g["ohne_unsicher"]["gueltig"]
+           else "nur berichtet (Bedingung aus D39 nicht erfüllt). ") +
+        "Zerlegung nach Kitagawa (1955): zwischen = andere Mischung der Tags bzw. Längen, "
+        "innerhalb = anderer U-Anteil in denselben Tags bzw. Längen; beide Teile ergeben die "
+        "Gesamtänderung.",
+    )  # fmt: skip
+
+
 def main() -> None:
-    parts = [p for p in (f() for f in (t0, t1, t2, t3, t4, t5, t6, t7, t7b, t7c, t8, t9, t10)) if p]
+    parts = [
+        p
+        for p in (
+            f() for f in (t0, t1, t2, t3, t4, t5, t6, t7, t7b, t7c, t8, t9, t10, t11, t12, t13)
+        )
+        if p
+    ]
     head = ("# Tabellen (AP13)\n\nErzeugt mit `scripts/13_tables.py`. Je Tabelle liegen in "
             "`tables/` CSV (ungerundet), Markdown und LaTeX (booktabs).\n\n")  # fmt: skip
     (config.TABLES_DIR / "tabellen.md").write_text(head + "\n\n".join(parts), encoding="utf-8")

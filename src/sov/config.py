@@ -97,6 +97,8 @@ MODEL_REVISIONS: dict[str, str] = {
     "sentence-transformers/all-mpnet-base-v2": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
     "MoritzLaurer/deberta-v3-large-zeroshot-v2.0": "cf44676c28ba7312e5c5f8f8d2c22b3e0c9cdae2",
     "MoritzLaurer/deberta-v3-base-zeroshot-v2.0": "8e7e5af5983a0ddb1a5b45a38b129ab69e2258e8",
+    # AP20 (D39, E5): am 03.12.2026 geladen (Hauptzweig zu diesem Tag), MIT-Lizenz
+    "microsoft/deberta-v3-base": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
 }
 TOPIC_N_RANGE = (20, 40)
 
@@ -128,6 +130,7 @@ LLM_MODELS = {
     "olmo": "olmo-3:7b-instruct",  # in der Kalibrierung ausgeschieden (D24), nur dokumentiert
     "phi": "phi4:14b",  # Kodierinstanz 2 seit 16.11.2026 (D24)
     "ministral": "ministral-3:14b",  # Prüfinstanz statt menschlicher Prüfung (D30)
+    "gemma": "gemma4:12b",  # viertes Modell, prüft die Referenz der TF2-Runde (D40, AP19)
 }
 LLM_CHECKER = "ministral"  # dritte, unabhängige Modellfamilie; prüft den Konsens (D30)
 # Die zwei Kodierinstanzen (Schlüssel aus LLM_MODELS); per Umgebungsvariable überschreibbar
@@ -162,3 +165,6 @@ TF2_CV_FOLDS = 5  # Auswahl nur per Kreuzvalidierung auf dem Trainingspool
 TF2_UNSURE_SHARE = 0.10  # „unsicher“: niedrigste kalibrierte Wahrscheinlichkeit im Pool
 TF2_PERIODS = ((2015, 2022), (2023, 2024), (2025, 2026))  # Korrektur je Zeitraum (PPI)
 TF2_BOOTSTRAP = 2000  # Wiederholungen für die Intervalle der Korrektur
+TF2_PANEL = ("qwen", "phi", "ministral")  # Referenz = Mehrheit dieser drei (D39 Regel 3)
+TF2_VALIDATOR = "gemma"  # viertes Modell (D40): Google, Apache 2.0, ordnet die Prüfmenge ein
+TF2_VALIDATOR_DIGEST = "6114515d63c1"  # Ollama-Digest (Anfang), vor dem Lauf festgelegt (D40)

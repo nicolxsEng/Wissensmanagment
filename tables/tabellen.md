@@ -139,7 +139,7 @@ Erzeugt mit `scripts/13_tables.py`. Je Tabelle liegen in `tables/` CSV (ungerund
 | Kern beider Runden | 59/12 | 28.365 → 3.891 | −86,3 % | 4.792 → 1.236 | −74,2 % | 4,5 % → 5,3 % | +12,1 Pp. (0,002) | +10,9 bis +13,5 | −1,0 (0,57) |
 | von der Prüfinstanz bestätigt | 147/14 | 55.329 → 10.118 | −81,7 % | 7.110 → 1.996 | −71,9 % | 6,7 % → 8,6 % | +9,8 Pp. (0,003) | +6,0 bis +11,8 | +2,5 (0,50) |
 
-*Klassische Fragen; eine Frage zählt zu jeder Gruppe, von der sie einen Tag trägt. Δ U − Δ G: um wie viele Prozentpunkte Umgebungsfragen weniger stark zurückgehen; p aus dem Permutationstest mit 10.000 Zufallsgruppen gleicher Größe aus den 269 Kandidaten-Tags (einseitig). Weglassen: Spanne ohne jeweils einen Tag. Placebo: dieselbe Rechnung für 2019 → 2021 vor ChatGPT.*
+*Tag-Weg (AP07), seit D39 Gegenprobe; Hauptmessung siehe T13. Klassische Fragen; eine Frage zählt zu jeder Gruppe, von der sie einen Tag trägt. Δ U − Δ G: um wie viele Prozentpunkte Umgebungsfragen weniger stark zurückgehen; p aus dem Permutationstest mit 10.000 Zufallsgruppen gleicher Größe aus den 269 Kandidaten-Tags (einseitig). Weglassen: Spanne ohne jeweils einen Tag. Placebo: dieselbe Rechnung für 2019 → 2021 vor ChatGPT.*
 
 
 **T7** Vergleich der Klassifikationsverfahren auf der gesperrten Testmenge
@@ -165,24 +165,24 @@ Erzeugt mit `scripts/13_tables.py`. Je Tabelle liegen in `tables/` CSV (ungerund
 *Referenz: Konsens von Qwen3.5-9B und Phi-4 mit Tags (κ = 0,59, 477 Fragen); Prüfung durch Ministral 3: κ = 0,90 (bestätigt). Eigene gesperrte Testmenge, jeder Kandidat einmal. „nur Text“ = gleiche neue Referenz, aber ohne Tags in der Eingabe. Macro-F1 ≥ 0,70 nötig für die Hauptmessung (D35); unter den 3 S-Testfragen traf kein Verfahren eine. Die Variante aus AP10 (T7) bleibt bestehen.*
 
 
-**T7c** Alle klassischen Fragen 2015–2026 nach Kategorie aus dem Fragetext (D36, gezählt)
+**T7c** Alle klassischen Fragen 2015–2026 nach Kategorie aus dem Fragetext (gezählt)
 
-| Jahr | Fragen | G AP10 | U AP10 | S AP10 | G D35 | U D35 | S D35 |
-|---|---|---|---|---|---|---|---|
-| 2015 | 186.030 | 126.537 (68,0 %) | 55.224 (29,7 %) | 4.269 (2,3 %) | 134.789 (72,5 %) | 48.454 (26,0 %) | 2.787 (1,5 %) |
-| 2016 | 175.227 | 117.902 (67,3 %) | 53.676 (30,6 %) | 3.649 (2,1 %) | 126.213 (72,0 %) | 46.734 (26,7 %) | 2.280 (1,3 %) |
-| 2017 | 169.633 | 113.668 (67,0 %) | 52.563 (31,0 %) | 3.402 (2,0 %) | 121.818 (71,8 %) | 45.740 (27,0 %) | 2.075 (1,2 %) |
-| 2018 | 160.371 | 107.037 (66,7 %) | 50.377 (31,4 %) | 2.957 (1,8 %) | 114.703 (71,5 %) | 43.860 (27,3 %) | 1.808 (1,1 %) |
-| 2019 | 152.587 | 102.422 (67,1 %) | 47.499 (31,1 %) | 2.666 (1,7 %) | 109.665 (71,9 %) | 41.304 (27,1 %) | 1.618 (1,1 %) |
-| 2020 | 141.748 | 96.979 (68,4 %) | 42.909 (30,3 %) | 1.860 (1,3 %) | 103.393 (72,9 %) | 37.292 (26,3 %) | 1.063 (0,7 %) |
-| 2021 | 118.763 | 80.542 (67,8 %) | 36.615 (30,8 %) | 1.606 (1,4 %) | 85.955 (72,4 %) | 31.934 (26,9 %) | 874 (0,7 %) |
-| 2022 | 105.739 | 71.901 (68,0 %) | 32.538 (30,8 %) | 1.300 (1,2 %) | 76.483 (72,3 %) | 28.546 (27,0 %) | 710 (0,7 %) |
-| 2023 | 52.333 | 29.761 (56,9 %) | 21.947 (41,9 %) | 625 (1,2 %) | 32.789 (62,7 %) | 19.207 (36,7 %) | 337 (0,6 %) |
-| 2024 | 23.161 | 12.169 (52,5 %) | 10.716 (46,3 %) | 276 (1,2 %) | 13.619 (58,8 %) | 9.424 (40,7 %) | 118 (0,5 %) |
-| 2025 | 5.221 | 2.291 (43,9 %) | 2.896 (55,5 %) | 34 (0,7 %) | 2.685 (51,4 %) | 2.519 (48,2 %) | 17 (0,3 %) |
-| 2026 | 882 | 428 (48,5 %) | 440 (49,9 %) | 14 (1,6 %) | 475 (53,9 %) | 400 (45,4 %) | 7 (0,8 %) |
+| Jahr | Fragen | G AP10 | U AP10 | S AP10 | G D35 | U D35 | S D35 | G D39 | U D39 | S D39 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2015 | 186.030 | 126.537 (68,0 %) | 55.224 (29,7 %) | 4.269 (2,3 %) | 134.789 (72,5 %) | 48.454 (26,0 %) | 2.787 (1,5 %) | 129.052 (69,4 %) | 48.902 (26,3 %) | 8.076 (4,3 %) |
+| 2016 | 175.227 | 117.902 (67,3 %) | 53.676 (30,6 %) | 3.649 (2,1 %) | 126.213 (72,0 %) | 46.734 (26,7 %) | 2.280 (1,3 %) | 121.263 (69,2 %) | 46.884 (26,8 %) | 7.080 (4,0 %) |
+| 2017 | 169.633 | 113.668 (67,0 %) | 52.563 (31,0 %) | 3.402 (2,0 %) | 121.818 (71,8 %) | 45.740 (27,0 %) | 2.075 (1,2 %) | 117.434 (69,2 %) | 45.763 (27,0 %) | 6.436 (3,8 %) |
+| 2018 | 160.371 | 107.037 (66,7 %) | 50.377 (31,4 %) | 2.957 (1,8 %) | 114.703 (71,5 %) | 43.860 (27,3 %) | 1.808 (1,1 %) | 110.941 (69,2 %) | 43.602 (27,2 %) | 5.828 (3,6 %) |
+| 2019 | 152.587 | 102.422 (67,1 %) | 47.499 (31,1 %) | 2.666 (1,7 %) | 109.665 (71,9 %) | 41.304 (27,1 %) | 1.618 (1,1 %) | 105.994 (69,5 %) | 41.374 (27,1 %) | 5.219 (3,4 %) |
+| 2020 | 141.748 | 96.979 (68,4 %) | 42.909 (30,3 %) | 1.860 (1,3 %) | 103.393 (72,9 %) | 37.292 (26,3 %) | 1.063 (0,7 %) | 100.226 (70,7 %) | 37.735 (26,6 %) | 3.787 (2,7 %) |
+| 2021 | 118.763 | 80.542 (67,8 %) | 36.615 (30,8 %) | 1.606 (1,4 %) | 85.955 (72,4 %) | 31.934 (26,9 %) | 874 (0,7 %) | 83.282 (70,1 %) | 32.220 (27,1 %) | 3.261 (2,7 %) |
+| 2022 | 105.739 | 71.901 (68,0 %) | 32.538 (30,8 %) | 1.300 (1,2 %) | 76.483 (72,3 %) | 28.546 (27,0 %) | 710 (0,7 %) | 74.389 (70,4 %) | 28.607 (27,1 %) | 2.743 (2,6 %) |
+| 2023 | 52.333 | 29.761 (56,9 %) | 21.947 (41,9 %) | 625 (1,2 %) | 32.789 (62,7 %) | 19.207 (36,7 %) | 337 (0,6 %) | 31.782 (60,7 %) | 19.271 (36,8 %) | 1.280 (2,4 %) |
+| 2024 | 23.161 | 12.169 (52,5 %) | 10.716 (46,3 %) | 276 (1,2 %) | 13.619 (58,8 %) | 9.424 (40,7 %) | 118 (0,5 %) | 13.136 (56,7 %) | 9.541 (41,2 %) | 484 (2,1 %) |
+| 2025 | 5.221 | 2.291 (43,9 %) | 2.896 (55,5 %) | 34 (0,7 %) | 2.685 (51,4 %) | 2.519 (48,2 %) | 17 (0,3 %) | 2.577 (49,4 %) | 2.553 (48,9 %) | 91 (1,7 %) |
+| 2026 | 882 | 428 (48,5 %) | 440 (49,9 %) | 14 (1,6 %) | 475 (53,9 %) | 400 (45,4 %) | 7 (0,8 %) | 451 (51,1 %) | 400 (45,4 %) | 31 (3,5 %) |
 
-*Beide Text-Klassifikatoren auf jede Frage angewendet (Gegenproben; Hauptmessung bleiben die Tag-Gruppen). G = Grundlagen, U = Umgebung, S = Sonstige; Werte gezählt, nicht hochgerechnet, ohne Korrektur. Der Fehler des Klassifikators (T7, T7b) bleibt. Neu trainierte Modelle geben auf den 22.829 Stichprobenfragen 98,2 % (AP10) bzw. 98,9 % (D35) dieselben Labels wie im Stichprobenlauf.*
+*Alle drei Text-Klassifikatoren auf jede Frage angewendet. D39 = neue Messung aus Text + Tags (Hauptmessung; korrigierte Werte mit Intervall in T13); AP10 und D35 sind Gegenproben. G = Grundlagen, U = Umgebung, S = Sonstige; Werte gezählt, nicht hochgerechnet, ohne Korrektur. Der Fehler des Klassifikators (T7, T7b) bleibt. Neu trainierte Modelle geben auf den 22.829 Stichprobenfragen 98,2 % (AP10) bzw. 98,9 % (D35) dieselben Labels wie im Stichprobenlauf.*
 
 
 **T8** Themen der Fragetitel (BERTopic), sortiert nach Veränderung des Anteils
@@ -247,3 +247,64 @@ Erzeugt mit `scripts/13_tables.py`. Je Tabelle liegen in `tables/` CSV (ungerund
 | Antwortende auf Umgebungsfragen | 4.648 | 3.062 | 924 | 29 | −69,8 % |
 
 *Konten, nicht Personen; Antworten ohne Konto nicht gezählt (D17). Je Oktober gezählt, keine Verfolgung einzelner Konten über Jahre (D34). Gruppen: Hauptauswertung. 2026 nur Bestätigung.*
+
+
+**T11** Panel der neuen TF2-Messung (D39): Verteilung, Grenzfälle, Übereinstimmung, Prüfung
+
+| Kennzahl | alle | 2015–2022 | 2023–2024 | 2025–2026 |
+|---|---|---|---|---|
+| Fragen | 4.250 | 2.800 | 775 | 675 |
+| Mehrheit G / U / S | 63 % / 33 % / 4 % | 69 % / 27 % / 4 % | 56 % / 41 % / 3 % | 49 % / 48 % / 3 % |
+| Grenzfälle (2:1) | 26,0 % | 24,2 % | 29,4 % | 29,3 % |
+| ohne Mehrheit | 25 | 15 | 3 | 7 |
+| Fleiss-κ | 0,64 | 0,64 | 0,62 | 0,61 |
+| Krippendorffs α | 0,64 | 0,64 | 0,62 | 0,61 |
+| Gwets AC1 | 0,76 | 0,78 | 0,73 | 0,72 |
+| κ Gemma 4 ↔ Mehrheit (Prüfmenge) | 0,69 [0,65; 0,72] | 0,69 [0,64; 0,73] | 0,69 [0,61; 0,76] | 0,65 [0,55; 0,75] |
+
+*Pool 2.850 und Prüfmenge 1.400 Fragen, eingeordnet von drei lokalen Sprachmodellen mit dem unveränderten Prompt aus Titel, Tags, Text und Code-Auszug; Referenz = Mehrheit. Je Modell G / U / S: Qwen3.5-9B 63 % / 34 % / 3 %; Phi-4 14B 61 % / 35 % / 4 %; Ministral 3 14B 65 % / 30 % / 5 %. Prüfung der Referenz durch ein viertes Modell eines weiteren Entwicklers (Gemma 4 12B) auf der Prüfmenge, Kriterium κ ≥ 0,61 (D40); nur einstimmige Fragen κ = 0,82 [0,79; 0,86], nur Grenzfälle κ = 0,34 [0,26; 0,42]. Keine Person hat die Einordnungen geprüft.*
+
+
+**T12** Klassifikator der neuen TF2-Messung (D39): Kandidaten, Kreuzvalidierung und Prüfmenge
+
+| Verfahren | Macro-F1 Kreuzvalidierung | Macro-F1 Prüfmenge | Übereinstimmung | F1 G / U / S |
+|---|---|---|---|---|
+| TF-IDF + log. Regression | 0,66 [0,62; 0,69] | 0,73 [0,68; 0,78] | 83 % | 0,87 / 0,77 / 0,55 |
+| SetFit (mpnet) (gewählt) | 0,74 [0,71; 0,77] | 0,77 [0,72; 0,81] | 85 % | 0,89 / 0,79 / 0,63 |
+| DeBERTa-v3-base (weiche Labels) | 0,74 [0,71; 0,76] | 0,75 [0,71; 0,79] | 84 % | 0,88 / 0,80 / 0,58 |
+
+*Auswahl nur per 5-facher Kreuzvalidierung auf dem Pool (2.832 Fragen mit Mehrheit); bei Abstand < 0,01 das einfachere Verfahren. Jeder Kandidat genau einmal auf der Prüfmenge; der Gewinner stand vorher fest. Kriterium Macro-F1 ≥ 0,70 (b): erfüllt. Übereinstimmung = gleiches Label wie die Panel-Mehrheit.*
+
+
+**T12b** Abweichung des gewählten Klassifikators (SetFit (mpnet)) von der Panel-Mehrheit auf der Prüfmenge
+
+| Prüffragen | Fragen | Abweichung [95-%-KI] |
+|---|---|---|
+| alle Prüffragen | 1.393 | 14,9 % [13,2 %; 16,9 %] |
+| 2015–2022 | 896 | 12,4 % [10,4 %; 14,7 %] |
+| 2023–2024 | 298 | 19,8 % [15,7 %; 24,7 %] |
+| 2025–2026 | 199 | 19,1 % [14,2 %; 25,1 %] |
+| einstimmig (3:0) | 1.033 | 7,3 % [5,8 %; 9,0 %] |
+| Grenzfall (2:1) | 360 | 36,9 % [32,1 %; 42,0 %] |
+| Klassifikator sicher | 1.281 | 12,6 % [10,9 %; 14,5 %] |
+| Klassifikator unsicher | 112 | 42,0 % [33,2 %; 51,2 %] |
+
+*Wilson-Intervalle. Grenzfall = die drei Panel-Modelle sind nicht einstimmig; unsicher = kalibrierte Wahrscheinlichkeit unter der Schwelle der unsichersten 10 % im Pool. Abweichung heißt nicht Fehler: die Referenz stammt von Sprachmodellen (D39 Regel 11).*
+
+
+**T13** Neue TF2-Messung: Veränderung 2022 → 2024, Gegenproben und Zerlegung
+
+| Variante | Δ G | Δ U | Δ U − Δ G |
+|---|---|---|---|
+| Hauptmessung, korrigiert [95-%-KI] | −82,5 % [−84,1; −80,8] | −67,8 % [−72,1; −63,5] | +14,7 Pp. [+8,9; +20,4] |
+| Hauptmessung, gezählt | −82,3 % | −66,6 % | +15,7 Pp. |
+| ohne die unsicheren 10 % | −82,6 % | −65,9 % | +16,7 Pp. |
+| nur Score ≥ 1 | −79,2 % | −69,2 % | +9,9 Pp. |
+| ohne KI-Tag und KI-Erwähnung | −82,6 % | −67,5 % | +15,1 Pp. |
+| Placebo 2019 → 2021, korrigiert | −21,4 % | −22,1 % | −0,7 Pp. [−0,8; −0,7] |
+| Zerlegung U-Anteil 2022 → 2024: gesamt / zwischen / innerhalb der Tags (Pp.) |  |  | +14,14 / +3,91 / +10,23 |
+| Zerlegung U-Anteil 2022 → 2024: zwischen / innerhalb der Längen |  |  | +3,27 / +10,87 |
+| Zerlegung U-Anteil 2019 → 2021: gesamt / zwischen / innerhalb der Tags (Pp.) |  |  | +0,01 / −0,38 / +0,39 |
+| Zerlegung U-Anteil 2019 → 2021: zwischen / innerhalb der Längen |  |  | −0,29 / +0,30 |
+
+*Δ = Veränderung der Fragen in %; Δ U − Δ G in Prozentpunkten (D34). Gegenproben gezählt, ohne Korrektur. „Ohne die unsicheren 10 %“ gültig. Zerlegung nach Kitagawa (1955): zwischen = andere Mischung der Tags bzw. Längen, innerhalb = anderer U-Anteil in denselben Tags bzw. Längen; beide Teile ergeben die Gesamtänderung.*

@@ -464,9 +464,10 @@ Jedes AP hat: **Ziel · Eingaben · Ausgaben · Umsetzung · Akzeptanzkriterien*
 
 - **Ziel:** Genug eingeordnete Fragen für Training und eine echte Prüfmenge, auch für Sonstige und für die Jahre nach 2022.
 - **Eingaben:** `questions.parquet`, `texts.parquet`; Prompt `fragen_tags` v1 unverändert; Projekt-Server (AP17).
-- **Umsetzung:** Stichprobe nach D39 Regel 4 (Trainingspool 200 je Jahr + 450 alte Trainingsfragen; gesperrte Prüfmenge 100 je Jahr, 2022 und 2024 je 200; Seed `SEED + 200 + Jahr`; ohne die 630 bisher kodierten). Qwen, Phi-4 und Ministral ordnen alle ein; Referenz = Mehrheit mit Spalte `sicherheit`. Gültigkeit der Referenz nach Variante A oder B (E1, D39 Regel 5). Laufzeit ≈ 2,6 h im Hintergrund (vorher ankündigen).
+- **Umsetzung:** Stichprobe nach D39 Regel 4 (Trainingspool 200 je Jahr + 450 alte Trainingsfragen; gesperrte Prüfmenge 100 je Jahr, 2022 und 2024 je 200; Seed `SEED + 200 + Jahr`; ohne die 630 bisher kodierten). Qwen, Phi-4 und Ministral ordnen alle ein; Referenz = Mehrheit mit Spalte `sicherheit`. Gültigkeit der Referenz nach Variante B (D40): ein viertes Modell eines weiteren Entwicklers ordnet alle 1.400 Prüffragen ein; es wird vor dem Lauf nach K1–K7 ausgewählt und an den 30 Kalibrierungsfragen auf Lauffähigkeit geprüft (Prompt unverändert). Laufzeit ≈ 2,6 h plus ≈ 25 min für das vierte Modell, im Hintergrund (vorher ankündigen).
 - **Ausgaben:** `coding/questions/tf2/llm_*.csv`, `coding/questions/tf2/panel.csv`; `results/tf2_mixed/panel.md` (Verteilung je Modell und Jahr, Fleiss-κ, Krippendorffs α, Gwets AC1, Anteil Grenzfälle je Jahr, PC/Mac auf den 450 alten Fragen); T11.
 - **Akzeptanz:** < 1 % ungültige Antworten; Kriterium (a) aus D39 berechnet und berichtet.
+- **Ergebnis 03.12.2026:** Lauf 08:08–10:49 (2,7 h). Ungültig 1 von 12.750 Antworten (Ministral), viertes Modell 0 von 1.400. Panel einstimmig 3.122, Grenzfall 1.103, ohne Mehrheit 25 (18 im Pool, 7 in der Prüfmenge; fehlen in Training und Bewertung). Fleiss-κ 0,64 (2015–2022 0,64; 2023–2024 0,62; 2025–2026 0,61), AC1 0,76. Mehrheit im Pool G 1.791, U 921, S 120; Prüfmenge G 888, U 461, S 44. **Kriterium (a): κ(Gemma 4 12B, Panel-Mehrheit) = 0,69 [0,65; 0,72], n = 1.393 → erfüllt**; einstimmig 0,82, Grenzfälle 0,34. PC/Mac auf den 450 alten Fragen: Phi-4 98 %, Ministral 96 %, Qwen 82 % (anderer Digest). `results/tf2_mixed/panel.md`.
 
 ### AP20 Klassifikator trainieren, auswählen, einmal prüfen
 
@@ -474,28 +475,33 @@ Jedes AP hat: **Ziel · Eingaben · Ausgaben · Umsetzung · Akzeptanzkriterien*
 - **Umsetzung:** Kandidaten, Auswahl nur per 5-facher Kreuzvalidierung, Kalibrierung, Schwelle „unsicher“, ein Endmodell auf dem ganzen Pool, jeder Kandidat genau einmal auf der Prüfmenge – alles nach D39 Regel 6; neue Sperrdatei `results/tf2_mixed/testlaeufe.json`. Vorher die Revisionen von `all-mpnet-base-v2` (festgelegt) und `microsoft/deberta-v3-base` in `config.MODEL_REVISIONS`. Laufzeit ≈ 2 h im Hintergrund.
 - **Ausgaben:** `results/tf2_mixed/vergleich.csv`, `konfusion.json`, `fehler.md` (Abweichung je Zeitraum, je Sicherheit, je Längen-Fünftel, sicher/unsicher, Kalibrierung), Modellkarte; F29, T12.
 - **Akzeptanz:** Kriterium (b) aus D39 berechnet; Rolle der Messung nach D39 Regel 8 eingetragen.
+- **Ergebnis 03.12.2026:** Kreuzvalidierung auf 2.832 Pool-Fragen mit Mehrheit: TF-IDF (C = 0,5) Macro-F1 0,66 [0,62; 0,69], **SetFit 0,74 [0,71; 0,77]**, DeBERTa 0,74 [0,71; 0,76] → SetFit gewählt (Eintrag „auswahl“ in der Sperrdatei um 14:06, vor dem Öffnen der Prüfmenge). Kalibrierung SetFit: Temperatur 2,36, ECE 0,154 → 0,015; Schwelle „unsicher“ 0,80. Prüfmenge (1.393 Fragen mit Mehrheit, je Kandidat einmal): **SetFit Macro-F1 0,77 [0,72; 0,81] → Kriterium (b) erfüllt**; Genauigkeit 85,1 %; F1 G/U/S 0,89/0,79/0,63; nur berichtet: TF-IDF 0,73, DeBERTa 0,75. **Rolle: Hauptmessung für TF2 (Kriterien (a) und (b) erfüllt).** Abweichung von der Panel-Mehrheit 14,9 %; 2015–2022 12,4 %, 2023–2024 19,8 %, 2025–2026 19,1 % (deshalb Korrektur je Zeitraum, AP22); einstimmig 7,3 %, Grenzfälle 36,9 %; unsicher 42,0 % gegen sicher 12,6 % (Gegenprobe „unsicher weglassen“ gültig). Technik (D42): Erster Lauf brach durch einen Treiberfehler der Grafikkarte ab (TF-IDF und SetFit übernommen); DeBERTa mit Gradient Checkpointing (gleiche Einstellungen). Endmodelle vor dem Prüflauf an 8 Pool-Fragen probeweise geladen. `results/tf2_mixed/fehler.md`, `vergleich.csv`, `modell.json`.
 
 ### AP21 Alle Fragen einordnen
 
 - **Ziel:** Label und Wahrscheinlichkeiten für alle 1.291.695 klassischen Fragen 2015–2026.
 - **Umsetzung:** wie `scripts/19_text_all.py` (jahresweise, fortsetzbar) mit dem gespeicherten Endmodell aus AP20, nie mit einem auf der Prüfmenge trainierten Modell; `data/interim/tf2_mixed/<jahr>.parquet` mit `label, p_G, p_U, p_S, unsicher`. Laufzeit vorher an 2.000 Fragen messen.
 - **Akzeptanz:** zweite Vorhersage mit dem gespeicherten Modell auf 10.000 Fragen identisch; Summe je Jahr = Fragen je Jahr.
+- **Ergebnis 03.12.2026:** SetFit-Endmodell aus AP20 ordnete alle 1.291.695 klassischen Fragen 2015–2026 in 63 Minuten ein (`data/interim/tf2_mixed/alle/<jahr>.parquet`). Laufzeit vorab gemessen an den 882 klassischen Fragen 2026 (das Jahr hat weniger als 2.000; Schätzung 65 Minuten). Wiedergabe: 10.000 von 10.000 Labels und Unsicher-Markierungen gleich, größte Abweichung einer Wahrscheinlichkeit 6·10⁻⁶; Summe je Jahr = Fragen je Jahr. `results/tf2_mixed/anwendung.json` → Akzeptanz erfüllt.
 
 ### AP22 Zählen und korrigieren
 
 - **Ziel:** Anzahl und Anteil G/U/S je Jahr, gezählt und korrigiert, mit 95-%-Intervall.
 - **Umsetzung:** Prediction-Powered Inference je Zeitraum (D39 Regel 9) in `src/sov/quantify.py` als reine Funktionen mit Tests an Hand-Beispielen; Forman (2008) je Zeitraum als Gegenprobe. Kennzahlen wie D34: Fragen je Kategorie absolut, Anteil an allen Fragen, Veränderung 2022 → 2024 in %, Differenz U − G in Pp. mit Intervall, Placebo 2019 → 2021, Fortschreibung des U-Anteils 2015–2022.
 - **Ausgaben:** `data/processed/tf2_counts.csv` (lange Form), `results/tf2_mixed/bericht.md`, `tf2.haupt.*` in `results/kennzahlen.json`.
+- **Ergebnis 03.12.2026:** Oktober 2022 → 2024, korrigiert je Zeitraum: Grundlagenfragen −82,5 % [−84,1; −80,8], Umgebungsfragen −67,8 % [−72,1; −63,5], **Differenz U − G +14,7 Pp. [+8,9; +20,4]** (gezählt +15,7, Forman +15,3). Anteil Umgebung an G + U 30,0 % → 44,1 % [39,3; 48,9]; 2015–2022 zwischen 29,6 und 30,5 %. Placebo 2019 → 2021 −0,7 Pp. [−0,8; −0,7]. Der U-Anteil 2024 liegt 47 % über der Fortschreibung 2015–2022 (oberhalb des Prognoseintervalls). Ausgaben vorhanden → Akzeptanz erfüllt.
 
 ### AP23 Zerlegung und Gegenproben
 
 - **Umsetzung:** Veränderung des U-Anteils 2022 → 2024 (und Placebo 2019 → 2021) zerlegt in „zwischen den Tags“ und „innerhalb der Tags“ (Kitagawa 1955; jede Frage zu gleichen Teilen auf ihre Kandidaten-Tags, Fragen ohne Kandidaten-Tag als eigene Gruppe) in `src/sov/decompose.py`, Test: beide Teile ergeben exakt die Gesamtänderung; dieselbe Rechnung nach Längen-Fünfteln; Weglassen der unsicheren 10 % mit Grenzen; Score ≥ 1; ohne KI-Fragen (D37-Wortliste, KI-Tags); Tag-Weg, Text-Weg und D35 unverändert daneben.
 - **Ausgaben:** `data/processed/tf2_zerlegung.csv`, F30, T13, Abschnitt „Gegenproben“ in `results/tf2_mixed/bericht.md`.
+- **Ergebnis 03.12.2026:** Zerlegung nach Tags: 14,14 Pp. = 3,91 zwischen + 10,23 innerhalb der Tags (rund 72 % innerhalb); nach Längen-Fünfteln 3,27 + 10,87; Placebo 0,01 Pp. Beide Teile ergeben die Gesamtänderung (Test `tests/test_decompose.py`, nachgerechnet an `tf2_zerlegung.csv`). Gegenproben (gezählt): ohne die unsicheren 10 % +16,7 Pp. (gültig), nur Score ≥ 1 +9,9 Pp., ohne KI-Fragen +15,1 Pp.; Tag-Weg +9,7, Text-Weg AP10 +16,0, D35 +15,2. F30 und T13 vorhanden → Akzeptanz erfüllt.
 
 ### AP24 Abbildungen, Tabellen, Texte
 
 - **Umsetzung:** F25 neu (Hauptmessung: gezählt, korrigiert mit Intervall; 2025/2026 heller), F26/F27 mit der Hauptmessung zuerst, F28 mit den Zahlen aus AP19–AP22, F29, F30; T6 und T7c aktualisieren, T11–T13 neu; Texte in `results/ergebnisse.md`, `UEBERBLICK.md`, `docs/ki_einsatz.md`, `AUFGABEN_TEAM.md`.
 - **Akzeptanz:** jede Abbildung angesehen (keine Überlappungen); jede Zahl im Text aus `kennzahlen.json`; nur eine Messung heißt „Hauptmessung“ (oder keine, D39 Regel 8); keine Ursachenbehauptungen.
+- **Ergebnis 03.12.2026:** F25–F30 neu erzeugt und jede angesehen; Überlappungen in F25, F27 und F29 behoben. T6, T7c und T11–T13 aktualisiert (alle 19 Tabellen neu erzeugt). Texte in `results/ergebnisse.md` (aus `kennzahlen.json` erzeugt), `UEBERBLICK.md`, `docs/methode_tf2.md` (Abschnitt 5.1, Textbaustein 4b), `docs/ki_einsatz.md` und `AUFGABEN_TEAM.md`. Als „Hauptmessung“ gilt nur Text + Tags (D39); die Suche nach Ursachenwörtern ergab keinen Treffer. Die Zahlen in `UEBERBLICK.md` und `docs/methode_tf2.md` wurden von Hand übertragen und stichprobenweise mit `kennzahlen.json` verglichen. Nicht geprüft: Durchsicht durch das Team (offen in `AUFGABEN_TEAM.md`).
 
 ---
 
@@ -529,7 +535,7 @@ Jedes AP hat: **Ziel · Eingaben · Ausgaben · Umsetzung · Akzeptanzkriterien*
 | F15 | Güte der Verfahren: Macro-F1 je Kandidat mit KI; Konfusionsmatrix des Gewinners | 2 Felder: Punkte mit Balken; Heatmap | classify | Anhang |
 | F16 | Gruppenindex nach Schließung: Anteil geschlossener Fragen je Gruppe | Linien | questions | Optional |
 | F24 | Drei Messwege (D35): Anteil Umgebung aus Tag-Gruppen, Text (AP10) und Text mit Referenz aus Text + Tags (D35), beide Text-Messungen roh, weil die Korrektur für D35 nicht bestimmt ist; seit D36 aus allen Fragen gezählt; rechts Fragen je Kategorie aus D35 gezählt | 2 Felder, Linien, linear | text_counts_all, group_index | Anhang (Gegenprobe) |
-| F25 | Zusammensetzung aller Fragen 2015–2026 nach Fragetext (AP10, alle Fragen gezählt, D36): oben Anzahl je Kategorie (Balkenhöhe = alle klassischen Fragen), unten Anteil in %, Strich = Grenze G/U nach Korrektur (Forman 2008); 2025/2026 heller (Bestätigung) | 2 Felder, gestapelte Balken, linear | text_counts_all | Pflicht (Hauptabbildung TF2, seit 01.12.2026). **Zeigt bis AP24 den Text-Weg AP10, also eine Gegenprobe (D39)**; in AP24 durch die neue Hauptmessung ersetzt |
+| F25 | Zusammensetzung aller Fragen 2015–2026 nach Fragetext (AP10, alle Fragen gezählt, D36): oben Anzahl je Kategorie (Balkenhöhe = alle klassischen Fragen), unten Anteil in %, Strich = Grenze G/U nach Korrektur (Forman 2008); 2025/2026 heller (Bestätigung) | 2 Felder, gestapelte Balken, linear | text_counts_all | Pflicht (Hauptabbildung TF2, seit 01.12.2026). **Zeigt bis AP24 den Text-Weg AP10, also eine Gegenprobe (D39)**; in AP24 durch die neue Hauptmessung ersetzt (erledigt 03.12.2026) |
 | F26 | Vorher/nachher: Veränderung der Fragen je Gruppe in %, 2019 → 2021 (Placebo) gegen 2022 → 2024, je Messweg (Tags, AP10, D35); Differenz U − G in Pp.; Linie = alle Fragen | 2 Felder, horizontale Balken | group_index, text_counts_all | Pflicht |
 | F27 | Anteil Umgebung an Grundlagen + Umgebung je Messweg 2015–2026, Band = Spannweite 2015–2022 (ersetzt die Niveau-Vermischung in F24 links) | 3 kleine Felder, gleiche Achse | group_index, text_counts_all | Anhang (Gegenprobe) |
 | F28 | Ablaufdiagramm TF2: drei Messwege von allen klassischen Fragen bis zur Zählung, mit Fallzahlen an jedem Schritt; neue Messung (D39) bis AP19–AP22 mit den geplanten Mengen | Kästen und Pfeile | groups.json, tags_candidates.csv, labels_600*.csv, kennzahlen.json, config | Pflicht (Methode) |
@@ -572,7 +578,7 @@ Jedes AP hat: **Ziel · Eingaben · Ausgaben · Umsetzung · Akzeptanzkriterien*
 | T8 | Themen: Name, Beschreibung, Beispiel mit Link, Anteil vorher/nachher, Prüfergebnis | 4c |
 | T9 | Neue Fragetypen 2025/2026: Anzahl, Antworten, akzeptiert, geschlossen | 4a |
 | T10 | Antwortende (A1), je 100 Fragen und je Gruppe (A2) für 2015, 2022, 2024, 2026, Veränderung in % (seit D34 ohne A3–A5) | 4a/4b |
-| T11 | Panel (D39): Verteilung G/U/S je Modell und Mehrheit, Anteil Grenzfälle je Zeitraum, Fleiss-κ, Krippendorffs α, Gwets AC1, Prüfung der Referenz (Variante A oder B) | 3b/3e |
+| T11 | Panel (D39): Verteilung G/U/S je Modell und Mehrheit, Anteil Grenzfälle je Zeitraum, Fleiss-κ, Krippendorffs α, Gwets AC1, Prüfung der Referenz durch das vierte Modell (D40) | 3b/3e |
 | T12 | Klassifikator (D39): Kandidaten mit Macro-F1 aus der Kreuzvalidierung und auf der Prüfmenge, Abweichung je Zeitraum, eindeutig/Grenzfall, sicher/unsicher | 3d/3e |
 | T13 | Zerlegung zwischen/innerhalb der Tags und nach Länge; Gegenproben der Hauptmessung | 4b |
 
@@ -594,7 +600,7 @@ Jedes AP hat: **Ziel · Eingaben · Ausgaben · Umsetzung · Akzeptanzkriterien*
 | Antwortende | AP14 | Skript (API, D31) | 10 zufällige Antworten | Antwort und Konto stimmen mit Website; Anteil ohne Konto berichtet | `checks.md` |
 | Wiedergabe PC/Mac (D39) | AP17 | Skript | je Modell 30 Fragen außerhalb der Testmenge; kleines Modell zweimal trainiert | ≥ 29/30 gleich (Phi-4, Ministral); bitgleich | `scripts/21_tf2_umgebung.py` |
 | Panel TF2 (D39) | AP19 | drei Modelle unabhängig | 2.850 Trainingsfragen + 1.400 Prüffragen | nur berichtet (Fleiss-κ, α, AC1) | `llm.py` + `agreement.py` |
-| Gültigkeit der Referenz (D39) | AP19 | A: beide Autor:innen blind (nur mit E1) / B: viertes Modell | A: 200 Prüffragen / B: alle 1.400 | κ ≥ 0,61 gegen die Panel-Mehrheit | Kodier-App bzw. `llm.py` |
+| Gültigkeit der Referenz (D39, D40) | AP19 | viertes Modell eines weiteren Entwicklers (Variante B; keine menschliche Prüfung) | alle 1.400 Prüffragen | κ ≥ 0,61 gegen die Panel-Mehrheit | `llm.py` + `agreement.py` |
 | Klassifikator TF2 (D39) | AP20 | Skript | 1.400 Prüffragen, je Kandidat einmal | Macro-F1 ≥ 0,70 (G/U/S) | `classify/` |
 
 ---
@@ -608,7 +614,7 @@ Die menschlichen Aufgaben stehen gesammelt und abhakbar in [AUFGABEN_TEAM.md](AU
 | 16.11.–22.11. | AP00, AP01, AP02, AP03, AP04; Leitfäden finalisieren | Leitfäden lesen und anpassen; Entscheidungen zu Tag-Brüchen | Leitfäden stehen |
 | 16.11.–29.11. | AP16 (Modelle, Prompts, Läufe), AP05, AP09, AP07, AP11 | keine Einordnung durch die Autor:innen (D30); Ergebnisse durchsehen | Gruppen festgelegt, Kodierung abgeschlossen |
 | 30.11.–06.12. | AP10, AP12, AP14 (Gruppen), AP13 | Durchsicht der Ergebnisse | Datenerhebung abgeschlossen |
-| 03.12.–14.12. | AP17–AP24 (TF2 neu, D39; Zeitplan in `docs/plan_tf2.md` Abschnitt 8) | E1 mit der Betreuerin klären; bei Variante A 200 Fragen blind einordnen (2–2,5 h je Person) | Hauptmessung TF2 steht |
+| 03.12.–14.12. | AP17–AP24 (TF2 neu, D39; Zeitplan in `docs/plan_tf2.md` Abschnitt 8) | keine Einordnung durch die Autor:innen (D40); Ergebnisse durchsehen | Hauptmessung TF2 steht |
 | 07.12.–14.12. | Puffer, Gegenproben | erste Deutung | – |
 | 15.12.–21.12. | AP13, Gegenproben, ggf. AP15 | Abbildungen ansehen, erste Deutung | Erste Ergebnisse stehen |
 | 22.12.–06.01. | Puffer | | |
@@ -661,7 +667,7 @@ Diese Punkte sind beim Planen aufgefallen. Sie sollten im Methodenteil stehen un
 3. ~~Umgang mit Tag-Brüchen~~ **entschieden (15.11.2026): Synonyme zusammenführen** (D15). Danach gibt es keine Brüche mehr.
 4. ~~Sichtbare Antwortende~~ **entschieden (15.11.2026): fest eingeplant als AP14** (D11). Offen bleibt nur AP15 (KI-Erwähnungen, optional).
 5. **Schwelle für „erkennbare Expert:innen“** (Voreinstellung ≥ 3 Antworten je Gruppe und Monat). Gegenprobe mit ≥ 2 und ≥ 5 einplanen.
-6. **E1 (offen, mit der Betreuerin klären): Dürfen die Autor:innen 200 Prüffragen blind einordnen** (Variante A in D39, ändert D30)? Nur so lässt sich sagen, wie viel Prozent falsch eingeordnet sind; sonst prüft ein viertes Modell (Variante B). Vor AP19 als eigener Eintrag festhalten.
+6. ~~E1: Dürfen die Autor:innen 200 Prüffragen blind einordnen?~~ **entschieden (03.12.2026, D40): Variante B.** Die Betreuerin stellte es frei; das Team verzichtet wegen des Aufwands (5 ECTS). Ein viertes Modell prüft die Referenz; D30 bleibt. Folge: Eine Fehlerquote gegen Menschen gibt es nicht, nur die Abweichung vom Modellpanel.
 7. ~~E2–E5~~ **entschieden (02.12.2026, D39):** neue, letzte TF2-Runde ja (E2); „unsicher“ nur im Anhang (E3); eigener Ollama-Projekt-Server (E4); DeBERTa-v3-base als dritter Kandidat (E5).
 
 ---
@@ -711,9 +717,9 @@ Claude Code setzt nach jedem abgeschlossenen AP den Haken und trägt das Datum e
 | D36 | Vollerhebung statt Stichprobe für beide Text-Klassifikatoren: alle 1.291.695 klassischen Fragen 2015–2026 eingeordnet (`scripts/19_text_all.py`, ≈ 20 h); Wiedergabe 98,2 % / 98,9 %; gezählt 2022 → 2024 AP10 G −83 %, U −67 %, D35 G −82 %, U −67 % (Differenz +15,2 Pp.); Rollen unverändert; `results/classify_all/bericht.md`, T7c, F14/F24 gezählt | ☑ | 01.12.2026 |
 | AP17 | Rechenumgebung und Wiedergabe TF2 (Projekt-Server Port 11435; Phi-4 30/30, Ministral 30/30 wie auf dem Mac, Qwen 26/30 bei anderem Digest; Training bitgleich wiederholbar; `results/tf2_mixed/umgebung.md`) | ☑ | 03.12.2026 |
 | AP18 | Präregistrierung D39, Methodenblatt `docs/methode_tf2.md`, F28, Klarstellungen in `UEBERBLICK.md` und `results/ergebnisse.md` | ☑ | 03.12.2026 |
-| AP19 | Neue Stichprobe und Einordnung durch das Modell-Panel (wartet auf E1) | ☐ | |
-| AP20 | Klassifikator trainieren, auswählen, einmal prüfen | ☐ | |
-| AP21 | Alle Fragen einordnen | ☐ | |
-| AP22 | Zählen und korrigieren (PPI je Zeitraum) | ☐ | |
-| AP23 | Zerlegung und Gegenproben | ☐ | |
-| AP24 | Abbildungen, Tabellen, Texte TF2 | ☐ | |
+| AP19 | Neue Stichprobe und Einordnung durch das Modell-Panel; Prüfung der Referenz durch ein viertes Modell (D40) (4.250 Fragen, 1 ungültige Antwort; Fleiss-κ 0,64; Kriterium (a) κ = 0,69 [0,65; 0,72] erfüllt; `results/tf2_mixed/panel.md`) | ☑ | 03.12.2026 |
+| AP20 | Klassifikator trainieren, auswählen, einmal prüfen (SetFit; Prüfmenge Macro-F1 0,77 [0,72; 0,81], Kriterium (b) erfüllt → Hauptmessung; `results/tf2_mixed/fehler.md`) | ☑ | 03.12.2026 |
+| AP21 | Alle Fragen einordnen (1.291.695 Fragen, Wiedergabe 10.000/10.000; `results/tf2_mixed/anwendung.json`) | ☑ | 03.12.2026 |
+| AP22 | Zählen und korrigieren (PPI je Zeitraum; Differenz U − G +14,7 Pp. [+8,9; +20,4]; `results/tf2_mixed/bericht.md`) | ☑ | 03.12.2026 |
+| AP23 | Zerlegung und Gegenproben (rund 72 % innerhalb der Tags; Gegenproben +9,9 bis +16,7 Pp.) | ☑ | 03.12.2026 |
+| AP24 | Abbildungen, Tabellen, Texte TF2 (F25–F30, T11–T13; Durchsicht durch das Team offen) | ☑ | 03.12.2026 |

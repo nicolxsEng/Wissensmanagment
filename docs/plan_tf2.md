@@ -1,6 +1,6 @@
 # Plan: TF2 überarbeiten – eine saubere Hauptmessung aus Text + Tags („Mixed“)
 
-*Entwurf 02.12.2026, vom Team freigegeben am 02.12.2026. **Verbindlich ist D39** in `docs/entscheidungen.md` (03.12.2026, vor jedem Lauf von AP19); bei Widerspruch gilt D39. AP17–AP24 stehen in `plan.md`; AP17 und AP18 sind erledigt (03.12.2026). Offen ist E1 (Variante A oder B, Betreuerin). Das Methodenblatt ist `docs/methode_tf2.md`.*
+*Entwurf 02.12.2026, vom Team freigegeben am 02.12.2026. **Verbindlich ist D39** in `docs/entscheidungen.md` (03.12.2026, vor jedem Lauf von AP19); bei Widerspruch gilt D39. AP17–AP24 stehen in `plan.md`; AP17 und AP18 sind erledigt (03.12.2026). E1 ist entschieden: Variante B, ein viertes Modell prüft die Referenz (D40, 03.12.2026). Das Methodenblatt ist `docs/methode_tf2.md`.*
 
 **TF2:** Wie entwickeln sich Grundlagen- und Umgebungsfragen vor ChatGPT und in den Jahren danach?
 

@@ -1,8 +1,8 @@
 """F28: Ablaufdiagramm TF2 – drei Messwege von allen klassischen Fragen bis zur Zählung (AP18).
 
 Die Fallzahlen werden aus den Dateien gelesen, nicht von Hand eingetragen. Für die neue Messung
-(D39) stehen bis AP19–AP22 die vorab festgelegten Mengen aus `config` (gestrichelte Kästen);
-AP24 ersetzt sie durch die tatsächlichen Zahlen.
+(D39) stehen, solange `results/tf2_mixed/panel.json` und `fehler.json` fehlen, die vorab
+festgelegten Mengen aus `config` (gestrichelte Kästen); danach die tatsächlichen Zahlen (AP24).
 """
 
 import json
@@ -17,6 +17,7 @@ from sov.plotting.style import CM, COLORS, _de_number, apply_style, save_fig
 P = config.PROCESSED_DIR
 Q = config.CODING_DIR / "questions"
 YEARS = range(config.TREND_START, config.YEARS[-1] + 1)
+VERFAHREN = {"tfidf": "TF-IDF + log. Regression", "setfit": "SetFit", "deberta": "DeBERTa-v3"}
 
 
 def de(x: float, d: int = 0) -> str:
@@ -65,7 +66,13 @@ def counts() -> dict:
         "macro_f1": k["tf2"]["text"]["macro_f1"],
         "pool": pool,
         "holdout": holdout,
+        "panel": _read(config.TF2_DIR / "panel.json"),
+        "fehler": _read(config.TF2_DIR / "fehler.json"),
     }
+
+
+def _read(path) -> dict | None:
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
 # ----------------------------------------------------------------------------- Zeichnen
@@ -112,11 +119,16 @@ def make() -> list[str]:
          "je Jahr: Fragen je Kategorie, Anteil an allen Fragen, "
          f"Veränderung {config.BASE_YEAR} → {config.MAIN_POST_YEAR} in %")  # fmt: skip
 
-    heads = [
-        ("Weg 1: nur Tags", "Gegenprobe"),
-        ("Weg 2: nur Text (AP10)", "Gegenprobe"),
-        ("Weg 3: Text + Tags (D39)", "Hauptmessung, wenn die Kriterien\nerfüllt sind (geplant)"),
-    ]
+    fe, pa = c["fehler"], c["panel"]
+    if fe is None:
+        roles = ("Gegenprobe", "Gegenprobe", "Hauptmessung, wenn die Kriterien\nerfüllt sind "
+                 "(geplant)")  # fmt: skip
+    elif fe["hauptmessung"]:
+        roles = ("Gegenprobe", "Gegenprobe", "Hauptmessung\n(Kriterien (a) und (b) erfüllt)")
+    else:
+        roles = ("gleichrangig", "gleichrangig", "keine Hauptmessung\n(Kriterium verfehlt, D39)")
+    heads = list(zip(("Weg 1: nur Tags", "Weg 2: nur Text (AP10)", "Weg 3: Text + Tags (D39)"),
+                     roles, strict=True))  # fmt: skip
     head_y = 0.81
     for x, (title, role) in zip(xs, heads, strict=True):
         _arrow(ax, x, top_y - wide_h / 2, x, head_y + 0.035)
@@ -145,16 +157,21 @@ def make() -> list[str]:
         [
             f"{de(c['pool'] + c['holdout'])} Zufallsfragen: {de(c['pool'])}\n"
             f"Training, {de(c['holdout'])} Prüfmenge",
-            "Qwen, Phi-4, Ministral lesen\nTitel, Text, Code, Tags; Mehrheit",
+            "Qwen, Phi-4, Ministral lesen\nTitel, Text, Code, Tags; Mehrheit"
+            + ("" if pa is None else f"\n(Fleiss-κ = {de(pa['panel']['fleiss_kappa'], 2)})"),
             f"Prüfung der Referenz (κ ≥ {de(config.KAPPA_MIN, 2)}):\n"
-            "Menschen (A) oder 4. Modell (B)",
-            f"Klassifikator (Macro-F1 ≥ {de(config.MACRO_F1_MIN, 2)}),\n"
-            "alle Fragen, Korrektur je Zeitraum",
+            + ("durch ein viertes Sprachmodell" if pa is None
+               else f"Gemma 4 12B, κ = {de(pa['kriterium_a']['kappa'], 2)}"),
+            (f"Klassifikator (Macro-F1 ≥ {de(config.MACRO_F1_MIN, 2)}),\n"
+             "alle Fragen, Korrektur je Zeitraum") if fe is None
+            else (f"{VERFAHREN[fe['gewinner']]} (Macro-F1 "
+                  f"{de(fe['kriterium_b']['macro_f1'], 2)})\nordnet alle Fragen ein;\n"
+                  "Korrektur je Zeitraum"),
         ],
     ]  # fmt: skip
     for col, (x, texts) in enumerate(zip(xs, cells, strict=True)):
         for i, (y, t) in enumerate(zip(rows, texts, strict=True)):
-            _box(ax, x, y, w, h, t, planned=col == 2)
+            _box(ax, x, y, w, h, t, planned=col == 2 and fe is None)
             if i < len(rows) - 1:
                 _arrow(ax, x, y - h / 2, x, rows[i + 1] + h / 2)
         _arrow(ax, x, rows[-1] - h / 2, x, bot_y + wide_h / 2)

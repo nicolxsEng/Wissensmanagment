@@ -1,6 +1,6 @@
 # Methodenblatt TF2: Wie werden Grundlagen- und Umgebungsfragen gemessen?
 
-*Stand 03.12.2026 (AP18). Verbindlich für die neue Messung ist **D39** in `docs/entscheidungen.md`; Befunde und Begründungen stehen in `docs/plan_tf2.md`. Dieses Blatt beschreibt den Stand **vor** der neuen Runde (AP19–AP24) und wird in AP24 mit deren Zahlen ergänzt. Alle Zahlen stammen aus den Dateien in `data/processed/`, `results/` und `tables/`.*
+*Stand 03.12.2026 (AP24). Verbindlich für die neue Messung sind **D39**, **D40** (Prüfung durch ein viertes Modell), **D41** (Rechenregeln) und **D42** (technische Anpassungen) in `docs/entscheidungen.md`; Befunde und Begründungen stehen in `docs/plan_tf2.md`. Abschnitte 1–4 und 6–7 beschreiben die bisherigen Wege; die Ergebnisse der neuen Messung stehen in Abschnitt 5.1. Alle Zahlen stammen aus den Dateien in `data/processed/`, `results/` und `tables/`.*
 
 **TF2:** Wie entwickeln sich Grundlagen- und Umgebungsfragen vor ChatGPT und in den Jahren danach?
 
@@ -13,9 +13,9 @@
 | **Was wird eingeordnet?** | 269 Tags | jede Frage | jede Frage |
 | **Bisher** | AP05/AP07 | AP10, D36 | D35, D36 |
 | **Rolle bis AP24** | Gegenprobe | Gegenprobe | Gegenprobe (D35); **neu aufgebaut in D39** |
-| **Rolle nach AP24** | Gegenprobe | Gegenprobe | **Hauptmessung**, wenn beide Kriterien aus D39 erfüllt sind; sonst gibt es keine Hauptmessung und alle drei Wege stehen nebeneinander |
+| **Rolle nach AP24** | Gegenprobe | Gegenprobe | **Hauptmessung**: beide Kriterien aus D39 erfüllt (03.12.2026; (a) κ = 0,69, (b) Macro-F1 0,77) |
 
-Bis AP24 ist also **keine** Messung die Hauptmessung. Frühere Texte nennen die Tags „Hauptmessung“ (D25/D35); diese Rolle hat D39 aufgehoben, weil der Tag-Weg nur einen kleinen Teil der Umgebungsfragen erfasst (Abschnitt 6). Die Abbildung F25 zeigt bis AP24 den Text-Weg (AP10), also eine Gegenprobe.
+Seit AP24 (03.12.2026) ist **Text + Tags (D39) die Hauptmessung**; Tag-Weg, Text-Weg (AP10) und die erste Fassung von Text + Tags (D35) sind Gegenproben. Frühere Texte nennen die Tags „Hauptmessung“ (D25/D35); diese Rolle hat D39 aufgehoben, weil der Tag-Weg nur einen kleinen Teil der Umgebungsfragen erfasst (Abschnitt 6). Die Abbildung F25 zeigt seit AP24 die Hauptmessung (vorher den Text-Weg AP10).
 
 ---
 
@@ -159,7 +159,7 @@ Das liegt am **Klassifikator**, nicht an den Daten. Bei den Sprachmodellen selbs
 
 ![F28 Ablaufdiagramm](../figures/F28_ablauf_tf2.png)
 
-*F28: Die drei Messwege von allen klassischen Fragen bis zur Zählung. Für die neue Messung stehen die geplanten Mengen aus D39; nach AP19–AP22 kommen die tatsächlichen Zahlen hinein.*
+*F28: Die drei Messwege von allen klassischen Fragen bis zur Zählung, mit den tatsächlichen Zahlen aus AP19–AP22.*
 
 1. **Stichprobe:** Trainingspool von 200 Fragen je Jahr (2.400) plus die 450 alten Trainingsfragen.
    - Dazu eine **gesperrte Prüfmenge** von 100 Fragen je Jahr, 2022 und 2024 je 200 (1.400).
@@ -168,10 +168,11 @@ Das liegt am **Klassifikator**, nicht an den Daten. Bei den Sprachmodellen selbs
 2. **Panel:** Qwen, Phi-4 und Ministral ordnen jede Frage ein, mit demselben, unveränderten Prompt und derselben Ansicht wie D35 (Titel, Tags, Text, Code; kein Jahr, kein Score).
    - Label = Mehrheit.
    - Grenzfälle (`2:1`) bleiben drin und werden getrennt ausgewertet.
-3. **Prüfung der Referenz:** durch jemanden außerhalb des Panels.
-   - Variante A: beide Autor:innen ordnen 200 Prüffragen blind ein (nur mit Einverständnis der Betreuerin, E1).
-   - Sonst Variante B: ein viertes Modell eines weiteren Entwicklers.
-   - Kriterium (a): κ ≥ 0,61.
+3. **Prüfung der Referenz:** durch ein Modell außerhalb des Panels (D40).
+   - Ein viertes Sprachmodell eines weiteren Entwicklers ordnet alle 1.400 Prüffragen mit demselben Prompt ein, ohne die Urteile des Panels zu kennen.
+   - Es wird vor dem Lauf nach den Kriterien K1–K7 aus `docs/modellwahl.md` ausgewählt.
+   - Kriterium (a): κ(viertes Modell, Panel-Mehrheit) ≥ 0,61.
+   - Keine Person prüft die Einordnungen (D30, D40). Eine menschliche Prüfung war möglich, das Team hat wegen des Aufwands darauf verzichtet.
 4. **Klassifikator:** Er liest Titel, Text, Code **und Tags**.
    - Gewählt wird nur per Kreuzvalidierung auf dem Trainingspool.
    - Seine Wahrscheinlichkeiten werden kalibriert.
@@ -187,6 +188,23 @@ Das liegt am **Klassifikator**, nicht an den Daten. Bei den Sprachmodellen selbs
    - (a) und (b) erfüllt: Text + Tags ist die Hauptmessung.
    - Sonst: alle drei Wege nebeneinander, Aussagen nur, wo alle in dieselbe Richtung zeigen.
 
+### 5.1 Was herauskam (03.12.2026)
+
+Alle Zahlen aus `results/tf2_mixed/` (`panel.md`, `fehler.md`, `bericht.md`) und `results/kennzahlen.json` (`tf2.haupt`).
+
+1. **Stichprobe und Panel (AP19):** 4.250 Fragen, 1 ungültige Antwort von 12.750. Einstimmig 3.122, Grenzfälle (`2:1`) 1.103, ohne Mehrheit 25 (fehlen in Training und Bewertung, D41). Fleiss-κ 0,64; der Anteil der Grenzfälle steigt von 24 % (2015–2022) auf 29 % (ab 2023).
+2. **Kriterium (a):** Gemma 4 12B gegen die Panel-Mehrheit κ = **0,69** [0,65; 0,72], n = 1.393 → **erfüllt**. Einstimmige Fragen κ = 0,82, Grenzfälle κ = 0,34; je Zeitraum 0,69 / 0,69 / 0,65.
+3. **Klassifikator (AP20):** Kreuzvalidierung auf 2.832 Pool-Fragen: TF-IDF 0,66, **SetFit 0,74**, DeBERTa 0,74 → SetFit (stand fest, bevor die Prüfmenge geöffnet wurde). Kalibrierung: ECE 0,154 → 0,015; Schwelle „unsicher“ 0,80.
+4. **Kriterium (b):** SetFit auf der Prüfmenge Macro-F1 **0,77** [0,72; 0,81] → **erfüllt**; F1 G/U/S 0,89/0,79/0,63. Abweichung vom Modellpanel 14,9 %: 2015–2022 12,4 %, 2023–2024 19,8 %, 2025–2026 19,1 %; einstimmig 7,3 %, Grenzfälle 36,9 %; unsicher 42,0 % gegen sicher 12,6 % (F29, T12).
+5. **Alle Fragen (AP21):** 1.291.695 Fragen in 63 min; Summe je Jahr stimmt; zweiter Lauf auf 10.000 Fragen: alle Labels gleich (größte Abweichung einer Wahrscheinlichkeit 6 · 10⁻⁶).
+6. **Zählen und korrigieren (AP22):** 2022 → 2024 Grundlagen −82,5 % [−84,1; −80,8], Umgebung −67,8 % [−72,1; −63,5], **Differenz +14,7 Pp. [+8,9; +20,4]**; Anteil Umgebung an G + U 30,0 % → 44,1 % [39,3; 48,9]. Gezählt +15,7 Pp., Forman +15,3 Pp. Placebo 2019 → 2021: −0,7 Pp. (das Intervall ist sehr eng, weil beide Jahre denselben Korrekturterm haben; es zeigt deshalb nur die Unsicherheit dieses Terms, nicht mögliche Unterschiede der Abweichung zwischen 2019 und 2021). Fortschreibung 2015–2022: Anteil U an G + U 2024 +46,7 % über dem erwarteten Wert, oberhalb des Vorhersageintervalls.
+7. **Zerlegung und Gegenproben (AP23):** Veränderung des U-Anteils an allen Fragen 2022 → 2024 +14,1 Pp.: zwischen den Tags +3,9, innerhalb der Tags +10,2; nach Länge +3,3 bzw. +10,9. Placebo 2019 → 2021: +0,0 Pp. Differenz U − G ohne die unsicheren 10 % +16,7 Pp. (gültig, weil „unsicher“ nachweislich häufiger abweicht), ohne KI-Fragen +15,1 Pp., nur Score ≥ 1 +9,9 Pp. In allen 20 häufigsten Tags steigt der U-Anteil (F30).
+8. **Rolle:** Hauptmessung (D39 Regel 8).
+
+**Wie man das liest:** Umgebungsfragen gehen 2022 → 2024 weniger stark zurück als Grundlagenfragen, und das zeigt sich vor allem *innerhalb* derselben Tags, nicht nur durch eine andere Mischung der Technologien. Vor ChatGPT (2019 → 2021) gibt es diesen Unterschied nicht. Das ist eine Beschreibung; eine Ursache lässt sich aus diesen Daten nicht ableiten.
+
+**Technische Anmerkungen (D42):** Der erste AP20-Lauf brach durch einen Treiberfehler der Grafikkarte ab; TF-IDF und SetFit wurden übernommen, das Skript setzt seitdem nach einem Abbruch fort. DeBERTa lief mit Gradient Checkpointing (gleiche Einstellungen, weniger Grafikspeicher).
+
 ---
 
 ## 6 Wie viele Fragen weichen ab, und was ist mit „10 % weglassen“?
@@ -200,7 +218,7 @@ Das liegt am **Klassifikator**, nicht an den Daten. Bei den Sprachmodellen selbs
 | **alle, grob geschätzt** | 100 % | **≈ 17 %, also etwa jede sechste Frage** (± ≈ 5 Pp.) |
 
 - Die früher genannten „88 %“ sind die **Übereinstimmung mit dem Modellkonsens bei eindeutigen Fragen**, nicht die Trefferquote über alle Fragen.
-- Gegen menschliche Urteile ist die Quote unbekannt (D30). Nur Variante A der neuen Runde kann sie messen.
+- Gegen menschliche Urteile ist die Quote unbekannt und bleibt es (D30, D40). Die neue Runde misst die Abweichung vom Modellpanel auf einer Zufallsstichprobe und prüft das Panel mit einem vierten Modell.
 - **Warum wir die „falschen 10 %“ nicht einfach weglassen können:**
   - Welche Fragen falsch eingeordnet sind, weiß man nur in der Prüfmenge. Für alle übrigen Fragen kann man nur die weglassen, bei denen das Modell **unsicher** ist.
   - Der bisherige Klassifikator ist auch bei Grenzfällen zu ≈ 95 % „sicher“, er erkennt seine Unsicherheit also nicht. Deshalb kalibriert ihn die neue Runde.
@@ -215,7 +233,7 @@ Das liegt am **Klassifikator**, nicht an den Daten. Bei den Sprachmodellen selbs
 | Tags | geringe Übereinstimmung (κ = 0,22), nur 14 U-Tags; 42–60 % der Fragen ohne Gruppen-Tag; Auswahl im Jahr 2022; sieht nur Verschiebungen **zwischen** Tags | misst „Fragen in typischen Umgebungs-Tags“, nicht Umgebungsfragen; kleinerer Unterschied zu erwarten |
 | Text | Tags fehlen als Kontext; Grenzfälle nie geprüft; 3 S-Testfragen; Korrektur aus 121 Testfragen und einem anderen Modell als dem gezählten | Anteile mit unbekanntem, eher größerem Fehler; S zu selten |
 | Text + Tags (D35) | Kriterium verfehlt, keine Korrektur bestimmbar | nur rohe Zahlen als Gegenprobe |
-| Text + Tags (D39) | Referenz bleibt ein Modellurteil (außer Variante A); Sprachmodelle können Verzerrungen teilen | „Abweichung“ statt „Fehler“; Grenze im Paper nennen |
+| Text + Tags (D39) | Referenz bleibt ein Modellurteil, geprüft nur durch ein weiteres Modell (D40); Sprachmodelle können Verzerrungen teilen | „Abweichung“ statt „Fehler“; Grenze im Paper nennen |
 | alle | Score, Schließung und gelöschte Fragen sind heutiger Stand; ein Oktober je Jahr | Gegenprobe Score ≥ 1; 2025/2026 nur Bestätigung |
 
 Gemeinsam ist allen Wegen: Nach 2022 steigt der Anteil Umgebung. Bis 2022 ist er in den beiden Text-Wegen stabil; bei den Tags steigt er schon vorher leicht. Die Größe hängt vom Weg ab (2022 → 2024: Tags +9,7 Pp., Text +16,0 Pp., Text + Tags erste Fassung +15,2 Pp. Unterschied der Veränderung U − G). Das ist eine Beschreibung, keine Ursachenaussage.
@@ -224,19 +242,22 @@ Gemeinsam ist allen Wegen: Nach 2022 steigt der Anteil Umgebung. Bis 2022 ist er
 
 ## 8 Textbausteine für das Methodenkapitel
 
-*Zahlen in eckigen Klammern nach AP19–AP22 einsetzen. Wortlaut frei anpassen.*
+*Zahlen eingesetzt am 03.12.2026 (AP24) aus `results/kennzahlen.json`. Wortlaut frei anpassen.*
 
 **3b Grundlagen- und Umgebungsfragen:**
 > Wir unterscheiden Grundlagenfragen, deren Lösung sich aus der Frage selbst ableiten lässt, von Umgebungsfragen, deren Lösung von der technischen Umgebung der fragenden Person abhängt (Betriebssystem, Versionen, Konfiguration, Werkzeuge, Dienste). Fragen ohne konkretes Problem gelten als Sonstige. Die Einordnung folgt einem Kodierleitfaden mit Entscheidungsweg und Grenzfällen (Anhang B).
 
-**3d Messung je Frage (Hauptmessung, falls die Kriterien erfüllt sind):**
-> Eine geschichtete Zufallsstichprobe von [4.250] klassischen Fragen wurde von drei lokal betriebenen Sprachmodellen dreier Entwickler (Qwen3.5-9B, Phi-4 14B, Ministral 3 14B) unabhängig nach dem Leitfaden eingeordnet; sie sahen Titel, Text, Code-Auszug und Tags, aber weder Jahr noch Score. Referenz ist die Mehrheit der drei Modelle ([x] % einstimmig, [y] % Grenzfälle, [z] % ohne Mehrheit). Ein Klassifikator, ausgewählt per Kreuzvalidierung auf [2.850] Fragen, ordnete anschließend alle 1.291.695 klassischen Fragen 2015–2026 ein. Auf einer vorab gesperrten Prüfmenge von [1.400] Fragen erreichte er einen Macro-F1 von [ ] und wich in [ ] % der Fälle von der Modellmehrheit ab ([ ] % vor, [ ] % nach 2022). Die gezählten Anteile wurden je Zeitraum mit der Abweichung in der Prüfmenge korrigiert (Prediction-Powered Inference; Angelopoulos et al. 2023). Alle Regeln und Kriterien waren vor dem ersten Lauf festgelegt.
+**3d Messung je Frage (Hauptmessung, Kriterien erfüllt):**
+> Eine geschichtete Zufallsstichprobe von 4.250 klassischen Fragen wurde von drei lokal betriebenen Sprachmodellen dreier Entwickler (Qwen3.5-9B, Phi-4 14B, Ministral 3 14B) unabhängig nach dem Leitfaden eingeordnet; sie sahen Titel, Text, Code-Auszug und Tags, aber weder Jahr noch Score. Referenz ist die Mehrheit der drei Modelle (73,5 % einstimmig, 26,0 % Grenzfälle, 0,6 % ohne Mehrheit; Fleiss-κ 0,64). Ein Klassifikator, ausgewählt per Kreuzvalidierung auf 2.832 Fragen (SetFit; Macro-F1 0,74), ordnete anschließend alle 1.291.695 klassischen Fragen 2015–2026 ein. Auf einer vorab gesperrten Prüfmenge von 1.400 Fragen (1.393 mit Mehrheit) erreichte er einen Macro-F1 von 0,77 [0,72; 0,81] und wich in 14,9 % der Fälle von der Modellmehrheit ab (12,4 % bis 2022, 19,5 % danach; bei einstimmigen Fragen 7,3 %, bei Grenzfällen 36,9 %). Die gezählten Anteile wurden je Zeitraum (2015–2022, 2023–2024, 2025–2026) mit der Abweichung in der Prüfmenge korrigiert (Prediction-Powered Inference; Angelopoulos et al. 2023); 95-%-Intervalle stammen aus 2.000 Bootstrap-Ziehungen der Prüffragen. Alle Regeln und Kriterien waren vor dem ersten Lauf festgelegt.
 
 **3d Gegenproben:**
 > Als Gegenproben dienen zwei einfachere Messungen: die Zuordnung der 269 häufigsten Tags zu Grundlagen- und Umgebungs-Tags durch zwei Sprachmodelle (155 bzw. 14 Tags, κ = 0,22) und ein Klassifikator, der nur den Fragetext ohne Tags liest. Eine Zerlegung zeigt, welcher Teil der Veränderung auf Verschiebungen zwischen Tags und welcher auf Veränderungen innerhalb der Tags entfällt.
 
 **3e Evaluation:**
-> Die Referenz wurde [von beiden Autor:innen an 200 Prüffragen blind geprüft (κ = [ ]) | von einem vierten Modell eines weiteren Entwicklers an allen Prüffragen geprüft (κ = [ ])]. Da die Einordnungen von Sprachmodellen stammen, berichten wir Abweichungen von der Modellmehrheit; [nur gegenüber den menschlichen Urteilen sprechen wir von Fehlern].
+> Die Referenz wurde von einem vierten Sprachmodell eines weiteren Entwicklers (Gemma 4 12B, Google) an allen 1.400 Prüffragen geprüft, ohne Kenntnis der Panel-Urteile (κ = 0,69 [0,65; 0,72]; Kriterium 0,61 vorab festgelegt; bei einstimmigen Fragen 0,82, bei Grenzfällen 0,34). Da alle Einordnungen von Sprachmodellen stammen, berichten wir Abweichungen von der Modellmehrheit, keine Fehlerquoten; eine Prüfung an menschlichen Urteilen, wie sie Pangakis et al. (2023) empfehlen, fand nicht statt.
+
+**4b Ergebnis TF2:**
+> Von Oktober 2022 bis Oktober 2024 ging die Zahl der Grundlagenfragen um 82,5 % zurück (95-%-Intervall −84,1 bis −80,8 %), die der Umgebungsfragen um 67,8 % (−72,1 bis −63,5 %). Umgebungsfragen schrumpften damit um 14,7 Prozentpunkte weniger stark (8,9 bis 20,4); ihr Anteil an Grundlagen- und Umgebungsfragen stieg von 30,0 % auf 44,1 %, nachdem er von 2015 bis 2022 nahezu konstant bei 30 % gelegen hatte. Im Vergleichszeitraum 2019–2021 vor der Veröffentlichung von ChatGPT unterscheiden sich beide Gruppen kaum (−0,7 Prozentpunkte). Ohne Korrektur, mit der Korrektur nach Forman (2008), ohne unsicher eingeordnete Fragen und ohne Fragen mit KI-Bezug bleibt der Unterschied zwischen 14,7 und 16,7 Prozentpunkten; nur bei Fragen mit positivem Score ist er kleiner (9,9). Rund drei Viertel der Verschiebung (10,2 von 14,1 Prozentpunkten) liegen innerhalb derselben Tags und gehen nicht auf eine veränderte Mischung der Technologien zurück. Die drei einfacheren Messwege zeigen ohne Korrektur dieselbe Richtung (9,7 bis 16,0 Prozentpunkte). Die Daten beschreiben diese Veränderung; sie erlauben keinen Schluss auf ihre Ursache.
 
 **5 Grenzen:**
-> Die Referenz der Hauptmessung beruht auf Sprachmodellen, die gemeinsame Verzerrungen haben können. Grenzfälle zwischen Grundlagen und Umgebung sind häufig ([ ] %) und nach 2022 häufiger; ihre Abweichung wird getrennt berichtet. Die Messung beschreibt Veränderungen, sie erklärt sie nicht.
+> Die Referenz der Hauptmessung beruht auf Sprachmodellen, die gemeinsame Verzerrungen haben können. Grenzfälle zwischen Grundlagen und Umgebung sind häufig (26 %) und nach 2022 häufiger (24 % bis 2022, 29 % danach); ihre Abweichung wird getrennt berichtet. Die Messung beschreibt Veränderungen, sie erklärt sie nicht.
