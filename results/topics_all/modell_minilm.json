@@ -1,0 +1,45 @@
+{
+  "datum": "2026-12-03T09:22:15",
+  "variante": "minilm",
+  "titel": 1291695,
+  "jahre": [
+    2015,
+    2026
+  ],
+  "themen": 327,
+  "ausreisser_roh": 0.3688,
+  "ausreisser_je_jahr": {
+    "2015": 0.3967,
+    "2016": 0.3787,
+    "2017": 0.3666,
+    "2018": 0.3612,
+    "2019": 0.3626,
+    "2020": 0.3503,
+    "2021": 0.353,
+    "2022": 0.3592,
+    "2023": 0.3763,
+    "2024": 0.3859,
+    "2025": 0.4212,
+    "2026": 0.4501
+  },
+  "seed": 20261116,
+  "embedding_modell": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "embedding_prompt": null,
+  "min_cluster_size": 646,
+  "min_samples": 10,
+  "nr_topics": null,
+  "umap": "n_neighbors=15, n_components=5, min_dist=0, cosine, low_memory",
+  "hdbscan": "eom, euclidean",
+  "darstellung": "c-TF-IDF + KeyBERTInspired",
+  "labels_hash": "1121df20d33c",
+  "pakete": {
+    "bertopic": "0.17.4",
+    "sentence-transformers": "6.3.0",
+    "umap-learn": "0.6.0",
+    "hdbscan": "0.8.44",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0"
+  },
+  "laufzeit_s": 1126.9
+}

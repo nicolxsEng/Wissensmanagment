@@ -1,0 +1,37 @@
+{
+  "datum": "2026-12-02T22:47:49",
+  "variante": "post",
+  "titel": 81597,
+  "jahre": [
+    2023,
+    2026
+  ],
+  "themen": 437,
+  "ausreisser_roh": 0.2749,
+  "ausreisser_je_jahr": {
+    "2023": 0.2667,
+    "2024": 0.2869,
+    "2025": 0.2969,
+    "2026": 0.3197
+  },
+  "seed": 20261116,
+  "embedding_modell": "Qwen/Qwen3-Embedding-0.6B",
+  "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+  "embedding_prompt": "Instruct: Identify the topic or theme of the given Stack Overflow question title\nQuery: ",
+  "min_cluster_size": 41,
+  "min_samples": 10,
+  "nr_topics": null,
+  "umap": "n_neighbors=15, n_components=5, min_dist=0, cosine, low_memory",
+  "hdbscan": "eom, euclidean",
+  "darstellung": "c-TF-IDF + KeyBERTInspired",
+  "labels_hash": "69f3c30e4adb",
+  "pakete": {
+    "bertopic": "0.17.4",
+    "sentence-transformers": "6.3.0",
+    "umap-learn": "0.6.0",
+    "hdbscan": "0.8.44",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0"
+  },
+  "laufzeit_s": 141.4
+}

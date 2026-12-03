@@ -1250,3 +1250,1070 @@ Kreuztabelle (Zeilen qwen, Spalten phi):
   themen-check-alle-zuordnung/phi: 4000/4280 (4.4 s je Eintrag)
   themen-check-alle-zuordnung/phi: 4025/4280 (4.4 s je Eintrag)
   themen-check-alle-zuordnung/phi: 4050/4280 (4.4 s je Eintrag)
+  themen-check-alle-zuordnung/phi: 4075/4280 (4.4 s je Eintrag)
+  themen-check-alle-zuordnung/phi: 4100/4280 (4.4 s je Eintrag)
+  themen-check-alle-zuordnung/phi: 4125/4280 (4.4 s je Eintrag)
+  themen-check-alle-zuordnung/phi: 4150/4280 (4.4 s je Eintrag)
+  themen-check-alle-zuordnung/phi: 4175/4280 (4.4 s je Eintrag)
+  themen-check-alle-zuordnung/phi: 4200/4280 (4.4 s je Eintrag)
+  themen-check-alle-zuordnung/phi: 4225/4280 (4.4 s je Eintrag)
+  themen-check-alle-zuordnung/phi: 4250/4280 (4.4 s je Eintrag)
+  themen-check-alle-zuordnung/phi: 4275/4280 (4.4 s je Eintrag)
+  themen-check-alle-zuordnung/phi: 4280/4280 (4.4 s je Eintrag)
+# themen-check-alle-zuordnung – Übereinstimmung der Modelle
+
+Erzeugt: 02.12.2026 22:45 · Prompt `themen_check` (5a98416fb83c) · Modelle: qwen3.5:9b, phi4:14b
+
+- Einträge: 4280 (ungültig: 0)
+- Cohens Kappa: **0.67** [0.65; 0.69] (substanziell), Übereinstimmung 84%
+
+Verteilung:
+
+| Kategorie | qwen | phi |
+|---|---|---|
+| yes | 1881 | 1916 |
+| no | 2399 | 2364 |
+
+Kreuztabelle (Zeilen qwen, Spalten phi):
+
+| | yes | no |
+|---|---|---|
+| yes | 1550 | 331 |
+| no | 366 | 2033 |
+
+[02.12. 22:45:22] === fit post
+W1202 22:45:26.502000 78004 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+[02.12. 22:45:27] fit post: 81597 Titel, qwen, seed 20261116, min_cluster_size 41
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   0%|          | 1/310 [00:00<04:06,  1.25it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 386.44it/s]
+2026-12-02 22:45:31,535 - BERTopic - Dimensionality - Fitting the dimensionality reduction algorithm
+UMAP(angular_rp_forest=True, metric='cosine', min_dist=0.0, n_components=5, n_jobs=1, random_state=20261116, verbose=True)
+Wed Dec  2 22:45:31 2026 Construct fuzzy simplicial set
+Wed Dec  2 22:45:31 2026 Finding Nearest Neighbors
+Wed Dec  2 22:45:31 2026 Using PyNNDescent with 0.5.x settings to find nearest neighbors (RINND not used: RINND >= 0.3.1 is not installed)
+Wed Dec  2 22:45:31 2026 Building RP forest with 19 trees
+Wed Dec  2 22:45:33 2026 NN descent for 16 iterations
+	 1  /  16
+	 2  /  16
+	 3  /  16
+	 4  /  16
+	Stopping threshold met -- exiting after 4 iterations
+Wed Dec  2 22:45:48 2026 Finished Nearest Neighbor Search
+Wed Dec  2 22:45:49 2026 Construct embedding
+Wed Dec  2 22:45:49 2026 Checking components for spectral layout...
+Wed Dec  2 22:45:50 2026 Computing Laplacian...
+Wed Dec  2 22:45:50 2026 Computing Eigenvectors...
+Wed Dec  2 22:45:53 2026 Eigenvectors computed, ordering them...
+Epochs completed:   0%|            0/200 [00:00]Epochs completed:   0%|            1/200 [00:00]Epochs completed:   2%| ▏          3/200 [00:00]Epochs completed:   2%| ▎          5/200 [00:00]Epochs completed:   4%| ▎          7/200 [00:00]Epochs completed:   4%| ▍          9/200 [00:01]Epochs completed:   5%| ▌          10/200 [00:01]Epochs completed:   6%| ▌          11/200 [00:01]Epochs completed:   6%| ▌          12/200 [00:01]Epochs completed:   6%| ▋          13/200 [00:01]Epochs completed:   7%| ▋          14/200 [00:01]Epochs completed:   8%| ▊          15/200 [00:01]Epochs completed:   8%| ▊          16/200 [00:01]Epochs completed:   8%| ▊          17/200 [00:02]Epochs completed:   9%| ▉          18/200 [00:02]Epochs completed:  10%| ▉          19/200 [00:02]Epochs completed:  10%| █          20/200 [00:02]Epochs completed:  10%| █          21/200 [00:02]Epochs completed:  11%| █          22/200 [00:02]Epochs completed:  12%| █▏         23/200 [00:02]Epochs completed:  12%| █▏         24/200 [00:03]Epochs completed:  12%| █▎         25/200 [00:03]Epochs completed:  13%| █▎         26/200 [00:03]Epochs completed:  14%| █▎         27/200 [00:03]Epochs completed:  14%| █▍         28/200 [00:03]Epochs completed:  14%| █▍         29/200 [00:03]Epochs completed:  15%| █▌         30/200 [00:03]Epochs completed:  16%| █▌         31/200 [00:03]Epochs completed:  16%| █▌         32/200 [00:04]Epochs completed:  16%| █▋         33/200 [00:04]Epochs completed:  17%| █▋         34/200 [00:04]Epochs completed:  18%| █▊         35/200 [00:04]Epochs completed:  18%| █▊         36/200 [00:04]Epochs completed:  18%| █▊         37/200 [00:04]Epochs completed:  19%| █▉         38/200 [00:04]Epochs completed:  20%| █▉         39/200 [00:05]Epochs completed:  20%| ██         40/200 [00:05]Epochs completed:  20%| ██         41/200 [00:05]Epochs completed:  21%| ██         42/200 [00:05]Epochs completed:  22%| ██▏        43/200 [00:05]Epochs completed:  22%| ██▏        44/200 [00:05]Epochs completed:  22%| ██▎        45/200 [00:05]Epochs completed:  23%| ██▎        46/200 [00:05]Epochs completed:  24%| ██▎        47/200 [00:06]Epochs completed:  24%| ██▍        48/200 [00:06]Epochs completed:  24%| ██▍        49/200 [00:06]Epochs completed:  25%| ██▌        50/200 [00:06]Epochs completed:  26%| ██▌        51/200 [00:06]Epochs completed:  26%| ██▌        52/200 [00:06]Epochs completed:  26%| ██▋        53/200 [00:06]Epochs completed:  27%| ██▋        54/200 [00:06]Epochs completed:  28%| ██▊        55/200 [00:07]Epochs completed:  28%| ██▊        56/200 [00:07]Epochs completed:  28%| ██▊        57/200 [00:07]Epochs completed:  29%| ██▉        58/200 [00:07]Epochs completed:  30%| ██▉        59/200 [00:07]Epochs completed:  30%| ███        60/200 [00:07]Epochs completed:  30%| ███        61/200 [00:07]Epochs completed:  31%| ███        62/200 [00:08]Epochs completed:  32%| ███▏       63/200 [00:08]Epochs completed:  32%| ███▏       64/200 [00:08]Epochs completed:  32%| ███▎       65/200 [00:08]Epochs completed:  33%| ███▎       66/200 [00:08]Epochs completed:  34%| ███▎       67/200 [00:08]Epochs completed:  34%| ███▍       68/200 [00:08]Epochs completed:  34%| ███▍       69/200 [00:08]Epochs completed:  35%| ███▌       70/200 [00:09]Epochs completed:  36%| ███▌       71/200 [00:09]Epochs completed:  36%| ███▌       72/200 [00:09]Epochs completed:  36%| ███▋       73/200 [00:09]Epochs completed:  37%| ███▋       74/200 [00:09]Epochs completed:  38%| ███▊       75/200 [00:09]Epochs completed:  38%| ███▊       76/200 [00:09]Epochs completed:  38%| ███▊       77/200 [00:10]Epochs completed:  39%| ███▉       78/200 [00:10]Epochs completed:  40%| ███▉       79/200 [00:10]Epochs completed:  40%| ████       80/200 [00:10]Epochs completed:  40%| ████       81/200 [00:10]Epochs completed:  41%| ████       82/200 [00:10]Epochs completed:  42%| ████▏      83/200 [00:10]Epochs completed:  42%| ████▏      84/200 [00:10]Epochs completed:  42%| ████▎      85/200 [00:11]Epochs completed:  43%| ████▎      86/200 [00:11]Epochs completed:  44%| ████▎      87/200 [00:11]Epochs completed:  44%| ████▍      88/200 [00:11]Epochs completed:  44%| ████▍      89/200 [00:11]Epochs completed:  45%| ████▌      90/200 [00:11]Epochs completed:  46%| ████▌      91/200 [00:11]Epochs completed:  46%| ████▌      92/200 [00:12]Epochs completed:  46%| ████▋      93/200 [00:12]Epochs completed:  47%| ████▋      94/200 [00:12]Epochs completed:  48%| ████▊      95/200 [00:12]Epochs completed:  48%| ████▊      96/200 [00:12]Epochs completed:  48%| ████▊      97/200 [00:12]Epochs completed:  49%| ████▉      98/200 [00:12]Epochs completed:  50%| ████▉      99/200 [00:12]Epochs completed:  50%| █████      100/200 [00:13]Epochs completed:  50%| █████      101/200 [00:13]Epochs completed:  51%| █████      102/200 [00:13]Epochs completed:  52%| █████▏     103/200 [00:13]Epochs completed:  52%| █████▏     104/200 [00:13]Epochs completed:  52%| █████▎     105/200 [00:13]Epochs completed:  53%| █████▎     106/200 [00:13]Epochs completed:  54%| █████▎     107/200 [00:14]Epochs completed:  54%| █████▍     108/200 [00:14]Epochs completed:  55%| █████▍     109/200 [00:14]Epochs completed:  55%| █████▌     110/200 [00:14]Epochs completed:  56%| █████▌     111/200 [00:14]Epochs completed:  56%| █████▌     112/200 [00:14]Epochs completed:  56%| █████▋     113/200 [00:14]Epochs completed:  57%| █████▋     114/200 [00:14]Epochs completed:  57%| █████▊     115/200 [00:15]Epochs completed:  58%| █████▊     116/200 [00:15]Epochs completed:  58%| █████▊     117/200 [00:15]Epochs completed:  59%| █████▉     118/200 [00:15]Epochs completed:  60%| █████▉     119/200 [00:15]Epochs completed:  60%| ██████     120/200 [00:15]Epochs completed:  60%| ██████     121/200 [00:15]Epochs completed:  61%| ██████     122/200 [00:16]Epochs completed:  62%| ██████▏    123/200 [00:16]Epochs completed:  62%| ██████▏    124/200 [00:16]Epochs completed:  62%| ██████▎    125/200 [00:16]Epochs completed:  63%| ██████▎    126/200 [00:16]Epochs completed:  64%| ██████▎    127/200 [00:16]Epochs completed:  64%| ██████▍    128/200 [00:16]Epochs completed:  64%| ██████▍    129/200 [00:16]Epochs completed:  65%| ██████▌    130/200 [00:17]Epochs completed:  66%| ██████▌    131/200 [00:17]Epochs completed:  66%| ██████▌    132/200 [00:17]Epochs completed:  66%| ██████▋    133/200 [00:17]Epochs completed:  67%| ██████▋    134/200 [00:17]Epochs completed:  68%| ██████▊    135/200 [00:17]Epochs completed:  68%| ██████▊    136/200 [00:17]Epochs completed:  68%| ██████▊    137/200 [00:18]Epochs completed:  69%| ██████▉    138/200 [00:18]Epochs completed:  70%| ██████▉    139/200 [00:18]Epochs completed:  70%| ███████    140/200 [00:18]Epochs completed:  70%| ███████    141/200 [00:18]Epochs completed:  71%| ███████    142/200 [00:18]Epochs completed:  72%| ███████▏   143/200 [00:18]Epochs completed:  72%| ███████▏   144/200 [00:18]Epochs completed:  72%| ███████▎   145/200 [00:19]Epochs completed:  73%| ███████▎   146/200 [00:19]Epochs completed:  74%| ███████▎   147/200 [00:19]Epochs completed:  74%| ███████▍   148/200 [00:19]Epochs completed:  74%| ███████▍   149/200 [00:19]Epochs completed:  75%| ███████▌   150/200 [00:19]Epochs completed:  76%| ███████▌   151/200 [00:19]Epochs completed:  76%| ███████▌   152/200 [00:20]Epochs completed:  76%| ███████▋   153/200 [00:20]Epochs completed:  77%| ███████▋   154/200 [00:20]Epochs completed:  78%| ███████▊   155/200 [00:20]Epochs completed:  78%| ███████▊   156/200 [00:20]Epochs completed:  78%| ███████▊   157/200 [00:20]Epochs completed:  79%| ███████▉   158/200 [00:20]Epochs completed:  80%| ███████▉   159/200 [00:20]Epochs completed:  80%| ████████   160/200 [00:21]Epochs completed:  80%| ████████   161/200 [00:21]Epochs completed:  81%| ████████   162/200 [00:21]Epochs completed:  82%| ████████▏  163/200 [00:21]Epochs completed:  82%| ████████▏  164/200 [00:21]Epochs completed:  82%| ████████▎  165/200 [00:21]Epochs completed:  83%| ████████▎  166/200 [00:21]Epochs completed:  84%| ████████▎  167/200 [00:22]Epochs completed:  84%| ████████▍  168/200 [00:22]Epochs completed:  84%| ████████▍  169/200 [00:22]Epochs completed:  85%| ████████▌  170/200 [00:22]Epochs completed:  86%| ████████▌  171/200 [00:22]Epochs completed:  86%| ████████▌  172/200 [00:22]Epochs completed:  86%| ████████▋  173/200 [00:22]Epochs completed:  87%| ████████▋  174/200 [00:22]Epochs completed:  88%| ████████▊  175/200 [00:23]Epochs completed:  88%| ████████▊  176/200 [00:23]Epochs completed:  88%| ████████▊  177/200 [00:23]Epochs completed:  89%| ████████▉  178/200 [00:23]Epochs completed:  90%| ████████▉  179/200 [00:23]Epochs completed:  90%| █████████  180/200 [00:23]Epochs completed:  90%| █████████  181/200 [00:23]Epochs completed:  91%| █████████  182/200 [00:24]Epochs completed:  92%| █████████▏ 183/200 [00:24]Epochs completed:  92%| █████████▏ 184/200 [00:24]Epochs completed:  92%| █████████▎ 185/200 [00:24]Epochs completed:  93%| █████████▎ 186/200 [00:24]Epochs completed:  94%| █████████▎ 187/200 [00:24]Epochs completed:  94%| █████████▍ 188/200 [00:24]Epochs completed:  94%| █████████▍ 189/200 [00:24]Epochs completed:  95%| █████████▌ 190/200 [00:25]Epochs completed:  96%| █████████▌ 191/200 [00:25]Epochs completed:  96%| █████████▌ 192/200 [00:25]Epochs completed:  96%| █████████▋ 193/200 [00:25]Epochs completed:  97%| █████████▋ 194/200 [00:25]Epochs completed:  98%| █████████▊ 195/200 [00:25]Epochs completed:  98%| █████████▊ 196/200 [00:25]Epochs completed:  98%| █████████▊ 197/200 [00:26]Epochs completed:  99%| █████████▉ 198/200 [00:26]Epochs completed: 100%| █████████▉ 199/200 [00:26]Epochs completed: 100%| ██████████ 200/200 [00:26]Epochs completed: 100%| ██████████ 200/200 [00:26]
+2026-12-02 22:46:20,543 - BERTopic - Dimensionality - Completed ✓
+2026-12-02 22:46:20,544 - BERTopic - Cluster - Start clustering the reduced embeddings
+Wed Dec  2 22:46:20 2026 Finished embedding
+2026-12-02 22:46:23,008 - BERTopic - Cluster - Completed ✓
+2026-12-02 22:46:23,018 - BERTopic - Representation - Fine-tuning topics using representation models.
+2026-12-02 22:47:48,682 - BERTopic - Representation - Completed ✓
+[02.12. 22:47:49] fit post: 437 Themen in 2 min
+[02.12. 22:47:50] === sheets post
+[02.12. 22:47:51] sheets post: 437 Themen
+[02.12. 22:47:51] === namen post
+  themen-namen-alle-post/qwen: 25/437 (2.9 s je Eintrag)
+  themen-namen-alle-post/qwen: 50/437 (2.9 s je Eintrag)
+  themen-namen-alle-post/qwen: 75/437 (2.9 s je Eintrag)
+  themen-namen-alle-post/qwen: 100/437 (2.9 s je Eintrag)
+  themen-namen-alle-post/qwen: 125/437 (2.9 s je Eintrag)
+  themen-namen-alle-post/qwen: 150/437 (2.9 s je Eintrag)
+  themen-namen-alle-post/qwen: 175/437 (2.9 s je Eintrag)
+  themen-namen-alle-post/qwen: 200/437 (2.9 s je Eintrag)
+  themen-namen-alle-post/qwen: 225/437 (2.9 s je Eintrag)
+  themen-namen-alle-post/qwen: 250/437 (2.9 s je Eintrag)
+  themen-namen-alle-post/qwen: 275/437 (2.9 s je Eintrag)
+  themen-namen-alle-post/qwen: 300/437 (2.9 s je Eintrag)
+  themen-namen-alle-post/qwen: 325/437 (2.9 s je Eintrag)
+  themen-namen-alle-post/qwen: 350/437 (2.9 s je Eintrag)
+  themen-namen-alle-post/qwen: 375/437 (2.9 s je Eintrag)
+  themen-namen-alle-post/qwen: 400/437 (2.9 s je Eintrag)
+  themen-namen-alle-post/qwen: 425/437 (2.9 s je Eintrag)
+  themen-namen-alle-post/qwen: 437/437 (2.9 s je Eintrag)
+P001: SQL duplicate and aggregation queries  (database, syntax, table column, multiple columns, queries, d)
+P002: C++ compile-time types and templates  (types, c++, functions, function, type, tuple, class template)
+P003: Django admin panel errors  (nginx, docker, django nginx, backend, admin, django web, doc)
+P004: AWS permissions and resource access  (api, sdk, container, aws api, cli, api gateway, eks, ssm, bu)
+P005: Nested loop logic errors  (code, does code, program, input, d, d array, nested, logic, )
+P006: Angular component and module issues  (angular, application, bootstrap, npm, angular custom, module)
+P007: Flutter app development  (dart, flutter, app flutter, flutter flutter, class flutter, )
+P008: Android UI component layout  (android studio, android java, android android, android using)
+P009: ASP.NET Core development issues  (core api, api, asp, webapi, asp.net api, c#, core app, web a)
+P010: Next.js routing and page errors  (api, npm, backend, js, app, react, components, server, npm r)
+P011: C memory and pointers  (programming, program, compiler, c does, function, c using, c)
+P012: Pandas DataFrame manipulation  (python, df, excel, data, pandas, merging, sort, df based, fi)
+P013: React state update issues  (js, react js, react, reactjs, using react, jsx, working reac)
+P014: CSS element positioning and layout  (animation, css javascript, css, html css, elements, make, ba)
+P015: React Native development issues  (working react, native project, app, app react, native apps, )
+P016: PostgreSQL query syntax errors  (connections, database, connection, pgsql, columns, presto, c)
+P017: PowerShell scripting and debugging  (scripts, script, servers, using, module, ldap, ise, machine,)
+P018: Ruby on Rails development  (development, heroku, tests, rails, js, helpers, methods, tes)
+P019: Selenium automation errors  (python, java, using, chrome, chrome using, browser, using py)
+P020: Flutter development errors  (dart, web app, project flutter, using flutter, work flutter,)
+P021: Vue.js API and component issues  (api, js, npm, option api, input, computed, import custom, un)
+P022: Android Studio build and runtime errors  (libraries, app, sdk, dex, adb, studio ide, plugin, apk, andr)
+P023: Excel data manipulation  (numbers, office, data, dynamic array, multiple, based, file,)
+P024: Docker environment and networking  (repository, containers, network, host, container, compose, e)
+P025: Git repository troubleshooting  (github, git, repository, repo, perforce, files git, reposito)
+P026: Windows Win32 API programming  (script, com, software, application, icon, c++, explorer, com)
+P027: Kubernetes networking and configuration  (jfrog, containers, controller, dashboard, artifactory, bitna)
+P028: Visual Studio Code customization  (java, code vs, tools, typescript, emmet, code, code auto, co)
+P029: x86 Assembly and CPU modes  (os, machine, hardware, kernel, program, device, general, int)
+P030: PDF manipulation and generation  (using, generated, rendering, adobe, file web, ua, generate, )
+P031: TypeScript type inference and errors  (generic, generics, types, typescript, interface, type, funct)
+P032: Oracle dynamic SQL errors  (database, sqldeveloper, database using, db, schema, ibm, db2)
+P033: Jetpack Compose UI development  (jetpack, android, multiplatform, icon, kotlin, android jetpa)
+P034: Regex string manipulation  (string javascript, numbers, spaces, patterns, optional, stri)
+P035: OpenSSL cryptography and encryption  (java, python vs, connections, php, hashing, routines, ca, al)
+P036: JavaScript array and object manipulation  (javascript, javascript javascript, js, function javascript, )
+P037: NET MAUI application development  (sqlite, servicestack, c#, maccatalyst, community toolkit, to)
+P038: WordPress admin customization  (rest api, restapi, wordpress api, wordpress rest, admin, upl)
+P039: Go concurrency and goroutines  (github.com, vscode, type, package, goland, mod, interface, i)
+P040: Java date and time manipulation  (java, calculating, current, comparing, est, data date, lates)
+P041: SwiftUI layout and spacing  (uikit, zstack, navigation, animation, combine, animate, tool)
+P042: Firebase authentication and permissions  (sdk, using cloud, cloud, firebase, database, firebase cloud,)
+P043: Tkinter widget and layout issues  (python, function, python use, program, input, path python, c)
+P044: Unity engine mechanics  (script, c#, dlt, fusion, unity, d, toolkit, working c#, insp)
+P045: Kafka connection and consumer issues  (configuration working, connector, config, connecting, connec)
+P046: Generic type inference and constraints  (types, interface, class generic, error type, type, generic, )
+P047: MongoDB data manipulation  (docker, pipeline, database, mongo, db, connections, data mon)
+P048: Google Cloud Platform deployment  (nodejs, app engine, functions, compute, engine api, google a)
+P049: Socket communication debugging  (python, c using, program, c, ip, machines, e2e, mac, posix, )
+P050: Azure DevOps pipeline configuration  (rest api, use azure, api azure, set azure, github, azure dev)
+P051: Pandas DataFrame column manipulation  (df, datastructure, compare, nd, based, join, specific, new, )
+P052: SQL Server management and queries  (database, database project, server management, server, serve)
+P053: TradingView Pine Script development  (script, python, v3, api, syntax, python library, v5, met, sc)
+P054: Google Sheets operations  (script, smartsheet, spreadsheets, sheets using, issue google)
+P055: Nginx and Apache configuration  (configuration, backend, php, example.com, nextcloud, apache,)
+P056: Angular Material select behavior  (dynamically, automatically, control, options, fields, mat-se)
+P057: BigQuery query and data manipulation  (cloud, apache, cloud platform, google cloud, gcs, functions )
+P058: Java language behavior  (java, methods, interface, java does, generic, generics, cate)
+P059: R statistical modeling errors  (package, analysis, models, calculate, calculation, compariso)
+P060: Chrome extension development  (javascript, devtools, script, dev tools, web, chrome dev, to)
+P061: OpenCV image processing  (gtk, python, vision, c++, working python, camera, opencv, ra)
+P062: PHP syntax and function errors  (ajax, data php, nativephp, php, html, php using, file php, u)
+P063: Power BI calculations and data  (data, m code, workspace, dataset, chart, calculating, dax, p)
+P064: NumPy array manipulation  (python, numpy, pip, pure python, error python, optimizing, q)
+P065: ggplot label and legend customization  (chart, graph, plotting, waterfall, plots, colors, palette, p)
+P066: Expo React Native build issues  (development, react native, ios react, sdk, android, app, ios)
+P067: iOS 26 UIKit interface issues  (ios, ios ios, animation, programmatically, uikit, controller)
+P068: Flask application debugging  (app engine, webapp, cloud app, app, application, import, her)
+P069: OAuth2 and JWT Authentication  (frontend, api, api v1, cookies, restful, iframe, authenticat)
+P070: Jupyter Notebook issues  (python, py, code, github, import, conda, colab, google, jupy)
+P071: Npm installation and execution  (nodejs, node.js, node js, npm, node.js app, module, package,)
+P072: Python package installation with pip  (python, py, module, virtual environments, package, python pa)
+P073: Xcode 15 build and archive errors  (ios ios, code use, scheme, device, ios, simulator, available)
+P074: Rust memory and type safety  (use python, implementing, implementation, implementations, t)
+P075: GitLab CI pipeline errors  (github, git, gitlab cicd, gitlab, rest api, gerrit, reposito)
+P076: Blazor component state and rendering  (working blazor, application, webapp, file blazor, web app, a)
+P077: Unity character movement and camera  (mod, controls, viewer, forge, event handle, camera, editor s)
+P078: Python JSON manipulation  (python, file python, data json, jsons, json records, nested,)
+P079: Stripe payment implementation  (api, php, using api, vercel, yii2, api does, gateway, using )
+P080: PySpark DataFrame operations  (spark, optimizing, data, pandas, apache, df, pyspark databri)
+P081: Python list manipulation  (python, python python, python dynamic, elements, element, py)
+P082: Spring Security configuration  (flow spring, working spring, api spring, application spring,)
+P083: PyTorch tensor and gradient operations  (computation, batched, intermediate, data object, module, err)
+P084: MySQL data manipulation  (user-defined, data mysql, count, columns, sliding window, ta)
+P085: React Jest testing  (import, utils, react, typescript, components, modules, ui, a)
+P086: Algorithm complexity analysis  (programming, implementation, optimized, leetcode, algorithms)
+P087: VBA Excel automation  (coding, code, user defined, data multiple, macro, run-time, )
+P088: STM32 peripheral communication  (programming, code, programmer, flash, iec, assembly, input, )
+P089: Machine learning reproducibility  (import, ml, samples, data, analysis python, analysis, cv, fe)
+P090: WooCommerce customization  (admin, meta, category, fields, display, based, account, bloc)
+P091: Visual Studio configuration and errors  (studio windows, visual studios, c#, vs, vs2022, explorer, vi)
+P092: Email sending and formatting  (code using, https, api, server, add-on, html, host, form, im)
+P093: Python web scraping  (javascript, python, web, html code, crawler, elements, html,)
+P094: Excel formula creation  (column, columns, text columns, macro, cells table, formula q)
+P095: Smart contract deployment and interaction  (dlt, core problems, node, anchor, issue integrating, smart, )
+P096: Laravel Eloquent data retrieval  (php, string laravel, undefined method, function laravel, usi)
+P097: TensorFlow Keras shape errors  (jax, h5, functional, classification, input, error filter, ex)
+P098: Google Apps Script for Sheets  (scripts, script, using, script using, script working, script)
+P099: Databricks platform issues  (import, spark, unity, jdbc, databricks, python including, co)
+P100: WinForms DataGridView configuration  (datasource, c#, syncfusion, devexpress, dynamically, datagri)
+P101: Entity Framework Core relationships  (database, databases, code-first, framework core, column use,)
+P102: Swift language features  (combine, framework, types, macros, package, concurrency, com)
+P103: Elasticsearch query and indexing issues  (cluster, es, fields, nested, analyzer, knn, vectors, results)
+P104: Unit testing framework troubleshooting  (framework java, configuration, r integration, modules, php, )
+P105: GTK runtime errors and crashes  (python, os, cairo, macos, gtk, mac, gui, macos open, x11, co)
+P106: JavaScript DOM manipulation  (script, javascript, javascript javascript, input, js, issue )
+P107: NestJS dependency injection errors  (js, nest js, module, single db, backend, null multiple, nest)
+P108: Batch file manipulation  (python, file python, extensions, python file, directory pyth)
+P109: Spring Data JPA issues  (java, database application, java spring, spring boot, applic)
+P110: LangChain framework issues  (tool, module, use custom, db, models azure, rasa, input, kno)
+P111: Excel VBA automation  (code, ms, macro, run-time, ms project, run time, excel using)
+P112: Bash script syntax and debugging  (script, hackerrank, env, syntax, numbers, strings, compare, )
+P113: Java multithreading and synchronization  (programming using, java, methods, implementation, concurrenc)
+P114: Twilio API and SDK usage  (api, api using, business api, integration connect, sdk, clou)
+P115: Terraform configuration and for_each  (configuration, github, api gateway, module, using for_each, )
+P116: CMake library linking and targets  (visual studio, configuration, macos, rest sdk, issue integra)
+P117: Discord bot development in Python  (py, api bot, discord, script allows, server, avatar, interac)
+P118: Webpack ES module imports  (js, webpack, gulp, babel, commonjs, import, es6, using webpa)
+P119: JavaScript audio playback and recording  (javascript, chrome, midi, windows, pcm, start end, accessvio)
+P120: Tailwind CSS styling issues  (responsive, ui, mobile, components, mono repo, flowbite, rea)
+P121: Azure Data Factory Copy Activity  (used azure, azure, azure data, azure sql, issue azure, cosmo)
+P122: CSS Flexbox responsive layout  (mobile, responsive, container, layout, css, queries, inside,)
+P123: Jenkins pipeline configuration  (github, end-point, script, jfrog, github set, plugin, reposi)
+P124: WPF Custom Control Issues  (c#, ui, double.nan, controls, window, using material, click,)
+P125: HTTP requests and API interaction  (api, rest api, apis, api api, data api, json api, api data, )
+P126: Neo4j query optimization  (graphql, node.js, import, neo4j, tigergraph, creating managi)
+P127: Azure access control and roles  (os, iot, using arm, rest api, vm, vm using, automation, cli,)
+P128: unclear  (type postgresql, issues integrating, scala, t functions, out)
+P129: Hugging Face model loading and fine-tuning  (models, python package, colab, eos, instruct, dataset, indic)
+P130: Express routing and static files  (backend, mern stack, nodejs, mern, node.js, mern app, fronte)
+P131: Snowflake query and data manipulation  (scripting, queries used, table using, trino, snowflake, meta)
+P132: Nuxt 3 troubleshooting  (directus, netlify, lib working, development, plugin, functio)
+P133: OpenGL shader programming  (glfw, binding storage, application works, using win, blender)
+P134: Delphi development issues  (application, compiler used, rad studio, core project, web, d)
+P135: React Vite configuration and build  (import, development, js static, file react, module, react ap)
+P136: SQLAlchemy usage and configuration  (inside context, database, migrations, mapper, db, async, bas)
+P137: Nivo chart customization  (customize, styling, layout working, based dynamic, adjust, c)
+P138: Python Mathematical Optimization  (programming, tools, ilog, optimization, results google, opti)
+P139: Apache Spark DataFrame operations  (hive, integration working, spark, ui, apache, dataset, spark)
+P140: File upload in web apps  (nextcloud, web application, elfinder, file browser, times ac)
+P141: Firebase integration in Flutter  (hive, dart, flutter works, function flutterflow, project flu)
+P142: Angular Reactive Form management  (angular, input, custom input, template driven, forms, dynami)
+P143: R data frame column manipulation  (frame using, columns using, column multiple, r using, data, )
+P144: Java native library loading  (java, external library, native, java coding, netbeans, compi)
+P145: Spring Boot configuration  (java, configuration, tomcat, java spring, config, jar spring)
+P146: Spatial data processing with Python  (pixel, python api, exporting, index working, processing algo)
+P147: Ansible task and variable management  (platform using, uri module, repo available, host, script con)
+P148: Pipeline job execution and scheduling  (pipelines, executing, use different, execution, dataproc clu)
+P149: Python Word document manipulation  (python, javascript api, python including, using python, add-)
+P150: Apache JMeter performance testing  (apis, locust, apache, jdbc, http, users, scripts executed, p)
+P151: Qt framework issues  (tools, files qt, qt, qtest, qt s, gui, does qt, object probl)
+P152: Symfony framework configuration  (apiplatform, api platform, api-platform, static functions, p)
+P153: Kotlin language features  (private functions, dsl, class, extensions does, result, shar)
+P154: Navbar layout and positioning  (mobile, icon, navigation, background, extending, scrolling, )
+P155: Gradle build and dependency configuration  (java, eclipse, configuration, intellij, implementation, plug)
+P156: Leaflet map rendering  (react google, map using, mapsui, maps, functionality using, )
+P157: Apache Airflow DAG management  (json web, code apache, workflow apache, jinja, apache, compo)
+P158: Data copying across sheets  (macro, formula working, tab, sheets, select, text return, co)
+P159: Polars DataFrame operations  (database e.g, efficiently handling, functions function, memo)
+P160: R Shiny app development  (app, app goes, modules, html templates, module, issues rende)
+P161: Python multiprocessing issues  (python, python using, python python, function python, presse)
+P162: GitHub Actions configuration  (github, composite, repository, reusable, codecov, repo, bran)
+P163: Java Swing GUI layout and components  (java, java java, components, based java, gui, multi-row, dif)
+P164: ActiveMQ Artemis configuration  (machine, subsystem, artemis, body api, ibm, example using, c)
+P165: Telegram bot development  (webapp, ios works, aiogram, pywhatkit, integration connect, )
+P166: FastAPI request handling  (fast api, argon2, api gateway, tests, connection, manage pyt)
+P167: Maven build and configuration  (java, eclipse, plugins, plugin, modules, repositories, repos)
+P168: MUI component styling and layout  (react, mui, icons, components, ui, icon, mui react, mantine,)
+P169: Odoo frontend customization  (external script, functionality, understand javascript, custo)
+P170: OpenAPI Swagger documentation generation  (ui, java, openapi v3, documentation, openapi generate, api d)
+P171: JavaScript async functions and promises  (javascript, api data, reactive api, different contexts, func)
+P172: Haskell type system concepts  (type example, entity db, haxe, isar, instance, function, fun)
+P173: SciPy signal processing and fitting  (python, visualize, computing, python best, matlab, cloud usi)
+P174: Matplotlib plot customization  (pages flask, iris, text arbitrary, d, drawing, python s, fra)
+P175: Google Analytics 4 API  (api rails, php, api, manager, api does, api v1, data api, pa)
+P176: Class method usage and inheritance  (class use, methods, class function, base, instance, method, )
+P177: Laravel routing issues  (admin, auth0, auth, authorization, working laravel, using la)
+P178: Apache Tomcat configuration and deployment  (configuration, webserver, eclipse, apache, server, glassfish)
+P179: SSRS report configuration and logic  (visual studios, filemaker, code based, ssrs, devexpress, vb.)
+P180: Python setup in Visual Studio Code  (python, code, numpy, conda, visual studio, code module, pyth)
+P181: Hibernate entity relationship queries  (composite, possible compile, force index, enum type, manytoo)
+P182: PyQt6 GUI widget and layout issues  (qt, working python, web python, application, platform plugin)
+P183: SQLite database operations  (databases, database, db, using db, columns using, database u)
+P184: Plotly chart customization  (python, map inside, graphs, dash app, leaflet, graph, dynami)
+P185: LLM API integration and errors  (flash, java sdk, sdk, rest api, api, github codespace, confi)
+P186: UI component layout and behavior  (automaticly, mat, existing code, toolbar, cursor, values cus)
+P187: HTML5 Canvas rendering  (javascript, working js, animation, animate, rive, creating j)
+P188: Outlook add-in development  (add-in, office365, open native, oauth2, office.js, c#, web, )
+P189: Bootstrap layout and components  (figma, css, work javascript, sass, bootstrap working, use bo)
+P190: WinUI 3 data binding and UI updates  (model, components access, minimize maximize, app, functions )
+P191: Mongoose library issues  (schemas, mogodb, dynamic mongodb, mongodb, data mongodb, sch)
+P192: Chart.js axis and layout  (js, javascript code, tree js, use devtools, require.js, icon)
+P193: Playwright browser automation  (chromium, mozilla, python test, automation, browser, tests, )
+P194: Azure Functions troubleshooting  (functions python, function python, functions, azure, functio)
+P195: AWS Athena and Glue queries  (spark, serverless, querying, table, glue, variable execute, )
+P196: SVG rendering and styling  (chrome, firefox, css, animation, properties working, image j)
+P197: ImageMagick image manipulation  (unknown format, codes, colors, make code, images, using shar)
+P198: JavaFX GUI development  (eclipse, jdk, netbeans, vs java, plugin java, application, g)
+P199: Python subprocess execution on Windows  (python, script, dos, windows using, windows, script using, p)
+P200: Laravel startup and initialization errors  (object laravel, using laravel, laravel framework, php larave)
+P201: JPA queries and persistence  (query different, native query, criteria api, transactional, )
+P202: GCC compilation and linking  (command line, command-line, gnu, libraries, oracle linux, ex)
+P203: CSV file manipulation in Python  (python, files python, file python, data python, data compute)
+P204: React Router v6 routing  (identity using, react, using react, react react, v6, compone)
+P205: Mockito and JUnit testing  (java, class package, class execution, methods, methods using)
+P206: C# language features  (methods, c#, generic, performance hit, numbers does, method,)
+P207: C# HTTP request handling  (vb.net, library working, c#, web service, pdf server, work a)
+P208: Efficient matrix operations  (array windows, compiler able, structure storage, elements, p)
+P209: Azure AI Search and OpenAI integration  (search python, api, data able, sdk, batch api, use microsoft)
+P210: Quarkus framework issues  (local web, application, native, external package, jar, probl)
+P211: Python nested dictionary manipulation  (python, nested, keys python, row python, function elegant, r)
+P212: NuGet package management in Visual Studio  (c#, visual studio, dll, tools, x64, dlls, class libraries, s)
+P213: Android BLE device connectivity  (os, pixel, data enabled, eda, google pixel, app does, mobile)
+P214: Python class methods and inheritance  (python, class python, python python, mean python, methods, p)
+P215: ESP32 development and debugging  (programming, baremetal, espressif, arduino, platformio, iot )
+P216: Dependency and build configuration  (configuration, import, libraries used, dev, package, core li)
+P217: FFmpeg error handling and usage  (desktop using, drm, usage python, mac way, assemble, vs inst)
+P218: XSLT transformation operations  (v2.0, operations using, basex, database http, images display)
+P219: Electron app development  (programming way, app, apps, sandbox, forge, getting react, e)
+P220: Node.js runtime behavior  (ip, fs, zlib, efficiently process, js, https, node.js, appli)
+P221: Three.js rendering and display  (working js, js, async api, canvas, js does, react, make js, )
+P222: pytest testing and mocking  (python, error pycharm, framework use, python using, methods )
+P223: Redis database issues  (web applications, fusion, host application, performance, neo)
+P224: Google Play Console and publishing  (app, sdk, in-app, android, app package, console, issues inte)
+P225: Angular Cypress E2E testing  (element angular, gherkin, module configuration, script test,)
+P226: Floating point precision and accuracy  (numbers, binary, calculator, number, extra number, e, double)
+P227: Azure App Service configuration  (api, apim, configuration, api management, azure, configure, )
+P228: Autodesk API and Platform Services  (api, platform, api support, cloud, project access, platform )
+P229: R package installation and configuration  (r studio, r vscode, r rstudio, r extension, rstudio, sp r, i)
+P230: jQuery DOM manipulation and events  (javascript, function dynamic, javascript jquery, code jquery)
+P231: Neovim configuration and behavior  (gopls, terminal, vim, fzf, syntax, plugin, problem javascrip)
+P232: Azure AD B2C configuration and errors  (azure ad, azure, microsoft, azure active, app azure, issues )
+P233: Google Cloud Firestore operations  (cloud, google cloud, datastore, composite, cloud functions, )
+P234: Python asyncio coroutines  (python, python m, python specific, multiple api, program pyt)
+P235: Subplot layout and overlay  (shapes, color, adjust, plotting, auto-update, bars boxes, sc)
+P236: SwiftData framework issues  (swift, core, data, myclass, data getting, table macos, codab)
+P237: Python type hints and generics  (python, class python, code api, pycharm, hint pycharm, gener)
+P238: Keycloak Admin API management  (admin, admin api, generate use, admin console, issues works,)
+P239: Spring framework HTTP handling  (work java, mvc, based api, webclient, web access, java sprin)
+P240: SharePoint REST API issues  (console app, api, api website, rest api, api end, combo, gra)
+P241: R dplyr data manipulation  (using sample, issues getting, r using, stubs, sqlite databas)
+P242: Python Requests API errors  (python, python python, api python, url python, library pytho)
+P243: Running unit tests from code  (c#, code directly, gui, net, webapplication, core, end-to-en)
+P244: Spring bean configuration and injection  (java, java spring, configuration, class spring, utility clas)
+P245: GraphQL query issues  (recognized webstorm, apollo, boot, plugin java, appsync, var)
+P246: Snakemake HPC cluster configuration  (conda, script, pure python, hydra, data d, inputs outputs, m)
+P247: MATLAB function debugging  (matlab, message access, function filtering, operation access)
+P248: GitHub authentication and permissions  (github, github api, github.com, api manage, repository, blue)
+P249: Flutter iOS build errors  (os, app, flutter, app flutter, flutter react, flutter androi)
+P250: C++ compilation and linking errors  (c++, include, program, compiler, initializer, library access)
+P251: Shopify API and storefront development  (app php, php app, app backend, embedded app, custom app, app)
+P252: IntelliJ IDEA configuration and UI  (java, idea, code used, jetbrains, intelij, platform plugin, )
+P253: SSH connection management  (script, local python, tailscale, multiple connections, serve)
+P254: PHP cURL file download errors  (php, code automatic, json php, number file, execution error,)
+P255: React class component props  (components, old component, navbar example, function recommen)
+P256: Entity Framework foreign keys  (framework achieve, framework, database, framework does, edmx)
+P257: LaTeX document formatting  (idea, intellij idea, package, file intellij, code snippets, )
+P258: Rust project configuration and build  (debugger, c, rust, use custom, pprof, compile, binary, studi)
+P259: iOS App distribution and provisioning  (developer api, apple developer, in-app, app, developer, ios )
+P260: Conda environment and package management  (package, conda, env, virtual environment, errors building, p)
+P261: Grafana dashboard configuration  (plugin, files windows, ql, dashboard, instances library, f5,)
+P262: Python module import errors  (python, import, src app, local project, src, modules, module)
+P263: TYPO3 CKEditor configuration  (fiddle, plugin, twig, assets, project server, v12, template,)
+P264: C# SQL database operations  (c#, windows x64, express edition, database, c# best, windows)
+P265: AnyLogic agent and state operations  (tools, tool, multiple types, agent tools, integration unable)
+P266: Next.js routing configuration  (controller, parameters code, controllers, next13 app, miniji)
+P267: Adding items to shopping cart  (data product, inside project, php jquery, products product, )
+P268: SFML and SDL initialization errors  (vsc, problem custom, glfw, c++, undefined, reference errors,)
+P269: Julia programming questions  (mathematica, defined python, functions parse, difference fun)
+P270: Azure Blob Storage REST API  (rest api, azure, net framework, java azure, online azure, fr)
+P271: Microsoft Graph API development  (sdk, microsoft, api, m365, graph sdk, api x, using latest, a)
+P272: Google OAuth and API integration  (application integrating, api, php, php google, app productio)
+P273: API authentication and authorization  (apiplatform, api platform, database e.g, works getting, reso)
+P274: Database connection in Docker  (postresql, database, mysql container, mysql, postgresql, loc)
+P275: ESLint configuration and errors  (configuration, typescript, github advanced, module project, )
+P276: CUDA shared memory and kernels  (feature using, output data, manage large, installation using)
+P277: Pydantic model field management  (schema based, schema, models use, models, model postgresql, )
+P278: Blender 3D geometry manipulation  (intermediate, way python, blender, matrix, mtl, ray, d, vari)
+P279: Axios requests in React  (react app, works react, react js, fetch react, implementatio)
+P280: Ionic mobile app development  (angular android, cordova, angular, apk, android, anroid, err)
+P281: Jackson JSON deserialization  (java, com, postman tomcat, mapper, project recognizing, data)
+P282: R code debugging and syntax  (r does, matrices, na, r function, results data, matrix, code)
+P283: Emacs Lisp function evaluation  (built-in function, code blocks, function lambda, lambda func)
+P284: VS Code C++ debugging and configuration  (visual studio, development tool, code vs, msvc, c++, vs code)
+P285: Browser cookie storage and sending  (dev tools, v20, tools, browser, access js, application cooki)
+P286: Makefile error debugging  (gnu, command line, shell, subproject, python installed, flat)
+P287: SAS dataset manipulation  (datasets, dataset, column array, macro, tablename, multipe, )
+P288: Graph algorithm operations  (dfs, storage optimize, graph data, algorithm python, file st)
+P289: Godot engine scripting and nodes  (scripts, weave, android gradle, gdx, project apk, c#, base, )
+P290: Eclipse IDE troubleshooting  (java, eclipse, java eclipse, eclipse ide, plug-in, eclipse s)
+P291: Excel manipulation with Openpyxl  (python, integration using, python ms, python integration, ex)
+P292: Python C API interaction  (python, python python, com, c api, python test, application )
+P293: Oracle Apex development  (files apex, apex, api oracle, apex application, interactive,)
+P294: R ggplot2 chart customization  (plotly crosstalk, using r, r issues, base, venndiagram, char)
+P295: PyArrow and DuckDB Parquet operations  (analysis python, stream analytics, file aws, aws redshift, c)
+P296: Apache Flink troubleshooting  (flink, confluent, connector, ksqldb, apache, kafka, state ap)
+P297: Pandas DataFrame manipulation  (df, data, df1, working console, na, dataset multiple, data a)
+P298: Microsoft Teams Bot Development  (toolkit, app, backend application, framework v4, framework, )
+P299: Prisma ORM errors and schema  (vercel, db push, generated, query engine, client, loaded azu)
+P300: Apache htaccess configuration  (project environment, https, working www, working apache, apa)
+P301: Atlassian API and plugin development  (atlassian, rest api, python query, api rest, forge app, data)
+P302: Xamarin Forms development  (visualstudio code, devexpress, standard libraries, form andr)
+P303: Google Maps API issues  (api, autocomplete api, api problem, website api, api busines)
+P304: Lua debugging and path resolution  (scripting, flake, package, nix, installed using, script acce)
+P305: Power Query column operations  (powerquery, excel power, excel, power query, excel document,)
+P306: Drupal view creation and customization  (plugin, static images, view image, library plugin, view, acc)
+P307: xarray NetCDF file processing  (h5, cluster, datasets, dataarray, data extraction, error dat)
+P308: AWS Amplify Authentication  (integration azure, dynamodb, data example, data resource, am)
+P309: Dart development errors  (dart, project contains, generic, code unknown, developer, da)
+P310: Java JNI memory management  (java, c++, project uses, foreign function, os java, gc, jni,)
+P311: Kotlin Multiplatform Gradle setup  (plugin, mobile plugin, intellij, initializr, project contain)
+P312: Clang and LLVM compilation issues  (programm, parallel processing, studio solution, codegen, ir,)
+P313: Serilog configuration and setup  (core web, application, configuration, c#, new azure, ioc, co)
+P314: NextAuth configuration and issues  (project js, auth0, nextauth, firebase does, adapter, google )
+P315: Microsoft Access SQL and VBA  (database, ms, using access, microsoft, issue ms, access, acc)
+P316: Dynamics 365 Business Central development  (api code, odata service, operations api, class build, micros)
+P317: Laravel Livewire component issues  (accessing data, laravel, method, end-to-end, v3, working ope)
+P318: Image display and sizing issues  (images working, app file, urls working, images, images loadi)
+P319: Facebook Graph API and Login  (manager, api, ios ipados, sdk, api custom, explorer, api una)
+P320: Fortran compiler and OpenMP  (external function, code gives, compiler, compiler s, intel, )
+P321: Flutter audio playback  (flutter, network flutter, url flutter, flutter flutter, work)
+P322: Svelte component rendering and styling  (project used, components, project published, sveltekit, comp)
+P323: Verilog HDL debugging  (http api, input using, design automation, different packages)
+P324: Amazon DynamoDB operations  (dynamo, keys python, db, data dynamo, dynamo db, db data, dy)
+P325: Sequelize PostgreSQL raw queries  (database using, postgres, built-in function, sequelize, raw )
+P326: Microsoft Entra ID authentication  (packages azure, using microsoft, microsoft, token microsoft,)
+P327: Sed text manipulation  (shell, searching multiple, command search, e, pattern, comma)
+P328: C# JSON deserialization  (c#, data c#, enum custom, c#.net, microsoft s, project gives)
+P329: VB.NET DataGrid performance  (application performance, calculate data, framework search, d)
+P330: Power Automate troubleshooting  (script integration, powerapps, sharepoint, power automate, c)
+P331: Terraform Azure resource provisioning  (microsoft.web, vm, api manage, api management, app service, )
+P332: Azure Logic Apps troubleshooting  (azure code, app apim, app, logic apps, connector, using acce)
+P333: Constrained random number generation  (values computing, based properties, total create, generating)
+P334: SymPy symbolic computation  (sage, python problem, compute, maxima, sympy, calculating, p)
+P335: JSON manipulation with jq  (csv, json csv, files master, file nested, category use, nest)
+P336: Vercel deployment errors  (js, js web, vercel, nginx, cloudflare pages, vercel s, verce)
+P337: RxJS Observable management  (apis, community toolkit, rest apis, accessing different, obs)
+P338: Puppeteer browser automation  (chrome, browser, node.js, chromium, crawler, app platform, t)
+P339: SwiftUI layout and toolbar issues  (list swiftui, objects library, class swiftui, text swiftui, )
+P340: Apache Camel and Spring Cloud Stream  (apache, cloud stream, streams spring, nosql mongodb, state a)
+P341: Apache Hive schema and type errors  (hive, adapter, queries use, apache, does apache, table proce)
+P342: PyCharm Python configuration  (python, inside python, t python, pydev, python extension, ec)
+P343: PyInstaller executable creation  (python, jenkins, python project, issues mac, py, inside pyth)
+P344: HTML text and element sizing  (h5, block code, images x, block, related tables, width, size)
+P345: Solving ODEs and boundary value problems  (conditions python, python julia, mathematica, r python, pyth)
+P346: Highcharts tooltip configuration  (example working, datagrid, sorting, working add, multiple ca)
+P347: DAX time intelligence and measures  (dinamically, mdx, dax, backlog, table expression, inside exi)
+P348: PhpStorm debugging and analysis  (jetbrains, phpstorm, webstorm, vs code, application vscode, )
+P349: Azure SQL permissions and access  (data studio, database, database storage, azure data, canvas )
+P350: Azure Pipelines YAML configuration  (classic azure, storage trigger, variable azure, azure, libra)
+P351: Google Drive API file management  (using python, api, api chrome, dropbox, google, folder, api )
+P352: R Markdown output generation  (rstudio, readme, output code, knitr, rendering, pdf rstudio,)
+P353: Debugging and breakpoint issues  (user code, tipkit, external code, usage, runtime, execution,)
+P354: GORM ORM usage and migrations  (gorm, mongodb, mysql, github.com, data browser, postgres, db)
+P355: Character encoding and decoding  (python code, code page, text python, data trying, error code)
+P356: YouTube Data API v3  (api, s api, data api, api v3, api python, api website, v3 ap)
+P357: Apple audio framework issues  (ios, midi, working apple, t web, pcm, apple, macos using, us)
+P358: Spring Integration configuration  (tibco, integration using, integration spring, java spring, i)
+P359: AWS RDS database access  (database, dms, instance access, multiple db, mysql, database)
+P360: Database model field access  (mvc, api web, app problem, hasn t, includes, field model, ca)
+P361: Prolog logic and execution  (program, command working, issue running, problem issue, turb)
+P362: Java SOAP and JAXB configuration  (java, webservice, code generated, soap api, soap web, plugin)
+P363: macOS application configuration  (local python, os java, errors macos, mac using, mac terminal)
+P364: ELK stack log processing  (api endpoints, kibana, processing, applications logs, cluste)
+P365: Quarto document customization  (use filter, rstudio, kableextra, rendering, yaml, desmos, r,)
+P366: Bioinformatics data processing  (ea, data getting, package, ami, issue problems, visualizing,)
+P367: Prometheus query and metric manipulation  (using python, script possible, http api, export, expose cust)
+P368: ANTLR parser and lexer issues  (file compiled, make python, arithmetic, analyzer, handling d)
+P369: YOLO model setup and usage  (torch, nano, cuda, frames using, array use, zeroes, named to)
+P370: ROS configuration and deployment  (toolbox, documentation, python project, ros, workspace, impl)
+P371: Tic Tac Toe game logic  (program, java x, calculating, intrinsics, input java, java t)
+P372: Azure Service Bus operations  (azure, sdk azure, js azure, test azure, consume azure, mules)
+P373: IIS configuration and routing  (frontend backend, application, backend app, apache server, i)
+P374: SAP development and integration  (cloud, application vs, commerce cloud, adobe, tooling, cloud)
+P375: LINQ grouping and joining in C#  (c#, generic, join, dynamically using, iqueryable, ip using, )
+P376: Spring Cloud Gateway configuration and errors  (api gateway, config, instance application, microservice, err)
+P377: HTML table formatting  (inside existing, repeatable, make, td, contents, columns, ta)
+P378: Azure Data Factory pipeline  (snowflake, repository use, adf pipeline, using adf, db data,)
+P379: Angular unit testing  (angular, jest, angular custom, functions multiple, tests, te)
+P380: gRPC client API usage  (working java, client api, java integration, dos, client, int)
+P381: Perl script debugging and errors  (perl, dbi, script, mysql client, modules, use code, cgi, fun)
+P382: Android ViewModel lifecycle  (kotlin, android kotlin, android, create android, guice, appl)
+P383: Appium mobile automation troubleshooting  (ios, ios native, ionic app, webdriverio, mobile, application)
+P384: XML file parsing and extraction  (import just, row multiple, processing, elements, xml files, )
+P385: Apache Cassandra operations  (db spring, table spring, spring data, compatability, keyspac)
+P386: SSIS package development  (ado.net, sql, specific excel, package, package project, sql )
+P387: Supabase authentication and RLS  (data usefetch, link works, supabase, vercel, auth, supabase )
+P388: Redux Toolkit state management  (toolkit, toolkit query, im using, parameters url, query read)
+P389: Flutter Stack widget manipulation  (interface used, having issues, having issue, widgets, string)
+P390: SQL Stored Procedure development  (sql, execute dynamic, run query, execute, proc, query work, )
+P391: Sphinx configuration and customization  (module use, sphinx, custom templates, output version, extern)
+P392: Postman request and variable management  (code generated, use api, api working, fails python, applicat)
+P393: GKE cluster configuration  (api spring, spark operator, gcp, cluster using, cloud, endpo)
+P394: Google Speech API in Python  (work python, api generate, api, tortoise, script mac, packag)
+P395: React TypeScript typing  (react, react bootstrap, typescript, interface, tsx, t react,)
+P396: Python regex matching and search  (python, python using, python python, string python, python f)
+P397: Shell script execution  (script, gnu, executable, bin, shell, terminal works, local b)
+P398: Python function scope and variable access  (python, python integration, python python, py, inside python)
+P399: eBPF program development  (io, program, interfaces, interface, probe, script automatica)
+P400: LDAP authentication and configuration  (multitenancy, servers, apache, configs, hydra, dap, cli git,)
+P401: Laravel Vue integration  (vue, js, npm, laravel, using laravel, laravel app, js vue, l)
+P402: ETL data transformation  (jdbc, data mulesoft, etl, mulesoft, anypoint studio, kettle,)
+P403: WebSocket connection troubleshooting  (backend, chrome web, connections, web extension, python java)
+P404: RealityKit and SceneKit development  (image xcode, ios, programmatically, animation, shader, swift)
+P405: Python PIL image file operations  (python, import, files python, issue python, django project, )
+P406: AG Grid configuration and behavior  (react, aurelia, aggrid, syncfusion, twice react, ag-grid, ej)
+P407: Laravel Blade and Controller  (class laravel, use laravel, code page, work laravel, laravel)
+P408: Virtual Machine configuration  (rest apis, device access, ip, deployment, ips, machines pyth)
+P409: C# async Task patterns  (c#, c# application, net sdk, application isn, implementation)
+P410: Android app notifications and settings  (app, settings, icon, app try, api s, app adding, permissions)
+P411: Python Turtle graphics drawing  (python, graphics, helpers, code javascript, scratch, turtle,)
+P412: Blazor Server Authentication  (backend api, core blazor, api blazor, net blazor, core di, d)
+P413: VS Code Docker container issues  (code, developer studio, visual studio, studio, vs, container)
+P414: Spring Boot testing and configuration  (integration, containers, application multiple, spring, test )
+P415: MySQL MariaDB connection errors  (database server, db, red hat, db server, mysql, mysql server)
+P416: Groovy scripting issues  (script, intellij, intellij idea, code does, flowfile, proper)
+P417: Ballerina language usage  (api documentation, service access, plugin working, windows u)
+P418: TypeScript module resolution  (custom library, modules, module, es, typescript, commonmain,)
+P419: Salesforce API integration  (apex toolkit, rest api, apex, api integration, node modules,)
+P420: C# Cryptography implementation  (c#, csharp, implementing java, code delphi, sha256, issue c#)
+P421: JAX compilation and optimization  (compiled using, configuration error, dtype, functions, unkno)
+P422: Drizzle ORM PostgreSQL usage  (postgres, migrations, string postgres, drizzle-kit, local db)
+P423: GitHub Copilot in IDEs  (code, github, public code, vs, bitbucket, visual studio, cod)
+P424: Class interface implementation  (implementation, implementing, methods, interfaces, implement)
+P425: SvelteKit configuration and rendering  (webapp access, vercel, algolia, javascript client, pusher, a)
+P426: XAML data binding and layout  (code generated, code works, datatrigger, inside custom, sync)
+P427: Android Room database operations  (database, db, autogenerated, databse, database using, data d)
+P428: Spring Kafka configuration and management  (configuration, turn azure, spring boot, outside docker, appl)
+P429: HTML5 video playback and controls  (code work, javascript chrome, stuck code, controls, configur)
+P430: Dependency Injection patterns  (architecture, core s, repository, service provider, enhancem)
+P431: R spatial data manipulation  (r does, package, using tidyverse, api r, service api, parall)
+P432: iOS Safari layout and animation bugs  (chrome, webkit, mobile, working ios, error appears, ios, saf)
+P433: WiX Toolset Installer creation  (programs, digital, infos, dialogs, runtime using, net, party)
+P434: MathJax rendering configuration  (github, squarespace, examples, tables does, structures, mult)
+P435: NET Framework build and reference errors  (c#, frameworks, system.runtime, library code, assembly, netf)
+P436: SonarQube error troubleshooting  (sonarqube, plugins, java, codebase, integration tests, proje)
+P437: Streamlit application development  (windows using, google collab, app apply, collab, browsers, m)
+437 Themen benannt, davon 1 „unclear“, ungültig 0
+[02.12. 23:09:22] === check post
+  themen-check-alle-post/qwen: 25/4360 (2.1 s je Eintrag)
+  themen-check-alle-post/qwen: 50/4360 (2.1 s je Eintrag)
+  themen-check-alle-post/qwen: 75/4360 (2.1 s je Eintrag)
+  themen-check-alle-post/qwen: 100/4360 (2.1 s je Eintrag)
+  themen-check-alle-post/qwen: 125/4360 (2.1 s je Eintrag)
+  themen-check-alle-post/qwen: 150/4360 (2.1 s je Eintrag)
+  themen-check-alle-post/qwen: 175/4360 (2.1 s je Eintrag)
+  themen-check-alle-post/qwen: 200/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 225/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 250/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 275/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 300/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 325/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 350/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 375/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 400/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 425/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 450/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 475/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 500/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 525/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 550/4360 (1.9 s je Eintrag)
+  themen-check-alle-post/qwen: 575/4360 (1.9 s je Eintrag)
+  themen-check-alle-post/qwen: 600/4360 (1.9 s je Eintrag)
+  themen-check-alle-post/qwen: 625/4360 (1.9 s je Eintrag)
+  themen-check-alle-post/qwen: 650/4360 (1.9 s je Eintrag)
+  themen-check-alle-post/qwen: 675/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 700/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 725/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 750/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 775/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 800/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 825/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 850/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 875/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 900/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 925/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 950/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 975/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 1000/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 1025/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 1050/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 1075/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 1100/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 1125/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 1150/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 1175/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 1200/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 1225/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 1250/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 1275/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 1300/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 1325/4360 (2.0 s je Eintrag)
+  themen-check-alle-post/qwen: 1350/4360 (2.1 s je Eintrag)
+  themen-check-alle-post/qwen: 1375/4360 (2.1 s je Eintrag)
+  themen-check-alle-post/qwen: 1400/4360 (2.1 s je Eintrag)
+  themen-check-alle-post/qwen: 1425/4360 (2.1 s je Eintrag)
+  themen-check-alle-post/qwen: 1450/4360 (2.1 s je Eintrag)
+  themen-check-alle-post/qwen: 1475/4360 (2.1 s je Eintrag)
+  themen-check-alle-post/qwen: 1500/4360 (2.1 s je Eintrag)
+  themen-check-alle-post/qwen: 1525/4360 (2.1 s je Eintrag)
+  themen-check-alle-post/qwen: 1550/4360 (2.1 s je Eintrag)
+  themen-check-alle-post/qwen: 1575/4360 (2.1 s je Eintrag)
+  themen-check-alle-post/qwen: 1600/4360 (2.1 s je Eintrag)
+  themen-check-alle-post/qwen: 1625/4360 (2.1 s je Eintrag)
+  themen-check-alle-post/qwen: 1650/4360 (2.2 s je Eintrag)
+  themen-check-alle-post/qwen: 1675/4360 (2.2 s je Eintrag)
+  themen-check-alle-post/qwen: 1700/4360 (2.2 s je Eintrag)
+  themen-check-alle-post/qwen: 1725/4360 (2.2 s je Eintrag)
+  themen-check-alle-post/qwen: 1750/4360 (2.2 s je Eintrag)
+  themen-check-alle-post/qwen: 1775/4360 (2.2 s je Eintrag)
+  themen-check-alle-post/qwen: 1800/4360 (2.2 s je Eintrag)
+  themen-check-alle-post/qwen: 1825/4360 (2.2 s je Eintrag)
+  themen-check-alle-post/qwen: 1850/4360 (2.2 s je Eintrag)
+  themen-check-alle-post/qwen: 1875/4360 (2.2 s je Eintrag)
+  themen-check-alle-post/qwen: 1900/4360 (2.2 s je Eintrag)
+  themen-check-alle-post/qwen: 1925/4360 (2.2 s je Eintrag)
+  themen-check-alle-post/qwen: 1950/4360 (2.2 s je Eintrag)
+  themen-check-alle-post/qwen: 1975/4360 (2.2 s je Eintrag)
+  themen-check-alle-post/qwen: 2000/4360 (2.2 s je Eintrag)
+  themen-check-alle-post/qwen: 2025/4360 (2.2 s je Eintrag)
+  themen-check-alle-post/qwen: 2050/4360 (2.2 s je Eintrag)
+  themen-check-alle-post/qwen: 2075/4360 (2.2 s je Eintrag)
+  themen-check-alle-post/qwen: 2100/4360 (2.3 s je Eintrag)
+  themen-check-alle-post/qwen: 2125/4360 (2.3 s je Eintrag)
+  themen-check-alle-post/qwen: 2150/4360 (2.3 s je Eintrag)
+  themen-check-alle-post/qwen: 2175/4360 (2.3 s je Eintrag)
+  themen-check-alle-post/qwen: 2200/4360 (2.3 s je Eintrag)
+  themen-check-alle-post/qwen: 2225/4360 (2.3 s je Eintrag)
+  themen-check-alle-post/qwen: 2250/4360 (2.3 s je Eintrag)
+  themen-check-alle-post/qwen: 2275/4360 (2.3 s je Eintrag)
+  themen-check-alle-post/qwen: 2300/4360 (2.3 s je Eintrag)
+  themen-check-alle-post/qwen: 2325/4360 (2.3 s je Eintrag)
+  themen-check-alle-post/qwen: 2350/4360 (2.3 s je Eintrag)
+  themen-check-alle-post/qwen: 2375/4360 (2.3 s je Eintrag)
+  themen-check-alle-post/qwen: 2400/4360 (2.3 s je Eintrag)
+  themen-check-alle-post/qwen: 2425/4360 (2.3 s je Eintrag)
+  themen-check-alle-post/qwen: 2450/4360 (2.3 s je Eintrag)
+  themen-check-alle-post/qwen: 2475/4360 (2.3 s je Eintrag)
+  themen-check-alle-post/qwen: 2500/4360 (2.3 s je Eintrag)
+  themen-check-alle-post/qwen: 2525/4360 (2.3 s je Eintrag)
+  themen-check-alle-post/qwen: 2550/4360 (2.3 s je Eintrag)
+  themen-check-alle-post/qwen: 2575/4360 (2.3 s je Eintrag)
+  themen-check-alle-post/qwen: 2600/4360 (2.3 s je Eintrag)
+  themen-check-alle-post/qwen: 2625/4360 (2.3 s je Eintrag)
+  themen-check-alle-post/qwen: 2650/4360 (2.3 s je Eintrag)
+  themen-check-alle-post/qwen: 2675/4360 (2.3 s je Eintrag)
+  themen-check-alle-post/qwen: 2700/4360 (2.3 s je Eintrag)
+  themen-check-alle-post/qwen: 2725/4360 (2.3 s je Eintrag)
+  themen-check-alle-post/qwen: 2750/4360 (2.3 s je Eintrag)
+  themen-check-alle-post/qwen: 2775/4360 (2.4 s je Eintrag)
+  themen-check-alle-post/qwen: 2800/4360 (2.4 s je Eintrag)
+  themen-check-alle-post/qwen: 2825/4360 (2.4 s je Eintrag)
+  themen-check-alle-post/qwen: 2850/4360 (2.4 s je Eintrag)
+  themen-check-alle-post/qwen: 2875/4360 (2.4 s je Eintrag)
+  themen-check-alle-post/qwen: 2900/4360 (2.4 s je Eintrag)
+  themen-check-alle-post/qwen: 2925/4360 (2.4 s je Eintrag)
+  themen-check-alle-post/qwen: 2950/4360 (2.4 s je Eintrag)
+  themen-check-alle-post/qwen: 2975/4360 (2.4 s je Eintrag)
+  themen-check-alle-post/qwen: 3000/4360 (2.4 s je Eintrag)
+  themen-check-alle-post/qwen: 3025/4360 (2.4 s je Eintrag)
+  themen-check-alle-post/qwen: 3050/4360 (2.4 s je Eintrag)
+  themen-check-alle-post/qwen: 3075/4360 (2.4 s je Eintrag)
+  themen-check-alle-post/qwen: 3100/4360 (2.4 s je Eintrag)
+  themen-check-alle-post/qwen: 3125/4360 (2.4 s je Eintrag)
+  themen-check-alle-post/qwen: 3150/4360 (2.4 s je Eintrag)
+  themen-check-alle-post/qwen: 3175/4360 (2.4 s je Eintrag)
+  themen-check-alle-post/qwen: 3200/4360 (2.4 s je Eintrag)
+  themen-check-alle-post/qwen: 3225/4360 (2.4 s je Eintrag)
+  themen-check-alle-post/qwen: 3250/4360 (2.4 s je Eintrag)
+  themen-check-alle-post/qwen: 3275/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 3300/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 3325/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 3350/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 3375/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 3400/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 3425/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 3450/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 3475/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 3500/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 3525/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 3550/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 3575/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 3600/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 3625/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 3650/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 3675/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 3700/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 3725/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 3750/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 3775/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 3800/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 3825/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 3850/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 3875/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 3900/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 3925/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 3950/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 3975/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 4000/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 4025/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 4050/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 4075/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 4100/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 4125/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 4150/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 4175/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 4200/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 4225/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 4250/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 4275/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 4300/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 4325/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 4350/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/qwen: 4360/4360 (2.5 s je Eintrag)
+  themen-check-alle-post/phi: 25/4360 (4.6 s je Eintrag)
+  themen-check-alle-post/phi: 50/4360 (4.4 s je Eintrag)
+  themen-check-alle-post/phi: 75/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 100/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 125/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 150/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 175/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 200/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 225/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 250/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 275/4360 (4.2 s je Eintrag)
+  themen-check-alle-post/phi: 300/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 325/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 350/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 375/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 400/4360 (4.2 s je Eintrag)
+  themen-check-alle-post/phi: 425/4360 (4.2 s je Eintrag)
+  themen-check-alle-post/phi: 450/4360 (4.2 s je Eintrag)
+  themen-check-alle-post/phi: 475/4360 (4.2 s je Eintrag)
+  themen-check-alle-post/phi: 500/4360 (4.2 s je Eintrag)
+  themen-check-alle-post/phi: 525/4360 (4.2 s je Eintrag)
+  themen-check-alle-post/phi: 550/4360 (4.2 s je Eintrag)
+  themen-check-alle-post/phi: 575/4360 (4.2 s je Eintrag)
+  themen-check-alle-post/phi: 600/4360 (4.2 s je Eintrag)
+  themen-check-alle-post/phi: 625/4360 (4.2 s je Eintrag)
+  themen-check-alle-post/phi: 650/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 675/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 700/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 725/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 750/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 775/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 800/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 825/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 850/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 875/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 900/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 925/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 950/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 975/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1000/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1025/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1050/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1075/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1100/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1125/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1150/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1175/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1200/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1225/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1250/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1275/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1300/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1325/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1350/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1375/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1400/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1425/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1450/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1475/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1500/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1525/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1550/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1575/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1600/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1625/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1650/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1675/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1700/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1725/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1750/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1775/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1800/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1825/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1850/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1875/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1900/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1925/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1950/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 1975/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2000/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2025/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2050/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2075/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2100/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2125/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2150/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2175/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2200/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2225/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2250/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2275/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2300/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2325/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2350/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2375/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2400/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2425/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2450/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2475/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2500/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2525/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2550/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2575/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2600/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2625/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2650/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2675/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2700/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2725/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2750/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2775/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2800/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2825/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2850/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2875/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2900/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2925/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2950/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 2975/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3000/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3025/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3050/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3075/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3100/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3125/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3150/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3175/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3200/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3225/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3250/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3275/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3300/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3325/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3350/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3375/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3400/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3425/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3450/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3475/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3500/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3525/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3550/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3575/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3600/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3625/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3650/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3675/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3700/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3725/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3750/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3775/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3800/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3825/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3850/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3875/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3900/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3925/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3950/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 3975/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 4000/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 4025/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 4050/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 4075/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 4100/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 4125/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 4150/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 4175/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 4200/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 4225/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 4250/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 4275/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 4300/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 4325/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 4350/4360 (4.3 s je Eintrag)
+  themen-check-alle-post/phi: 4360/4360 (4.3 s je Eintrag)
+# themen-check-alle-post – Übereinstimmung der Modelle
+
+Erzeugt: 03.12.2026 07:22 · Prompt `themen_check` (5a98416fb83c) · Modelle: qwen3.5:9b, phi4:14b
+
+- Einträge: 4360 (ungültig: 0)
+- Cohens Kappa: **0.64** [0.62; 0.66] (substanziell), Übereinstimmung 82%
+
+Verteilung:
+
+| Kategorie | qwen | phi |
+|---|---|---|
+| yes | 2322 | 2281 |
+| no | 2038 | 2079 |
+
+Kreuztabelle (Zeilen qwen, Spalten phi):
+
+| | yes | no |
+|---|---|---|
+| yes | 1908 | 414 |
+| no | 373 | 1665 |
+
+[03.12. 07:22:38] === ki-themen
+  ki-thema-alle-haupt/qwen: 25/431 (2.2 s je Eintrag)
+  ki-thema-alle-haupt/qwen: 50/431 (2.0 s je Eintrag)
+  ki-thema-alle-haupt/qwen: 75/431 (2.0 s je Eintrag)
+  ki-thema-alle-haupt/qwen: 100/431 (2.0 s je Eintrag)
+  ki-thema-alle-haupt/qwen: 125/431 (2.0 s je Eintrag)
+  ki-thema-alle-haupt/qwen: 150/431 (2.0 s je Eintrag)
+  ki-thema-alle-haupt/qwen: 175/431 (2.0 s je Eintrag)
+  ki-thema-alle-haupt/qwen: 200/431 (2.0 s je Eintrag)
+  ki-thema-alle-haupt/qwen: 225/431 (2.0 s je Eintrag)
+  ki-thema-alle-haupt/qwen: 250/431 (2.0 s je Eintrag)
+  ki-thema-alle-haupt/qwen: 275/431 (2.0 s je Eintrag)
+  ki-thema-alle-haupt/qwen: 300/431 (2.0 s je Eintrag)
+  ki-thema-alle-haupt/qwen: 325/431 (2.0 s je Eintrag)
+  ki-thema-alle-haupt/qwen: 350/431 (2.0 s je Eintrag)
+  ki-thema-alle-haupt/qwen: 375/431 (2.0 s je Eintrag)
+  ki-thema-alle-haupt/qwen: 400/431 (2.0 s je Eintrag)
+  ki-thema-alle-haupt/qwen: 425/431 (2.0 s je Eintrag)
+  ki-thema-alle-haupt/qwen: 431/431 (2.0 s je Eintrag)
+  ki-thema-alle-haupt/phi: 25/431 (5.1 s je Eintrag)
+  ki-thema-alle-haupt/phi: 50/431 (5.0 s je Eintrag)
+  ki-thema-alle-haupt/phi: 75/431 (5.0 s je Eintrag)
+  ki-thema-alle-haupt/phi: 100/431 (5.0 s je Eintrag)
+  ki-thema-alle-haupt/phi: 125/431 (5.0 s je Eintrag)
+  ki-thema-alle-haupt/phi: 150/431 (5.0 s je Eintrag)
+  ki-thema-alle-haupt/phi: 175/431 (5.0 s je Eintrag)
+  ki-thema-alle-haupt/phi: 200/431 (5.0 s je Eintrag)
+  ki-thema-alle-haupt/phi: 225/431 (5.0 s je Eintrag)
+  ki-thema-alle-haupt/phi: 250/431 (5.0 s je Eintrag)
+  ki-thema-alle-haupt/phi: 275/431 (5.0 s je Eintrag)
+  ki-thema-alle-haupt/phi: 300/431 (5.0 s je Eintrag)
+  ki-thema-alle-haupt/phi: 325/431 (5.0 s je Eintrag)
+  ki-thema-alle-haupt/phi: 350/431 (5.0 s je Eintrag)
+  ki-thema-alle-haupt/phi: 375/431 (5.0 s je Eintrag)
+  ki-thema-alle-haupt/phi: 400/431 (5.0 s je Eintrag)
+  ki-thema-alle-haupt/phi: 425/431 (5.0 s je Eintrag)
+  ki-thema-alle-haupt/phi: 431/431 (5.0 s je Eintrag)
+[03.12. 08:12:37] ki-themen haupt: 0 von 431 Themen als KI eingestuft
+  ki-thema-alle-post/qwen: 25/437 (2.0 s je Eintrag)
+  ki-thema-alle-post/qwen: 50/437 (2.0 s je Eintrag)
+  ki-thema-alle-post/qwen: 75/437 (2.0 s je Eintrag)
+  ki-thema-alle-post/qwen: 100/437 (2.0 s je Eintrag)
+  ki-thema-alle-post/qwen: 125/437 (2.0 s je Eintrag)
+  ki-thema-alle-post/qwen: 150/437 (2.0 s je Eintrag)
+  ki-thema-alle-post/qwen: 175/437 (2.0 s je Eintrag)
+  ki-thema-alle-post/qwen: 200/437 (2.0 s je Eintrag)
+  ki-thema-alle-post/qwen: 225/437 (2.0 s je Eintrag)
+  ki-thema-alle-post/qwen: 250/437 (2.0 s je Eintrag)
+  ki-thema-alle-post/qwen: 275/437 (2.0 s je Eintrag)
+  ki-thema-alle-post/qwen: 300/437 (2.0 s je Eintrag)
+  ki-thema-alle-post/qwen: 325/437 (2.0 s je Eintrag)
+  ki-thema-alle-post/qwen: 350/437 (2.0 s je Eintrag)
+  ki-thema-alle-post/qwen: 375/437 (2.0 s je Eintrag)
+  ki-thema-alle-post/qwen: 400/437 (2.0 s je Eintrag)
+  ki-thema-alle-post/qwen: 425/437 (2.0 s je Eintrag)
+  ki-thema-alle-post/qwen: 437/437 (2.0 s je Eintrag)
+  ki-thema-alle-post/phi: 25/437 (5.0 s je Eintrag)
+  ki-thema-alle-post/phi: 50/437 (4.9 s je Eintrag)
+  ki-thema-alle-post/phi: 75/437 (4.9 s je Eintrag)
+  ki-thema-alle-post/phi: 100/437 (5.0 s je Eintrag)
+  ki-thema-alle-post/phi: 125/437 (4.9 s je Eintrag)
+  ki-thema-alle-post/phi: 150/437 (4.9 s je Eintrag)
+  ki-thema-alle-post/phi: 175/437 (4.9 s je Eintrag)
+  ki-thema-alle-post/phi: 200/437 (4.9 s je Eintrag)
+  ki-thema-alle-post/phi: 225/437 (4.9 s je Eintrag)
+  ki-thema-alle-post/phi: 250/437 (4.9 s je Eintrag)
+  ki-thema-alle-post/phi: 275/437 (4.9 s je Eintrag)
+  ki-thema-alle-post/phi: 300/437 (4.9 s je Eintrag)
+  ki-thema-alle-post/phi: 325/437 (4.9 s je Eintrag)
+  ki-thema-alle-post/phi: 350/437 (4.9 s je Eintrag)
+  ki-thema-alle-post/phi: 375/437 (4.9 s je Eintrag)
+  ki-thema-alle-post/phi: 400/437 (4.9 s je Eintrag)
+  ki-thema-alle-post/phi: 425/437 (4.9 s je Eintrag)
+  ki-thema-alle-post/phi: 437/437 (4.9 s je Eintrag)
+[03.12. 09:03:21] ki-themen post: 5 von 437 Themen als KI eingestuft
+[03.12. 09:03:21] === fit minilm
+W1203 09:03:25.553000 7671 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+[03.12. 09:03:28] fit minilm: 1291695 Titel, minilm, seed 20261116, min_cluster_size 646
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 11156.50it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-03 09:03:29,353 - BERTopic - Dimensionality - Fitting the dimensionality reduction algorithm
+UMAP(angular_rp_forest=True, metric='cosine', min_dist=0.0, n_components=5, n_jobs=1, random_state=20261116, verbose=True)
+Thu Dec  3 09:03:29 2026 Construct fuzzy simplicial set
+Thu Dec  3 09:03:29 2026 Finding Nearest Neighbors
+Thu Dec  3 09:03:29 2026 Using PyNNDescent with 0.5.x settings to find nearest neighbors (RINND not used: RINND >= 0.3.1 is not installed)
+Thu Dec  3 09:03:31 2026 Building RP forest with 62 trees
+Thu Dec  3 09:04:42 2026 NN descent for 20 iterations
+	 1  /  20
+	 2  /  20
+	 3  /  20
+	 4  /  20
+	 5  /  20
+	Stopping threshold met -- exiting after 5 iterations
+Thu Dec  3 09:06:36 2026 Finished Nearest Neighbor Search
+Thu Dec  3 09:06:40 2026 Construct embedding
+Thu Dec  3 09:06:40 2026 Checking components for spectral layout...
+Thu Dec  3 09:06:41 2026 Computing Laplacian...
+Thu Dec  3 09:06:42 2026 Computing Eigenvectors...
+Thu Dec  3 09:13:40 2026 Eigenvectors computed, ordering them...
+Epochs completed:   0%|            0/200 [00:00]Epochs completed:   0%|            1/200 [00:00]Epochs completed:   1%|            2/200 [00:00]Epochs completed:   2%| ▏          3/200 [00:02]Epochs completed:   2%| ▏          4/200 [00:03]Epochs completed:   2%| ▎          5/200 [00:05]Epochs completed:   3%| ▎          6/200 [00:07]Epochs completed:   4%| ▎          7/200 [00:10]Epochs completed:   4%| ▍          8/200 [00:12]Epochs completed:   4%| ▍          9/200 [00:14]Epochs completed:   5%| ▌          10/200 [00:17]Epochs completed:   6%| ▌          11/200 [00:19]Epochs completed:   6%| ▌          12/200 [00:21]Epochs completed:   6%| ▋          13/200 [00:23]Epochs completed:   7%| ▋          14/200 [00:26]Epochs completed:   8%| ▊          15/200 [00:28]Epochs completed:   8%| ▊          16/200 [00:30]Epochs completed:   8%| ▊          17/200 [00:33]Epochs completed:   9%| ▉          18/200 [00:35]Epochs completed:  10%| ▉          19/200 [00:37]Epochs completed:  10%| █          20/200 [00:40]Epochs completed:  10%| █          21/200 [00:42]Epochs completed:  11%| █          22/200 [00:44]Epochs completed:  12%| █▏         23/200 [00:47]Epochs completed:  12%| █▏         24/200 [00:49]Epochs completed:  12%| █▎         25/200 [00:51]Epochs completed:  13%| █▎         26/200 [00:54]Epochs completed:  14%| █▎         27/200 [00:56]Epochs completed:  14%| █▍         28/200 [00:58]Epochs completed:  14%| █▍         29/200 [01:01]Epochs completed:  15%| █▌         30/200 [01:03]Epochs completed:  16%| █▌         31/200 [01:05]Epochs completed:  16%| █▌         32/200 [01:08]Epochs completed:  16%| █▋         33/200 [01:10]Epochs completed:  17%| █▋         34/200 [01:12]Epochs completed:  18%| █▊         35/200 [01:15]Epochs completed:  18%| █▊         36/200 [01:17]Epochs completed:  18%| █▊         37/200 [01:19]Epochs completed:  19%| █▉         38/200 [01:22]Epochs completed:  20%| █▉         39/200 [01:24]Epochs completed:  20%| ██         40/200 [01:26]Epochs completed:  20%| ██         41/200 [01:29]Epochs completed:  21%| ██         42/200 [01:31]Epochs completed:  22%| ██▏        43/200 [01:33]Epochs completed:  22%| ██▏        44/200 [01:36]Epochs completed:  22%| ██▎        45/200 [01:38]Epochs completed:  23%| ██▎        46/200 [01:40]Epochs completed:  24%| ██▎        47/200 [01:42]Epochs completed:  24%| ██▍        48/200 [01:45]Epochs completed:  24%| ██▍        49/200 [01:47]Epochs completed:  25%| ██▌        50/200 [01:49]Epochs completed:  26%| ██▌        51/200 [01:52]Epochs completed:  26%| ██▌        52/200 [01:54]Epochs completed:  26%| ██▋        53/200 [01:56]Epochs completed:  27%| ██▋        54/200 [01:59]Epochs completed:  28%| ██▊        55/200 [02:01]Epochs completed:  28%| ██▊        56/200 [02:03]Epochs completed:  28%| ██▊        57/200 [02:06]Epochs completed:  29%| ██▉        58/200 [02:08]Epochs completed:  30%| ██▉        59/200 [02:10]Epochs completed:  30%| ███        60/200 [02:13]Epochs completed:  30%| ███        61/200 [02:15]Epochs completed:  31%| ███        62/200 [02:17]Epochs completed:  32%| ███▏       63/200 [02:20]Epochs completed:  32%| ███▏       64/200 [02:22]Epochs completed:  32%| ███▎       65/200 [02:24]Epochs completed:  33%| ███▎       66/200 [02:26]Epochs completed:  34%| ███▎       67/200 [02:29]Epochs completed:  34%| ███▍       68/200 [02:31]Epochs completed:  34%| ███▍       69/200 [02:33]Epochs completed:  35%| ███▌       70/200 [02:36]Epochs completed:  36%| ███▌       71/200 [02:38]Epochs completed:  36%| ███▌       72/200 [02:40]Epochs completed:  36%| ███▋       73/200 [02:43]Epochs completed:  37%| ███▋       74/200 [02:45]Epochs completed:  38%| ███▊       75/200 [02:47]Epochs completed:  38%| ███▊       76/200 [02:50]Epochs completed:  38%| ███▊       77/200 [02:52]Epochs completed:  39%| ███▉       78/200 [02:54]Epochs completed:  40%| ███▉       79/200 [02:56]Epochs completed:  40%| ████       80/200 [02:59]Epochs completed:  40%| ████       81/200 [03:01]Epochs completed:  41%| ████       82/200 [03:03]Epochs completed:  42%| ████▏      83/200 [03:06]Epochs completed:  42%| ████▏      84/200 [03:08]Epochs completed:  42%| ████▎      85/200 [03:10]Epochs completed:  43%| ████▎      86/200 [03:13]Epochs completed:  44%| ████▎      87/200 [03:15]Epochs completed:  44%| ████▍      88/200 [03:17]Epochs completed:  44%| ████▍      89/200 [03:20]Epochs completed:  45%| ████▌      90/200 [03:22]Epochs completed:  46%| ████▌      91/200 [03:24]Epochs completed:  46%| ████▌      92/200 [03:26]Epochs completed:  46%| ████▋      93/200 [03:29]Epochs completed:  47%| ████▋      94/200 [03:31]Epochs completed:  48%| ████▊      95/200 [03:33]Epochs completed:  48%| ████▊      96/200 [03:36]Epochs completed:  48%| ████▊      97/200 [03:38]Epochs completed:  49%| ████▉      98/200 [03:40]Epochs completed:  50%| ████▉      99/200 [03:43]Epochs completed:  50%| █████      100/200 [03:45]Epochs completed:  50%| █████      101/200 [03:47]Epochs completed:  51%| █████      102/200 [03:49]Epochs completed:  52%| █████▏     103/200 [03:52]Epochs completed:  52%| █████▏     104/200 [03:54]Epochs completed:  52%| █████▎     105/200 [03:56]Epochs completed:  53%| █████▎     106/200 [03:59]Epochs completed:  54%| █████▎     107/200 [04:01]Epochs completed:  54%| █████▍     108/200 [04:03]Epochs completed:  55%| █████▍     109/200 [04:06]Epochs completed:  55%| █████▌     110/200 [04:08]Epochs completed:  56%| █████▌     111/200 [04:10]Epochs completed:  56%| █████▌     112/200 [04:12]Epochs completed:  56%| █████▋     113/200 [04:15]Epochs completed:  57%| █████▋     114/200 [04:17]Epochs completed:  57%| █████▊     115/200 [04:19]Epochs completed:  58%| █████▊     116/200 [04:22]Epochs completed:  58%| █████▊     117/200 [04:24]Epochs completed:  59%| █████▉     118/200 [04:26]Epochs completed:  60%| █████▉     119/200 [04:29]Epochs completed:  60%| ██████     120/200 [04:31]Epochs completed:  60%| ██████     121/200 [04:33]Epochs completed:  61%| ██████     122/200 [04:35]Epochs completed:  62%| ██████▏    123/200 [04:38]Epochs completed:  62%| ██████▏    124/200 [04:40]Epochs completed:  62%| ██████▎    125/200 [04:42]Epochs completed:  63%| ██████▎    126/200 [04:45]Epochs completed:  64%| ██████▎    127/200 [04:47]Epochs completed:  64%| ██████▍    128/200 [04:49]Epochs completed:  64%| ██████▍    129/200 [04:52]Epochs completed:  65%| ██████▌    130/200 [04:54]Epochs completed:  66%| ██████▌    131/200 [04:56]Epochs completed:  66%| ██████▌    132/200 [04:58]Epochs completed:  66%| ██████▋    133/200 [05:01]Epochs completed:  67%| ██████▋    134/200 [05:03]Epochs completed:  68%| ██████▊    135/200 [05:05]Epochs completed:  68%| ██████▊    136/200 [05:08]Epochs completed:  68%| ██████▊    137/200 [05:10]Epochs completed:  69%| ██████▉    138/200 [05:12]Epochs completed:  70%| ██████▉    139/200 [05:15]Epochs completed:  70%| ███████    140/200 [05:17]Epochs completed:  70%| ███████    141/200 [05:19]Epochs completed:  71%| ███████    142/200 [05:21]Epochs completed:  72%| ███████▏   143/200 [05:24]Epochs completed:  72%| ███████▏   144/200 [05:26]Epochs completed:  72%| ███████▎   145/200 [05:28]Epochs completed:  73%| ███████▎   146/200 [05:31]Epochs completed:  74%| ███████▎   147/200 [05:33]Epochs completed:  74%| ███████▍   148/200 [05:35]Epochs completed:  74%| ███████▍   149/200 [05:38]Epochs completed:  75%| ███████▌   150/200 [05:40]Epochs completed:  76%| ███████▌   151/200 [05:42]Epochs completed:  76%| ███████▌   152/200 [05:44]Epochs completed:  76%| ███████▋   153/200 [05:47]Epochs completed:  77%| ███████▋   154/200 [05:49]Epochs completed:  78%| ███████▊   155/200 [05:51]Epochs completed:  78%| ███████▊   156/200 [05:54]Epochs completed:  78%| ███████▊   157/200 [05:56]Epochs completed:  79%| ███████▉   158/200 [05:58]Epochs completed:  80%| ███████▉   159/200 [06:00]Epochs completed:  80%| ████████   160/200 [06:03]Epochs completed:  80%| ████████   161/200 [06:05]Epochs completed:  81%| ████████   162/200 [06:07]Epochs completed:  82%| ████████▏  163/200 [06:10]Epochs completed:  82%| ████████▏  164/200 [06:12]Epochs completed:  82%| ████████▎  165/200 [06:14]Epochs completed:  83%| ████████▎  166/200 [06:17]Epochs completed:  84%| ████████▎  167/200 [06:19]Epochs completed:  84%| ████████▍  168/200 [06:21]Epochs completed:  84%| ████████▍  169/200 [06:24]Epochs completed:  85%| ████████▌  170/200 [06:26]Epochs completed:  86%| ████████▌  171/200 [06:28]Epochs completed:  86%| ████████▌  172/200 [06:30]Epochs completed:  86%| ████████▋  173/200 [06:33]Epochs completed:  87%| ████████▋  174/200 [06:35]Epochs completed:  88%| ████████▊  175/200 [06:37]Epochs completed:  88%| ████████▊  176/200 [06:40]Epochs completed:  88%| ████████▊  177/200 [06:42]Epochs completed:  89%| ████████▉  178/200 [06:44]Epochs completed:  90%| ████████▉  179/200 [06:47]Epochs completed:  90%| █████████  180/200 [06:49]Epochs completed:  90%| █████████  181/200 [06:51]Epochs completed:  91%| █████████  182/200 [06:53]Epochs completed:  92%| █████████▏ 183/200 [06:56]Epochs completed:  92%| █████████▏ 184/200 [06:58]Epochs completed:  92%| █████████▎ 185/200 [07:00]Epochs completed:  93%| █████████▎ 186/200 [07:03]Epochs completed:  94%| █████████▎ 187/200 [07:05]Epochs completed:  94%| █████████▍ 188/200 [07:07]Epochs completed:  94%| █████████▍ 189/200 [07:09]Epochs completed:  95%| █████████▌ 190/200 [07:12]Epochs completed:  96%| █████████▌ 191/200 [07:14]Epochs completed:  96%| █████████▌ 192/200 [07:16]Epochs completed:  96%| █████████▋ 193/200 [07:19]Epochs completed:  97%| █████████▋ 194/200 [07:21]Epochs completed:  98%| █████████▊ 195/200 [07:23]Epochs completed:  98%| █████████▊ 196/200 [07:26]Epochs completed:  98%| █████████▊ 197/200 [07:28]Epochs completed:  99%| █████████▉ 198/200 [07:30]Epochs completed: 100%| █████████▉ 199/200 [07:32]Epochs completed: 100%| ██████████ 200/200 [07:35]Epochs completed: 100%| ██████████ 200/200 [07:35]
+2026-12-03 09:21:18,767 - BERTopic - Dimensionality - Completed ✓
+2026-12-03 09:21:18,776 - BERTopic - Cluster - Start clustering the reduced embeddings
+Thu Dec  3 09:21:16 2026 Finished embedding
+2026-12-03 09:21:50,678 - BERTopic - Cluster - Completed ✓
+2026-12-03 09:21:50,763 - BERTopic - Representation - Fine-tuning topics using representation models.
+2026-12-03 09:22:13,925 - BERTopic - Representation - Completed ✓
+[03.12. 09:22:15] fit minilm: 327 Themen in 19 min
+[03.12. 09:22:16] === fit seed2
+W1203 09:22:20.064000 11606 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+[03.12. 09:22:25] fit seed2: 1291695 Titel, qwen, seed 20261117, min_cluster_size 646
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   0%|          | 1/310 [00:00<01:57,  2.64it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 754.68it/s]
+2026-12-03 09:22:28,214 - BERTopic - Dimensionality - Fitting the dimensionality reduction algorithm
+UMAP(angular_rp_forest=True, metric='cosine', min_dist=0.0, n_components=5, n_jobs=1, random_state=20261117, verbose=True)
+Thu Dec  3 09:22:28 2026 Construct fuzzy simplicial set
+Thu Dec  3 09:22:28 2026 Finding Nearest Neighbors
+Thu Dec  3 09:22:28 2026 Using PyNNDescent with 0.5.x settings to find nearest neighbors (RINND not used: RINND >= 0.3.1 is not installed)
+Thu Dec  3 09:22:29 2026 Building RP forest with 62 trees
+Thu Dec  3 09:25:19 2026 NN descent for 20 iterations
+	 1  /  20
+	 2  /  20
+	 3  /  20
+	Stopping threshold met -- exiting after 3 iterations
+Thu Dec  3 09:28:49 2026 Finished Nearest Neighbor Search
+Thu Dec  3 09:28:53 2026 Construct embedding
+Thu Dec  3 09:28:53 2026 Checking components for spectral layout...
+Thu Dec  3 09:28:54 2026 Computing component meta-layout...
+Thu Dec  3 09:28:56 2026 Checking components for spectral layout...
+Thu Dec  3 09:28:57 2026 Computing Laplacian...
+Thu Dec  3 09:28:58 2026 Computing Eigenvectors...
+Thu Dec  3 09:38:53 2026 Eigenvectors computed, ordering them...
+Thu Dec  3 09:38:53 2026 Checking components for spectral layout...
+Thu Dec  3 09:38:53 2026 Computing Laplacian...
+Thu Dec  3 09:38:53 2026 Computing Eigenvectors...
+Thu Dec  3 09:38:53 2026 Eigenvectors computed, ordering them...
+Epochs completed:   0%|            0/200 [00:00]Epochs completed:   0%|            1/200 [00:00]Epochs completed:   1%|            2/200 [00:00]Epochs completed:   2%| ▏          3/200 [00:02]Epochs completed:   2%| ▏          4/200 [00:03]Epochs completed:   2%| ▎          5/200 [00:05]Epochs completed:   3%| ▎          6/200 [00:07]Epochs completed:   4%| ▎          7/200 [00:09]Epochs completed:   4%| ▍          8/200 [00:11]Epochs completed:   4%| ▍          9/200 [00:14]Epochs completed:   5%| ▌          10/200 [00:16]Epochs completed:   6%| ▌          11/200 [00:18]Epochs completed:   6%| ▌          12/200 [00:20]Epochs completed:   6%| ▋          13/200 [00:22]Epochs completed:   7%| ▋          14/200 [00:24]Epochs completed:   8%| ▊          15/200 [00:27]Epochs completed:   8%| ▊          16/200 [00:29]Epochs completed:   8%| ▊          17/200 [00:31]Epochs completed:   9%| ▉          18/200 [00:33]Epochs completed:  10%| ▉          19/200 [00:36]Epochs completed:  10%| █          20/200 [00:38]Epochs completed:  10%| █          21/200 [00:40]Epochs completed:  11%| █          22/200 [00:42]Epochs completed:  12%| █▏         23/200 [00:45]Epochs completed:  12%| █▏         24/200 [00:47]Epochs completed:  12%| █▎         25/200 [00:49]Epochs completed:  13%| █▎         26/200 [00:51]Epochs completed:  14%| █▎         27/200 [00:54]Epochs completed:  14%| █▍         28/200 [00:56]Epochs completed:  14%| █▍         29/200 [00:58]Epochs completed:  15%| █▌         30/200 [01:00]Epochs completed:  16%| █▌         31/200 [01:03]Epochs completed:  16%| █▌         32/200 [01:05]Epochs completed:  16%| █▋         33/200 [01:07]Epochs completed:  17%| █▋         34/200 [01:09]Epochs completed:  18%| █▊         35/200 [01:12]Epochs completed:  18%| █▊         36/200 [01:14]Epochs completed:  18%| █▊         37/200 [01:16]Epochs completed:  19%| █▉         38/200 [01:18]Epochs completed:  20%| █▉         39/200 [01:21]Epochs completed:  20%| ██         40/200 [01:23]Epochs completed:  20%| ██         41/200 [01:25]Epochs completed:  21%| ██         42/200 [01:28]Epochs completed:  22%| ██▏        43/200 [01:30]Epochs completed:  22%| ██▏        44/200 [01:32]Epochs completed:  22%| ██▎        45/200 [01:34]Epochs completed:  23%| ██▎        46/200 [01:37]Epochs completed:  24%| ██▎        47/200 [01:39]Epochs completed:  24%| ██▍        48/200 [01:41]Epochs completed:  24%| ██▍        49/200 [01:44]Epochs completed:  25%| ██▌        50/200 [01:46]Epochs completed:  26%| ██▌        51/200 [01:48]Epochs completed:  26%| ██▌        52/200 [01:50]Epochs completed:  26%| ██▋        53/200 [01:53]Epochs completed:  27%| ██▋        54/200 [01:55]Epochs completed:  28%| ██▊        55/200 [01:57]Epochs completed:  28%| ██▊        56/200 [02:00]Epochs completed:  28%| ██▊        57/200 [02:02]Epochs completed:  29%| ██▉        58/200 [02:04]Epochs completed:  30%| ██▉        59/200 [02:06]Epochs completed:  30%| ███        60/200 [02:09]Epochs completed:  30%| ███        61/200 [02:11]Epochs completed:  31%| ███        62/200 [02:13]Epochs completed:  32%| ███▏       63/200 [02:16]Epochs completed:  32%| ███▏       64/200 [02:18]Epochs completed:  32%| ███▎       65/200 [02:20]Epochs completed:  33%| ███▎       66/200 [02:22]Epochs completed:  34%| ███▎       67/200 [02:25]Epochs completed:  34%| ███▍       68/200 [02:27]Epochs completed:  34%| ███▍       69/200 [02:29]Epochs completed:  35%| ███▌       70/200 [02:32]Epochs completed:  36%| ███▌       71/200 [02:34]Epochs completed:  36%| ███▌       72/200 [02:36]Epochs completed:  36%| ███▋       73/200 [02:38]Epochs completed:  37%| ███▋       74/200 [02:41]Epochs completed:  38%| ███▊       75/200 [02:43]Epochs completed:  38%| ███▊       76/200 [02:45]Epochs completed:  38%| ███▊       77/200 [02:48]Epochs completed:  39%| ███▉       78/200 [02:50]Epochs completed:  40%| ███▉       79/200 [02:52]Epochs completed:  40%| ████       80/200 [02:54]Epochs completed:  40%| ████       81/200 [02:57]Epochs completed:  41%| ████       82/200 [02:59]Epochs completed:  42%| ████▏      83/200 [03:01]Epochs completed:  42%| ████▏      84/200 [03:04]Epochs completed:  42%| ████▎      85/200 [03:06]Epochs completed:  43%| ████▎      86/200 [03:08]Epochs completed:  44%| ████▎      87/200 [03:10]Epochs completed:  44%| ████▍      88/200 [03:13]Epochs completed:  44%| ████▍      89/200 [03:15]Epochs completed:  45%| ████▌      90/200 [03:17]Epochs completed:  46%| ████▌      91/200 [03:20]Epochs completed:  46%| ████▌      92/200 [03:22]Epochs completed:  46%| ████▋      93/200 [03:24]Epochs completed:  47%| ████▋      94/200 [03:26]Epochs completed:  48%| ████▊      95/200 [03:29]Epochs completed:  48%| ████▊      96/200 [03:31]Epochs completed:  48%| ████▊      97/200 [03:33]Epochs completed:  49%| ████▉      98/200 [03:36]Epochs completed:  50%| ████▉      99/200 [03:38]Epochs completed:  50%| █████      100/200 [03:40]Epochs completed:  50%| █████      101/200 [03:43]Epochs completed:  51%| █████      102/200 [03:45]Epochs completed:  52%| █████▏     103/200 [03:47]Epochs completed:  52%| █████▏     104/200 [03:49]Epochs completed:  52%| █████▎     105/200 [03:52]Epochs completed:  53%| █████▎     106/200 [03:54]Epochs completed:  54%| █████▎     107/200 [03:56]Epochs completed:  54%| █████▍     108/200 [03:59]Epochs completed:  55%| █████▍     109/200 [04:01]Epochs completed:  55%| █████▌     110/200 [04:03]Epochs completed:  56%| █████▌     111/200 [04:05]Epochs completed:  56%| █████▌     112/200 [04:08]Epochs completed:  56%| █████▋     113/200 [04:10]Epochs completed:  57%| █████▋     114/200 [04:12]Epochs completed:  57%| █████▊     115/200 [04:15]Epochs completed:  58%| █████▊     116/200 [04:17]Epochs completed:  58%| █████▊     117/200 [04:19]Epochs completed:  59%| █████▉     118/200 [04:22]Epochs completed:  60%| █████▉     119/200 [04:24]Epochs completed:  60%| ██████     120/200 [04:26]Epochs completed:  60%| ██████     121/200 [04:28]Epochs completed:  61%| ██████     122/200 [04:31]Epochs completed:  62%| ██████▏    123/200 [04:33]Epochs completed:  62%| ██████▏    124/200 [04:35]Epochs completed:  62%| ██████▎    125/200 [04:38]Epochs completed:  63%| ██████▎    126/200 [04:40]Epochs completed:  64%| ██████▎    127/200 [04:42]Epochs completed:  64%| ██████▍    128/200 [04:44]Epochs completed:  64%| ██████▍    129/200 [04:47]Epochs completed:  65%| ██████▌    130/200 [04:49]Epochs completed:  66%| ██████▌    131/200 [04:51]Epochs completed:  66%| ██████▌    132/200 [04:54]Epochs completed:  66%| ██████▋    133/200 [04:56]Epochs completed:  67%| ██████▋    134/200 [04:58]Epochs completed:  68%| ██████▊    135/200 [05:01]Epochs completed:  68%| ██████▊    136/200 [05:03]Epochs completed:  68%| ██████▊    137/200 [05:05]Epochs completed:  69%| ██████▉    138/200 [05:07]Epochs completed:  70%| ██████▉    139/200 [05:10]Epochs completed:  70%| ███████    140/200 [05:12]Epochs completed:  70%| ███████    141/200 [05:14]Epochs completed:  71%| ███████    142/200 [05:17]Epochs completed:  72%| ███████▏   143/200 [05:19]Epochs completed:  72%| ███████▏   144/200 [05:21]Epochs completed:  72%| ███████▎   145/200 [05:24]Epochs completed:  73%| ███████▎   146/200 [05:26]Epochs completed:  74%| ███████▎   147/200 [05:28]Epochs completed:  74%| ███████▍   148/200 [05:30]Epochs completed:  74%| ███████▍   149/200 [05:33]Epochs completed:  75%| ███████▌   150/200 [05:35]Epochs completed:  76%| ███████▌   151/200 [05:37]Epochs completed:  76%| ███████▌   152/200 [05:40]Epochs completed:  76%| ███████▋   153/200 [05:42]Epochs completed:  77%| ███████▋   154/200 [05:44]Epochs completed:  78%| ███████▊   155/200 [05:46]Epochs completed:  78%| ███████▊   156/200 [05:49]Epochs completed:  78%| ███████▊   157/200 [05:51]Epochs completed:  79%| ███████▉   158/200 [05:53]Epochs completed:  80%| ███████▉   159/200 [05:56]Epochs completed:  80%| ████████   160/200 [05:58]Epochs completed:  80%| ████████   161/200 [06:00]Epochs completed:  81%| ████████   162/200 [06:03]Epochs completed:  82%| ████████▏  163/200 [06:05]Epochs completed:  82%| ████████▏  164/200 [06:07]Epochs completed:  82%| ████████▎  165/200 [06:09]Epochs completed:  83%| ████████▎  166/200 [06:12]Epochs completed:  84%| ████████▎  167/200 [06:14]Epochs completed:  84%| ████████▍  168/200 [06:16]Epochs completed:  84%| ████████▍  169/200 [06:19]Epochs completed:  85%| ████████▌  170/200 [06:21]Epochs completed:  86%| ████████▌  171/200 [06:23]Epochs completed:  86%| ████████▌  172/200 [06:26]Epochs completed:  86%| ████████▋  173/200 [06:28]Epochs completed:  87%| ████████▋  174/200 [06:30]Epochs completed:  88%| ████████▊  175/200 [06:32]Epochs completed:  88%| ████████▊  176/200 [06:35]Epochs completed:  88%| ████████▊  177/200 [06:37]Epochs completed:  89%| ████████▉  178/200 [06:39]Epochs completed:  90%| ████████▉  179/200 [06:42]Epochs completed:  90%| █████████  180/200 [06:44]Epochs completed:  90%| █████████  181/200 [06:46]Epochs completed:  91%| █████████  182/200 [06:49]Epochs completed:  92%| █████████▏ 183/200 [06:51]Epochs completed:  92%| █████████▏ 184/200 [06:53]Epochs completed:  92%| █████████▎ 185/200 [06:55]Epochs completed:  93%| █████████▎ 186/200 [06:58]Epochs completed:  94%| █████████▎ 187/200 [07:00]Epochs completed:  94%| █████████▍ 188/200 [07:02]Epochs completed:  94%| █████████▍ 189/200 [07:05]Epochs completed:  95%| █████████▌ 190/200 [07:07]Epochs completed:  96%| █████████▌ 191/200 [07:09]Epochs completed:  96%| █████████▌ 192/200 [07:12]Epochs completed:  96%| █████████▋ 193/200 [07:14]Epochs completed:  97%| █████████▋ 194/200 [07:16]Epochs completed:  98%| █████████▊ 195/200 [07:18]Epochs completed:  98%| █████████▊ 196/200 [07:21]Epochs completed:  98%| █████████▊ 197/200 [07:23]Epochs completed:  99%| █████████▉ 198/200 [07:25]Epochs completed: 100%| █████████▉ 199/200 [07:28]Epochs completed: 100%| ██████████ 200/200 [07:30]Epochs completed: 100%| ██████████ 200/200 [07:30]
+2026-12-03 09:46:34,510 - BERTopic - Dimensionality - Completed ✓
+2026-12-03 09:46:34,520 - BERTopic - Cluster - Start clustering the reduced embeddings
+Thu Dec  3 09:46:24 2026 Finished embedding
+2026-12-03 09:47:01,615 - BERTopic - Cluster - Completed ✓
+2026-12-03 09:47:01,713 - BERTopic - Representation - Fine-tuning topics using representation models.
+2026-12-03 09:48:33,268 - BERTopic - Representation - Completed ✓
+[03.12. 09:48:34] fit seed2: 428 Themen in 26 min
+[03.12. 09:48:36] === fastopic
+W1203 09:48:39.249000 17182 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+2026-12-03 09:48:44,223 - FASTopic - use device: mps
+2026-12-03 09:48:44,262 - FASTopic - Using low memory mode.
+2026-12-03 09:48:44,262 - FASTopic - First fit the model.
+loading train texts:   0%|          | 0/1291695 [00:00<?, ?it/s]loading train texts:   1%|          | 10923/1291695 [00:00<00:11, 109216.82it/s]loading train texts:   2%|▏         | 23301/1291695 [00:00<00:10, 117780.23it/s]loading train texts:   3%|▎         | 35583/1291695 [00:00<00:10, 120079.76it/s]loading train texts:   4%|▎         | 47857/1291695 [00:00<00:10, 121128.41it/s]loading train texts:   5%|▍         | 60269/1291695 [00:00<00:10, 122201.01it/s]loading train texts:   6%|▌         | 72663/1291695 [00:00<00:09, 122791.08it/s]loading train texts:   7%|▋         | 84943/1291695 [00:00<00:09, 122528.07it/s]loading train texts:   8%|▊         | 97196/1291695 [00:00<00:09, 121817.11it/s]loading train texts:   8%|▊         | 109379/1291695 [00:00<00:09, 120903.04it/s]loading train texts:   9%|▉         | 121471/1291695 [00:01<00:09, 120302.68it/s]loading train texts:  10%|█         | 133503/1291695 [00:01<00:09, 119728.29it/s]loading train texts:  11%|█▏        | 145477/1291695 [00:01<00:09, 119345.45it/s]loading train texts:  12%|█▏        | 157413/1291695 [00:01<00:09, 119216.68it/s]loading train texts:  13%|█▎        | 169528/1291695 [00:01<00:09, 119794.65it/s]loading train texts:  14%|█▍        | 181509/1291695 [00:01<00:09, 118907.67it/s]loading train texts:  15%|█▍        | 193402/1291695 [00:01<00:09, 118299.46it/s]loading train texts:  16%|█▌        | 205348/1291695 [00:01<00:09, 118642.62it/s]loading train texts:  17%|█▋        | 217422/1291695 [00:01<00:09, 119267.47it/s]loading train texts:  18%|█▊        | 229720/1291695 [00:01<00:08, 120374.34it/s]loading train texts:  19%|█▊        | 241998/1291695 [00:02<00:08, 121093.43it/s]loading train texts:  20%|█▉        | 254235/1291695 [00:02<00:08, 121474.26it/s]loading train texts:  21%|██        | 266421/1291695 [00:02<00:08, 121589.09it/s]loading train texts:  22%|██▏       | 278630/1291695 [00:02<00:08, 121738.13it/s]loading train texts:  23%|██▎       | 290805/1291695 [00:02<00:08, 121366.86it/s]loading train texts:  23%|██▎       | 302943/1291695 [00:02<00:08, 121119.65it/s]loading train texts:  24%|██▍       | 315056/1291695 [00:02<00:08, 121026.83it/s]loading train texts:  25%|██▌       | 327221/1291695 [00:02<00:07, 121209.31it/s]loading train texts:  26%|██▋       | 339343/1291695 [00:02<00:08, 113399.92it/s]loading train texts:  27%|██▋       | 350785/1291695 [00:02<00:08, 112476.69it/s]loading train texts:  28%|██▊       | 362817/1291695 [00:03<00:08, 114731.83it/s]loading train texts:  29%|██▉       | 374774/1291695 [00:03<00:07, 116140.40it/s]loading train texts:  30%|██▉       | 386712/1291695 [00:03<00:07, 117091.62it/s]loading train texts:  31%|███       | 398786/1291695 [00:03<00:07, 118169.34it/s]loading train texts:  32%|███▏      | 411003/1291695 [00:03<00:07, 119357.27it/s]loading train texts:  33%|███▎      | 423073/1291695 [00:03<00:07, 119753.34it/s]loading train texts:  34%|███▎      | 435136/1291695 [00:03<00:07, 120013.51it/s]loading train texts:  35%|███▍      | 447285/1291695 [00:03<00:07, 120451.66it/s]loading train texts:  36%|███▌      | 459337/1291695 [00:03<00:06, 120440.78it/s]loading train texts:  36%|███▋      | 471386/1291695 [00:03<00:06, 120278.33it/s]loading train texts:  37%|███▋      | 483418/1291695 [00:04<00:06, 119929.79it/s]loading train texts:  38%|███▊      | 495414/1291695 [00:04<00:06, 119543.61it/s]loading train texts:  39%|███▉      | 507371/1291695 [00:04<00:06, 119266.31it/s]loading train texts:  40%|████      | 519299/1291695 [00:04<00:06, 119264.40it/s]loading train texts:  41%|████      | 531227/1291695 [00:04<00:06, 118745.53it/s]loading train texts:  42%|████▏     | 543103/1291695 [00:04<00:06, 118333.69it/s]loading train texts:  43%|████▎     | 554975/1291695 [00:04<00:06, 118447.03it/s]loading train texts:  44%|████▍     | 566821/1291695 [00:04<00:06, 118247.18it/s]loading train texts:  45%|████▍     | 578647/1291695 [00:04<00:06, 118192.80it/s]loading train texts:  46%|████▌     | 590467/1291695 [00:04<00:05, 117806.01it/s]loading train texts:  47%|████▋     | 602248/1291695 [00:05<00:05, 116505.80it/s]loading train texts:  48%|████▊     | 613902/1291695 [00:05<00:05, 116265.55it/s]loading train texts:  48%|████▊     | 625531/1291695 [00:05<00:05, 116193.80it/s]loading train texts:  49%|████▉     | 637152/1291695 [00:05<00:05, 115123.47it/s]loading train texts:  50%|█████     | 648667/1291695 [00:05<00:05, 114726.79it/s]loading train texts:  51%|█████     | 660142/1291695 [00:05<00:05, 114345.72it/s]loading train texts:  52%|█████▏    | 671578/1291695 [00:05<00:05, 113947.89it/s]loading train texts:  53%|█████▎    | 683059/1291695 [00:05<00:05, 114201.73it/s]loading train texts:  54%|█████▍    | 694480/1291695 [00:05<00:05, 114130.02it/s]loading train texts:  55%|█████▍    | 705894/1291695 [00:05<00:05, 113269.14it/s]loading train texts:  56%|█████▌    | 717223/1291695 [00:06<00:05, 112749.33it/s]loading train texts:  56%|█████▋    | 728500/1291695 [00:06<00:05, 112558.13it/s]loading train texts:  57%|█████▋    | 739757/1291695 [00:06<00:04, 112459.54it/s]loading train texts:  58%|█████▊    | 751004/1291695 [00:06<00:04, 112019.78it/s]loading train texts:  59%|█████▉    | 762245/1291695 [00:06<00:04, 112132.71it/s]loading train texts:  60%|█████▉    | 773508/1291695 [00:06<00:04, 112276.47it/s]loading train texts:  61%|██████    | 784758/1291695 [00:06<00:04, 112341.33it/s]loading train texts:  62%|██████▏   | 796069/1291695 [00:06<00:04, 112568.66it/s]loading train texts:  63%|██████▎   | 807327/1291695 [00:06<00:04, 112210.75it/s]loading train texts:  63%|██████▎   | 818549/1291695 [00:06<00:04, 111842.38it/s]loading train texts:  64%|██████▍   | 829825/1291695 [00:07<00:04, 112115.11it/s]loading train texts:  65%|██████▌   | 841037/1291695 [00:07<00:04, 111912.05it/s]loading train texts:  66%|██████▌   | 852229/1291695 [00:07<00:03, 111795.19it/s]loading train texts:  67%|██████▋   | 863409/1291695 [00:07<00:03, 111321.91it/s]loading train texts:  68%|██████▊   | 874542/1291695 [00:07<00:03, 108823.48it/s]loading train texts:  69%|██████▊   | 885513/1291695 [00:07<00:03, 109082.37it/s]loading train texts:  69%|██████▉   | 896574/1291695 [00:07<00:03, 109532.31it/s]loading train texts:  70%|███████   | 907753/1291695 [00:07<00:03, 110201.15it/s]loading train texts:  71%|███████   | 918942/1291695 [00:07<00:03, 110701.40it/s]loading train texts:  72%|███████▏  | 930276/1291695 [00:07<00:03, 111486.84it/s]loading train texts:  73%|███████▎  | 941575/1291695 [00:08<00:03, 111932.31it/s]loading train texts:  74%|███████▍  | 952837/1291695 [00:08<00:03, 112136.80it/s]loading train texts:  75%|███████▍  | 964200/1291695 [00:08<00:02, 112582.91it/s]loading train texts:  76%|███████▌  | 975460/1291695 [00:08<00:02, 112522.39it/s]loading train texts:  76%|███████▋  | 986715/1291695 [00:08<00:02, 112529.57it/s]loading train texts:  77%|███████▋  | 997969/1291695 [00:08<00:02, 111666.81it/s]loading train texts:  78%|███████▊  | 1009138/1291695 [00:08<00:02, 111105.89it/s]loading train texts:  79%|███████▉  | 1020251/1291695 [00:08<00:02, 110521.21it/s]loading train texts:  80%|███████▉  | 1031305/1291695 [00:08<00:02, 109619.68it/s]loading train texts:  81%|████████  | 1042269/1291695 [00:08<00:02, 109114.14it/s]loading train texts:  82%|████████▏ | 1053182/1291695 [00:09<00:02, 108634.44it/s]loading train texts:  82%|████████▏ | 1064115/1291695 [00:09<00:02, 108837.45it/s]loading train texts:  83%|████████▎ | 1075153/1291695 [00:09<00:01, 109294.98it/s]loading train texts:  84%|████████▍ | 1086230/1291695 [00:09<00:01, 109733.31it/s]loading train texts:  85%|████████▍ | 1097414/1291695 [00:09<00:01, 110362.13it/s]loading train texts:  86%|████████▌ | 1108483/1291695 [00:09<00:01, 110458.91it/s]loading train texts:  87%|████████▋ | 1119530/1291695 [00:09<00:01, 110335.69it/s]loading train texts:  88%|████████▊ | 1130565/1291695 [00:09<00:01, 110223.50it/s]loading train texts:  88%|████████▊ | 1141603/1291695 [00:09<00:01, 110267.94it/s]loading train texts:  89%|████████▉ | 1152662/1291695 [00:09<00:01, 110363.88it/s]loading train texts:  90%|█████████ | 1163699/1291695 [00:10<00:01, 110178.48it/s]loading train texts:  91%|█████████ | 1174800/1291695 [00:10<00:01, 110426.76it/s]loading train texts:  92%|█████████▏| 1185894/1291695 [00:10<00:00, 110579.53it/s]loading train texts:  93%|█████████▎| 1196953/1291695 [00:10<00:00, 110083.12it/s]loading train texts:  94%|█████████▎| 1207962/1291695 [00:10<00:00, 109380.07it/s]loading train texts:  94%|█████████▍| 1218902/1291695 [00:10<00:00, 108814.38it/s]loading train texts:  95%|█████████▌| 1229785/1291695 [00:10<00:00, 108144.90it/s]loading train texts:  96%|█████████▌| 1240601/1291695 [00:10<00:00, 107798.59it/s]loading train texts:  97%|█████████▋| 1251382/1291695 [00:10<00:00, 107659.70it/s]loading train texts:  98%|█████████▊| 1262197/1291695 [00:11<00:00, 107805.00it/s]loading train texts:  99%|█████████▊| 1272978/1291695 [00:11<00:00, 107249.32it/s]loading train texts:  99%|█████████▉| 1283704/1291695 [00:11<00:00, 106882.97it/s]loading train texts: 100%|██████████| 1291695/1291695 [00:11<00:00, 114459.73it/s]
+parsing texts:   0%|          | 0/1291695 [00:00<?, ?it/s]parsing texts:   1%|▏         | 18353/1291695 [00:00<00:06, 183526.67it/s]parsing texts:   3%|▎         | 36858/1291695 [00:00<00:06, 184421.55it/s]parsing texts:   4%|▍         | 55301/1291695 [00:00<00:06, 184107.61it/s]parsing texts:   6%|▌         | 73712/1291695 [00:00<00:06, 184094.77it/s]parsing texts:   7%|▋         | 92122/1291695 [00:00<00:06, 183999.18it/s]parsing texts:   9%|▊         | 110525/1291695 [00:00<00:06, 184006.43it/s]parsing texts:  10%|▉         | 128957/1291695 [00:00<00:06, 184108.80it/s]parsing texts:  11%|█▏        | 147372/1291695 [00:00<00:06, 184120.85it/s]parsing texts:  13%|█▎        | 165785/1291695 [00:00<00:06, 184051.22it/s]parsing texts:  14%|█▍        | 184195/1291695 [00:01<00:06, 184064.56it/s]parsing texts:  16%|█▌        | 202602/1291695 [00:01<00:05, 183794.66it/s]parsing texts:  17%|█▋        | 220982/1291695 [00:01<00:05, 182927.99it/s]parsing texts:  19%|█▊        | 239276/1291695 [00:01<00:05, 182914.56it/s]parsing texts:  20%|█▉        | 257569/1291695 [00:01<00:05, 182465.97it/s]parsing texts:  21%|██▏       | 275826/1291695 [00:01<00:05, 182493.73it/s]parsing texts:  23%|██▎       | 294138/1291695 [00:01<00:05, 182681.26it/s]parsing texts:  24%|██▍       | 312407/1291695 [00:01<00:05, 182680.54it/s]parsing texts:  26%|██▌       | 330676/1291695 [00:01<00:05, 182671.93it/s]parsing texts:  27%|██▋       | 348944/1291695 [00:01<00:05, 182364.56it/s]parsing texts:  28%|██▊       | 367257/1291695 [00:02<00:05, 182591.39it/s]parsing texts:  30%|██▉       | 385517/1291695 [00:02<00:04, 182019.28it/s]parsing texts:  31%|███▏      | 403720/1291695 [00:02<00:04, 181930.53it/s]parsing texts:  33%|███▎      | 421914/1291695 [00:02<00:04, 181705.46it/s]parsing texts:  34%|███▍      | 440085/1291695 [00:02<00:04, 181470.57it/s]parsing texts:  35%|███▌      | 458233/1291695 [00:02<00:04, 181228.32it/s]parsing texts:  37%|███▋      | 476356/1291695 [00:02<00:04, 181221.25it/s]parsing texts:  38%|███▊      | 494524/1291695 [00:02<00:04, 181358.01it/s]parsing texts:  40%|███▉      | 512660/1291695 [00:02<00:04, 181104.21it/s]parsing texts:  41%|████      | 530883/1291695 [00:02<00:04, 181440.17it/s]parsing texts:  43%|████▎     | 549028/1291695 [00:03<00:04, 180811.63it/s]parsing texts:  44%|████▍     | 567110/1291695 [00:03<00:04, 180108.58it/s]parsing texts:  45%|████▌     | 585122/1291695 [00:03<00:03, 179585.28it/s]parsing texts:  47%|████▋     | 603082/1291695 [00:03<00:03, 179111.88it/s]parsing texts:  48%|████▊     | 620994/1291695 [00:03<00:03, 178641.29it/s]parsing texts:  49%|████▉     | 638859/1291695 [00:03<00:03, 178291.90it/s]parsing texts:  51%|█████     | 656689/1291695 [00:03<00:03, 177939.09it/s]parsing texts:  52%|█████▏    | 674519/1291695 [00:03<00:03, 178044.18it/s]parsing texts:  54%|█████▎    | 692324/1291695 [00:03<00:03, 178044.32it/s]parsing texts:  55%|█████▍    | 710129/1291695 [00:03<00:03, 177108.06it/s]parsing texts:  56%|█████▋    | 727841/1291695 [00:04<00:03, 176723.62it/s]parsing texts:  58%|█████▊    | 745515/1291695 [00:04<00:03, 176299.75it/s]parsing texts:  59%|█████▉    | 763146/1291695 [00:04<00:03, 176061.15it/s]parsing texts:  60%|██████    | 780753/1291695 [00:04<00:02, 175913.70it/s]parsing texts:  62%|██████▏   | 798403/1291695 [00:04<00:02, 176086.69it/s]parsing texts:  63%|██████▎   | 816012/1291695 [00:04<00:02, 175616.37it/s]parsing texts:  65%|██████▍   | 833574/1291695 [00:04<00:02, 175568.72it/s]parsing texts:  66%|██████▌   | 851132/1291695 [00:04<00:02, 175026.39it/s]parsing texts:  67%|██████▋   | 868636/1291695 [00:04<00:02, 174498.80it/s]parsing texts:  69%|██████▊   | 886087/1291695 [00:04<00:02, 173848.84it/s]parsing texts:  70%|██████▉   | 903473/1291695 [00:05<00:02, 173554.03it/s]parsing texts:  71%|███████▏  | 920829/1291695 [00:05<00:02, 173532.16it/s]parsing texts:  73%|███████▎  | 938183/1291695 [00:05<00:02, 173417.31it/s]parsing texts:  74%|███████▍  | 955525/1291695 [00:05<00:01, 173417.67it/s]parsing texts:  75%|███████▌  | 973015/1291695 [00:05<00:01, 173859.67it/s]parsing texts:  77%|███████▋  | 990402/1291695 [00:05<00:01, 173718.66it/s]parsing texts:  78%|███████▊  | 1007774/1291695 [00:05<00:01, 173535.10it/s]parsing texts:  79%|███████▉  | 1025128/1291695 [00:05<00:01, 173264.63it/s]parsing texts:  81%|████████  | 1042455/1291695 [00:05<00:01, 173204.12it/s]parsing texts:  82%|████████▏ | 1059776/1291695 [00:05<00:01, 173158.71it/s]parsing texts:  83%|████████▎ | 1077152/1291695 [00:06<00:01, 173337.26it/s]parsing texts:  85%|████████▍ | 1094486/1291695 [00:06<00:01, 173224.39it/s]parsing texts:  86%|████████▌ | 1111852/1291695 [00:06<00:01, 173352.73it/s]parsing texts:  87%|████████▋ | 1129188/1291695 [00:06<00:00, 172845.81it/s]parsing texts:  89%|████████▉ | 1146473/1291695 [00:06<00:00, 172692.51it/s]parsing texts:  90%|█████████ | 1163743/1291695 [00:06<00:00, 172613.64it/s]parsing texts:  91%|█████████▏| 1181054/1291695 [00:06<00:00, 172759.70it/s]parsing texts:  93%|█████████▎| 1198331/1291695 [00:06<00:00, 172406.48it/s]parsing texts:  94%|█████████▍| 1215572/1291695 [00:06<00:00, 171454.75it/s]parsing texts:  95%|█████████▌| 1232719/1291695 [00:06<00:00, 168927.91it/s]parsing texts:  97%|█████████▋| 1249620/1291695 [00:07<00:00, 167526.49it/s]parsing texts:  98%|█████████▊| 1266379/1291695 [00:07<00:00, 166303.11it/s]parsing texts:  99%|█████████▉| 1283014/1291695 [00:07<00:00, 164606.16it/s]parsing texts: 100%|██████████| 1291695/1291695 [00:07<00:00, 176993.81it/s]
+/Users/nico/University/Master/Wissensmanagment/Wissensmanagment/.venv/lib/python3.12/site-packages/sklearn/feature_extraction/text.py:527: UserWarning: The parameter 'token_pattern' will not be used since 'tokenizer' is not None'
+  warnings.warn(
+2026-12-03 09:49:04,961 - TopMost - Real vocab size: 10000
+2026-12-03 09:49:04,970 - TopMost - Real training size: 1291695 	 avg length: 5.326
+Training FASTopic:   0%|          | 0/200 [00:00<?, ?it/s]Training FASTopic:   0%|          | 1/200 [01:15<4:10:57, 75.67s/it]Training FASTopic:   1%|          | 2/200 [03:12<5:29:13, 99.77s/it]Training FASTopic:   2%|▏         | 3/200 [05:42<6:43:02, 122.75s/it]Training FASTopic:   2%|▏         | 4/200 [08:20<7:26:35, 136.71s/it]Training FASTopic:   2%|▎         | 5/200 [11:33<8:30:19, 157.02s/it]Training FASTopic:   3%|▎         | 6/200 [14:20<8:39:00, 160.52s/it]Training FASTopic:   4%|▎         | 7/200 [17:16<8:51:51, 165.34s/it]Training FASTopic:   4%|▍         | 8/200 [20:04<8:52:38, 166.45s/it]Training FASTopic:   4%|▍         | 9/200 [23:01<8:59:57, 169.62s/it]2026-12-03 10:14:59,577 - FASTopic - Epoch: 010 loss: 38.594
+Training FASTopic:   5%|▌         | 10/200 [25:54<8:59:54, 170.50s/it]Training FASTopic:   6%|▌         | 11/200 [28:55<9:07:41, 173.87s/it]Training FASTopic:   6%|▌         | 12/200 [31:42<8:58:17, 171.80s/it]Training FASTopic:   6%|▋         | 13/200 [34:49<9:10:10, 176.53s/it]Training FASTopic:   7%|▋         | 14/200 [37:37<8:58:56, 173.85s/it]Training FASTopic:   8%|▊         | 15/200 [40:33<8:58:09, 174.54s/it]Training FASTopic:   8%|▊         | 16/200 [43:37<9:03:24, 177.20s/it]Training FASTopic:   8%|▊         | 17/200 [46:27<8:54:34, 175.27s/it]Training FASTopic:   9%|▉         | 18/200 [49:22<8:50:40, 174.95s/it]Training FASTopic:  10%|▉         | 19/200 [52:17<8:48:09, 175.08s/it]2026-12-03 10:44:44,928 - FASTopic - Epoch: 020 loss: 37.779
+Training FASTopic:  10%|█         | 20/200 [55:39<9:09:18, 183.10s/it]Training FASTopic:  10%|█         | 21/200 [58:34<8:59:12, 180.74s/it]Training FASTopic:  11%|█         | 22/200 [1:01:41<9:01:40, 182.59s/it]Training FASTopic:  12%|█▏        | 23/200 [1:04:32<8:48:11, 179.05s/it]Training FASTopic:  12%|█▏        | 24/200 [1:07:46<8:58:20, 183.52s/it]Training FASTopic:  12%|█▎        | 25/200 [1:10:43<8:49:55, 181.69s/it]Training FASTopic:  13%|█▎        | 26/200 [1:13:41<8:43:57, 180.67s/it]Training FASTopic:  14%|█▎        | 27/200 [1:16:33<8:33:04, 177.94s/it]Training FASTopic:  14%|█▍        | 28/200 [1:19:36<8:34:14, 179.39s/it]Training FASTopic:  14%|█▍        | 29/200 [1:22:38<8:33:42, 180.25s/it]2026-12-03 11:14:53,007 - FASTopic - Epoch: 030 loss: 37.585
+Training FASTopic:  15%|█▌        | 30/200 [1:25:47<8:38:03, 182.85s/it]Training FASTopic:  16%|█▌        | 31/200 [1:28:36<8:23:12, 178.65s/it]Training FASTopic:  16%|█▌        | 32/200 [1:31:33<8:19:09, 178.27s/it]Training FASTopic:  16%|█▋        | 33/200 [1:34:21<8:07:50, 175.27s/it]Training FASTopic:  17%|█▋        | 34/200 [1:37:26<8:12:24, 177.98s/it]Training FASTopic:  18%|█▊        | 35/200 [1:40:17<8:03:52, 175.96s/it]Training FASTopic:  18%|█▊        | 36/200 [1:43:41<8:24:02, 184.41s/it]Training FASTopic:  18%|█▊        | 37/200 [1:46:31<8:09:01, 180.01s/it]Training FASTopic:  19%|█▉        | 38/200 [1:49:26<8:02:14, 178.61s/it]Training FASTopic:  20%|█▉        | 39/200 [1:52:22<7:57:09, 177.82s/it]2026-12-03 11:44:37,090 - FASTopic - Epoch: 040 loss: 37.496
+Training FASTopic:  20%|██        | 40/200 [1:55:31<8:02:59, 181.12s/it]Training FASTopic:  20%|██        | 41/200 [1:58:33<8:00:58, 181.50s/it]Training FASTopic:  21%|██        | 42/200 [2:01:40<8:01:49, 182.97s/it]Training FASTopic:  22%|██▏       | 43/200 [2:04:32<7:50:15, 179.72s/it]Training FASTopic:  22%|██▏       | 44/200 [2:07:25<7:41:56, 177.67s/it]Training FASTopic:  22%|██▎       | 45/200 [2:10:28<7:43:15, 179.33s/it]Training FASTopic:  23%|██▎       | 46/200 [2:13:49<7:56:48, 185.77s/it]Training FASTopic:  24%|██▎       | 47/200 [2:16:34<7:38:20, 179.74s/it]Training FASTopic:  24%|██▍       | 48/200 [2:19:34<7:34:59, 179.60s/it]Training FASTopic:  24%|██▍       | 49/200 [2:22:32<7:30:48, 179.13s/it]2026-12-03 12:14:37,678 - FASTopic - Epoch: 050 loss: 37.434
+Training FASTopic:  25%|██▌       | 50/200 [2:25:32<7:28:19, 179.33s/it]Training FASTopic:  26%|██▌       | 51/200 [2:28:23<7:19:41, 177.06s/it]Training FASTopic:  26%|██▌       | 52/200 [2:31:20<7:16:09, 176.82s/it]Training FASTopic:  26%|██▋       | 53/200 [2:34:23<7:18:13, 178.87s/it]Training FASTopic:  27%|██▋       | 54/200 [2:37:18<7:12:07, 177.59s/it]Training FASTopic:  28%|██▊       | 55/200 [2:40:17<7:10:08, 177.99s/it]Training FASTopic:  28%|██▊       | 56/200 [2:43:15<7:07:31, 178.13s/it]Training FASTopic:  28%|██▊       | 57/200 [2:46:22<7:10:21, 180.57s/it]Training FASTopic:  29%|██▉       | 58/200 [2:49:46<7:24:38, 187.87s/it]Training FASTopic:  30%|██▉       | 59/200 [2:52:47<7:16:30, 185.75s/it]2026-12-03 12:45:31,818 - FASTopic - Epoch: 060 loss: 37.374
+Training FASTopic:  30%|███       | 60/200 [2:56:26<7:36:20, 195.58s/it]Training FASTopic:  30%|███       | 61/200 [3:00:09<7:52:38, 204.02s/it]Training FASTopic:  31%|███       | 62/200 [3:03:14<7:35:52, 198.20s/it]Training FASTopic:  32%|███▏      | 63/200 [3:06:11<7:18:14, 191.93s/it]Training FASTopic:  32%|███▏      | 64/200 [3:09:10<7:06:01, 187.95s/it]Training FASTopic:  32%|███▎      | 65/200 [3:12:11<6:58:10, 185.85s/it]Training FASTopic:  33%|███▎      | 66/200 [3:15:04<6:46:27, 182.00s/it]Training FASTopic:  34%|███▎      | 67/200 [3:18:00<6:39:10, 180.08s/it]Training FASTopic:  34%|███▍      | 68/200 [3:20:56<6:33:48, 179.00s/it]Training FASTopic:  34%|███▍      | 69/200 [3:23:55<6:30:56, 179.06s/it]2026-12-03 13:16:00,617 - FASTopic - Epoch: 070 loss: 37.333
+Training FASTopic:  35%|███▌      | 70/200 [3:26:55<6:28:04, 179.11s/it]Training FASTopic:  36%|███▌      | 71/200 [3:29:55<6:25:43, 179.41s/it]Training FASTopic:  36%|███▌      | 72/200 [3:32:43<6:15:32, 176.04s/it]Training FASTopic:  36%|███▋      | 73/200 [3:35:37<6:11:37, 175.57s/it]Training FASTopic:  37%|███▋      | 74/200 [3:39:03<6:27:38, 184.59s/it]Training FASTopic:  38%|███▊      | 75/200 [3:42:07<6:24:02, 184.34s/it]Training FASTopic:  38%|███▊      | 76/200 [3:44:55<6:11:14, 179.63s/it]Training FASTopic:  38%|███▊      | 77/200 [3:47:49<6:04:35, 177.85s/it]Training FASTopic:  39%|███▉      | 78/200 [3:50:59<6:09:17, 181.62s/it]Training FASTopic:  40%|███▉      | 79/200 [3:54:06<6:09:07, 183.04s/it]2026-12-03 13:46:05,358 - FASTopic - Epoch: 080 loss: 37.278
+Training FASTopic:  40%|████      | 80/200 [3:56:59<6:00:21, 180.18s/it]Training FASTopic:  40%|████      | 81/200 [4:00:01<5:58:18, 180.66s/it]Training FASTopic:  41%|████      | 82/200 [4:03:12<6:01:37, 183.88s/it]Training FASTopic:  42%|████▏     | 83/200 [4:06:09<5:54:26, 181.77s/it]Training FASTopic:  42%|████▏     | 84/200 [4:09:07<5:48:58, 180.50s/it]Training FASTopic:  42%|████▎     | 85/200 [4:12:28<5:58:05, 186.83s/it]Training FASTopic:  43%|████▎     | 86/200 [4:15:39<5:57:03, 187.93s/it]Training FASTopic:  44%|████▎     | 87/200 [4:18:32<5:45:31, 183.47s/it]Training FASTopic:  44%|████▍     | 88/200 [4:21:27<5:37:35, 180.85s/it]Training FASTopic:  44%|████▍     | 89/200 [4:24:25<5:33:19, 180.18s/it]2026-12-03 14:16:27,803 - FASTopic - Epoch: 090 loss: 37.213
+Training FASTopic:  45%|████▌     | 90/200 [4:27:22<5:28:14, 179.04s/it]Training FASTopic:  46%|████▌     | 91/200 [4:30:40<5:35:32, 184.70s/it]Training FASTopic:  46%|████▌     | 92/200 [4:33:29<5:24:16, 180.15s/it]Training FASTopic:  46%|████▋     | 93/200 [4:36:23<5:18:04, 178.36s/it]Training FASTopic:  47%|████▋     | 94/200 [4:39:28<5:18:35, 180.34s/it]Training FASTopic:  48%|████▊     | 95/200 [4:42:34<5:18:16, 181.87s/it]Training FASTopic:  48%|████▊     | 96/200 [4:45:25<5:09:56, 178.81s/it]Training FASTopic:  48%|████▊     | 97/200 [4:48:43<5:16:32, 184.39s/it]Training FASTopic:  49%|████▉     | 98/200 [4:53:18<5:59:31, 211.49s/it]Training FASTopic:  50%|████▉     | 99/200 [4:57:56<6:29:41, 231.50s/it]2026-12-03 14:51:08,195 - FASTopic - Epoch: 100 loss: 37.171
+Training FASTopic:  50%|█████     | 100/200 [5:02:02<6:33:16, 235.96s/it]Training FASTopic:  50%|█████     | 101/200 [5:05:54<6:27:31, 234.87s/it]Training FASTopic:  51%|█████     | 102/200 [5:09:54<6:25:59, 236.32s/it]Training FASTopic:  52%|█████▏    | 103/200 [5:13:43<6:18:11, 233.93s/it]Training FASTopic:  52%|█████▏    | 104/200 [5:17:19<6:05:51, 228.66s/it]Training FASTopic:  52%|█████▎    | 105/200 [5:22:19<6:35:47, 249.97s/it]Training FASTopic:  53%|█████▎    | 106/200 [5:26:07<6:21:23, 243.44s/it]Training FASTopic:  54%|█████▎    | 107/200 [5:29:57<6:11:20, 239.57s/it]Training FASTopic:  54%|█████▍    | 108/200 [5:34:08<6:12:35, 243.00s/it]Training FASTopic:  55%|█████▍    | 109/200 [5:37:51<5:59:22, 236.95s/it]2026-12-03 15:31:28,051 - FASTopic - Epoch: 110 loss: 37.117
+Training FASTopic:  55%|█████▌    | 110/200 [5:42:22<6:10:40, 247.12s/it]Training FASTopic:  56%|█████▌    | 111/200 [5:46:11<5:58:19, 241.56s/it]Training FASTopic:  56%|█████▌    | 112/200 [5:49:58<5:48:04, 237.33s/it]Training FASTopic:  56%|█████▋    | 113/200 [5:53:43<5:38:36, 233.52s/it]Training FASTopic:  57%|█████▋    | 114/200 [5:57:41<5:36:43, 234.92s/it]Training FASTopic:  57%|█████▊    | 115/200 [6:01:54<5:40:22, 240.26s/it]Training FASTopic:  58%|█████▊    | 116/200 [6:06:21<5:47:38, 248.32s/it]Training FASTopic:  58%|█████▊    | 117/200 [6:10:20<5:39:37, 245.51s/it]Training FASTopic:  59%|█████▉    | 118/200 [6:14:06<5:27:39, 239.75s/it]Training FASTopic:  60%|█████▉    | 119/200 [6:17:55<5:19:08, 236.40s/it]2026-12-03 16:10:51,364 - FASTopic - Epoch: 120 loss: 37.093
+Training FASTopic:  60%|██████    | 120/200 [6:21:45<5:12:56, 234.70s/it]Training FASTopic:  60%|██████    | 121/200 [6:24:53<4:50:16, 220.46s/it]Training FASTopic:  61%|██████    | 122/200 [6:28:11<4:37:53, 213.77s/it]Training FASTopic:  62%|██████▏   | 123/200 [6:31:35<4:30:41, 210.93s/it]Training FASTopic:  62%|██████▏   | 124/200 [6:34:47<4:19:48, 205.12s/it]Training FASTopic:  62%|██████▎   | 125/200 [6:39:21<4:42:35, 226.07s/it]Training FASTopic:  63%|██████▎   | 126/200 [6:43:04<4:37:28, 224.98s/it]Training FASTopic:  64%|██████▎   | 127/200 [6:46:32<4:27:24, 219.79s/it]Training FASTopic:  64%|██████▍   | 128/200 [6:49:37<4:11:27, 209.55s/it]Training FASTopic:  64%|██████▍   | 129/200 [6:53:16<4:11:15, 212.33s/it]2026-12-03 16:45:41,069 - FASTopic - Epoch: 130 loss: 37.083
+Training FASTopic:  65%|██████▌   | 130/200 [6:56:35<4:03:01, 208.31s/it]Training FASTopic:  66%|██████▌   | 131/200 [7:00:00<3:58:22, 207.28s/it]Training FASTopic:  66%|██████▌   | 132/200 [7:03:16<3:51:14, 204.04s/it]Training FASTopic:  66%|██████▋   | 133/200 [7:06:32<3:45:02, 201.53s/it]Training FASTopic:  67%|██████▋   | 134/200 [7:09:50<3:40:34, 200.52s/it]Training FASTopic:  68%|██████▊   | 135/200 [7:13:28<3:42:56, 205.79s/it]Training FASTopic:  68%|██████▊   | 136/200 [7:17:07<3:43:45, 209.78s/it]Training FASTopic:  68%|██████▊   | 137/200 [7:20:30<3:38:08, 207.76s/it]Training FASTopic:  69%|██████▉   | 138/200 [7:23:46<3:30:51, 204.05s/it]Training FASTopic:  70%|██████▉   | 139/200 [7:27:45<3:38:05, 214.51s/it]2026-12-03 17:20:34,761 - FASTopic - Epoch: 140 loss: 37.076
+Training FASTopic:  70%|███████   | 140/200 [7:31:29<3:37:20, 217.34s/it]Training FASTopic:  70%|███████   | 141/200 [7:34:41<3:26:23, 209.89s/it]Training FASTopic:  71%|███████   | 142/200 [7:38:17<3:24:44, 211.79s/it]Training FASTopic:  72%|███████▏  | 143/200 [7:41:47<3:20:36, 211.17s/it]Training FASTopic:  72%|███████▏  | 144/200 [7:45:33<3:21:08, 215.51s/it]Training FASTopic:  72%|███████▎  | 145/200 [7:49:00<3:15:19, 213.07s/it]Training FASTopic:  73%|███████▎  | 146/200 [7:52:53<3:17:04, 218.97s/it]Training FASTopic:  74%|███████▎  | 147/200 [7:56:29<3:12:36, 218.05s/it]Training FASTopic:  74%|███████▍  | 148/200 [8:00:09<3:09:35, 218.75s/it]Training FASTopic:  74%|███████▍  | 149/200 [8:04:43<3:19:56, 235.22s/it]2026-12-03 17:58:45,128 - FASTopic - Epoch: 150 loss: 37.071
+Training FASTopic:  75%|███████▌  | 150/200 [8:09:39<3:31:16, 253.53s/it]Training FASTopic:  76%|███████▌  | 151/200 [8:21:46<5:23:02, 395.57s/it]Training FASTopic:  76%|███████▌  | 152/200 [8:35:10<6:54:29, 518.12s/it]Training FASTopic:  76%|███████▋  | 153/200 [8:48:59<7:58:58, 611.45s/it]Training FASTopic:  77%|███████▋  | 154/200 [9:02:51<8:39:21, 677.41s/it]Training FASTopic:  78%|███████▊  | 155/200 [9:15:26<8:45:31, 700.71s/it]Training FASTopic:  78%|███████▊  | 156/200 [9:29:15<9:02:06, 739.25s/it]Training FASTopic:  78%|███████▊  | 157/200 [9:41:49<8:53:02, 743.79s/it]Training FASTopic:  79%|███████▉  | 158/200 [9:55:36<8:58:01, 768.61s/it]Training FASTopic:  80%|███████▉  | 159/200 [10:08:45<8:49:22, 774.69s/it]2026-12-03 20:09:40,945 - FASTopic - Epoch: 160 loss: 37.066
+Training FASTopic:  80%|████████  | 160/200 [10:20:35<8:23:33, 755.34s/it]Training FASTopic:  80%|████████  | 161/200 [10:34:27<8:25:51, 778.25s/it]Training FASTopic:  81%|████████  | 162/200 [10:50:00<8:42:19, 824.72s/it]Training FASTopic:  82%|████████▏ | 163/200 [11:00:48<7:55:51, 771.67s/it]Training FASTopic:  82%|████████▏ | 164/200 [11:17:47<8:27:38, 846.06s/it]Training FASTopic:  82%|████████▎ | 165/200 [11:30:54<8:03:05, 828.16s/it][03.12. 21:29:26] fastopic auf dem Mac bei Epoche 165/200 abgebrochen (Speicher voll, 13 GB ausgelagert); fastopic folgt auf dem PC (cuda)
+[03.12. 21:29:26] === ki-check
+  ki-erwaehnung/qwen: 25/1439 (5.5 s je Eintrag)
+[03.12. 21:32:39] Lauf auf Wunsch gestoppt (ki-check unvollständig, eval nicht gelaufen); Neustart mit Titel + Text auf dem PC geplant
