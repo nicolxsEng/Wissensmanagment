@@ -3,7 +3,8 @@
 PY := uv run python
 
 .PHONY: help setup test lint data metrics tags coding-tags agreement-tags samples groups its \
-        agreement-questions classify text-tags topics checks answerers ai-mentions figures tables report all
+        agreement-questions classify text-tags topics checks answerers ai-mentions figures tables report all \
+        tf2-umgebung tf2-panel tf2-classify tf2-alle tf2-zaehlen
 
 help:
 	@grep -E '^[a-z-]+:.*## ' Makefile | awk 'BEGIN{FS=":.*## "}{printf "  %-20s %s\n", $$1, $$2}'
@@ -57,6 +58,28 @@ text-tags: ## D35 Einordnung je Frage aus Text + Tags (LLM-Läufe dauern Stunden
 	$(PY) scripts/18_text_tags.py test
 	$(PY) scripts/18_text_tags.py apply
 	$(PY) scripts/18_text_tags.py report
+
+tf2-umgebung: ## AP17 TF2: Inventar, Wiedergabe PC/Mac, Determinismus (vorher scripts/ollama_projekt.ps1 start)
+	$(PY) scripts/21_tf2_umgebung.py alle
+
+tf2-panel: ## AP19 TF2: Stichprobe, viertes Modell, Panel (≈ 4 h, Projekt-Server), Auswertung
+	$(PY) scripts/22_tf2_panel.py viertes
+	$(PY) scripts/22_tf2_panel.py panel
+	$(PY) scripts/22_tf2_panel.py auswerten
+
+tf2-classify: ## AP20 TF2: Kreuzvalidierung, Auswahl, Endmodelle, Prüfmenge (je Kandidat einmal)
+	$(PY) scripts/23_tf2_classify.py alle
+
+tf2-alle: ## AP21 TF2: alle klassischen Fragen einordnen, Wiedergabe, Summen
+	$(PY) scripts/24_tf2_alle.py messen
+	$(PY) scripts/24_tf2_alle.py alle
+	$(PY) scripts/24_tf2_alle.py wiedergabe
+	$(PY) scripts/24_tf2_alle.py pruefen
+
+tf2-zaehlen: ## AP22/AP23 TF2: Zählen, PPI je Zeitraum, Zerlegung, Gegenproben, Bericht
+	$(PY) scripts/25_tf2_zaehlen.py zaehlen
+	$(PY) scripts/25_tf2_zaehlen.py gegenproben
+	$(PY) scripts/25_tf2_zaehlen.py bericht
 
 topics: ## AP11 Themenanalyse
 	$(PY) scripts/11_topics.py

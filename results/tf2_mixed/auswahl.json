@@ -1,0 +1,32 @@
+{
+  "datum": "2026-12-03T14:06:51",
+  "cv_macro_f1": {
+    "tfidf": 0.6606805792642416,
+    "setfit": 0.7420629610642383,
+    "deberta": 0.7390033032917757
+  },
+  "gewinner": "setfit",
+  "regel": "höchster Macro-F1 der Kreuzvalidierung; bei Abstand < 0.01 das einfachere Verfahren (Reihenfolge tfidf, setfit, deberta)",
+  "tfidf_C": 0.5,
+  "kalibrierung": {
+    "tfidf": {
+      "temperatur": 0.2983486901959473,
+      "schwelle_unsicher": 0.5574292796938777,
+      "ece_vorher": 0.2593285091247,
+      "ece_nachher": 0.014281982060660333
+    },
+    "setfit": {
+      "temperatur": 2.3575510699474314,
+      "schwelle_unsicher": 0.8017331559310258,
+      "ece_vorher": 0.1537735679602556,
+      "ece_nachher": 0.014699427076079621
+    },
+    "deberta": {
+      "temperatur": 0.9835264072677985,
+      "schwelle_unsicher": 0.6017418653225294,
+      "ece_vorher": 0.019705179499956857,
+      "ece_nachher": 0.02193233027812632
+    }
+  },
+  "pool_n": 2832
+}

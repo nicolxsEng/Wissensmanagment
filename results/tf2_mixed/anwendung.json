@@ -1,0 +1,111 @@
+{
+  "messung": {
+    "verfahren": "setfit",
+    "fragen": 882,
+    "je_sekunde": 331.4,
+    "fragen_gesamt": 1291695,
+    "geschaetzt_min": 65
+  },
+  "lauf": {
+    "verfahren": "setfit",
+    "datum": "2026-12-03T15:46:00",
+    "minuten": 63.0
+  },
+  "summen": {
+    "je_jahr": [
+      {
+        "year": 2015,
+        "eingeordnet": 186030,
+        "klassisch": 186030,
+        "gleich": true,
+        "unsicher": 18586
+      },
+      {
+        "year": 2016,
+        "eingeordnet": 175227,
+        "klassisch": 175227,
+        "gleich": true,
+        "unsicher": 16962
+      },
+      {
+        "year": 2017,
+        "eingeordnet": 169633,
+        "klassisch": 169633,
+        "gleich": true,
+        "unsicher": 15801
+      },
+      {
+        "year": 2018,
+        "eingeordnet": 160371,
+        "klassisch": 160371,
+        "gleich": true,
+        "unsicher": 14574
+      },
+      {
+        "year": 2019,
+        "eingeordnet": 152587,
+        "klassisch": 152587,
+        "gleich": true,
+        "unsicher": 13352
+      },
+      {
+        "year": 2020,
+        "eingeordnet": 141748,
+        "klassisch": 141748,
+        "gleich": true,
+        "unsicher": 10790
+      },
+      {
+        "year": 2021,
+        "eingeordnet": 118763,
+        "klassisch": 118763,
+        "gleich": true,
+        "unsicher": 9215
+      },
+      {
+        "year": 2022,
+        "eingeordnet": 105739,
+        "klassisch": 105739,
+        "gleich": true,
+        "unsicher": 7951
+      },
+      {
+        "year": 2023,
+        "eingeordnet": 52333,
+        "klassisch": 52333,
+        "gleich": true,
+        "unsicher": 4304
+      },
+      {
+        "year": 2024,
+        "eingeordnet": 23161,
+        "klassisch": 23161,
+        "gleich": true,
+        "unsicher": 1815
+      },
+      {
+        "year": 2025,
+        "eingeordnet": 5221,
+        "klassisch": 5221,
+        "gleich": true,
+        "unsicher": 385
+      },
+      {
+        "year": 2026,
+        "eingeordnet": 882,
+        "klassisch": 882,
+        "gleich": true,
+        "unsicher": 71
+      }
+    ],
+    "erfuellt": true,
+    "gesamt": 1291695
+  },
+  "wiedergabe": {
+    "fragen": 10000,
+    "labels_gleich": 10000,
+    "max_abweichung_p": 6.079673767089844e-06,
+    "unsicher_gleich": 10000,
+    "erfuellt": true
+  }
+}

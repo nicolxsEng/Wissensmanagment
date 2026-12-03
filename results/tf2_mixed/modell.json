@@ -1,0 +1,40 @@
+{
+  "datum": "2026-12-03T14:42:20",
+  "verfahren": "setfit",
+  "einstellungen": {
+    "base_model": "sentence-transformers/all-mpnet-base-v2",
+    "num_iterations": 10,
+    "num_epochs": 1,
+    "batch_size": 16,
+    "max_seq_length": 256,
+    "seed": 20261116
+  },
+  "seed": 20261116,
+  "revisionen": {
+    "sentence-transformers/all-mpnet-base-v2": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+    "microsoft/deberta-v3-base": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3"
+  },
+  "pakete": {
+    "torch": "2.15.0+cu132",
+    "transformers": "5.23.0",
+    "setfit": "1.2.0",
+    "sentence-transformers": "6.3.0",
+    "scikit-learn": "1.9.1",
+    "polars": "2.1.0"
+  },
+  "python": "3.12.16",
+  "geraet": "cuda",
+  "trainiert_auf": 2832,
+  "laufzeit_endmodell_s": 990.5,
+  "temperatur": 2.3575510699474314,
+  "schwelle_unsicher": 0.8017331559310258,
+  "cv_macro_f1": 0.7420629610642383,
+  "pruef_macro_f1": 0.7695377881957924,
+  "pruef_ci": [
+    0.721559504492905,
+    0.8109830749455231
+  ],
+  "rolle": "Hauptmessung für TF2 (Kriterien a und b erfüllt)",
+  "prompt_referenz": "fragen_tags",
+  "prompt_hash": "2dfc55201c82"
+}

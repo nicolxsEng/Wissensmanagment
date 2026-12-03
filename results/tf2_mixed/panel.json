@@ -1,0 +1,248 @@
+{
+  "datum": "2026-12-03T10:49:30",
+  "n": 4250,
+  "ungueltig": {
+    "qwen": 0,
+    "phi": 0,
+    "ministral": 1
+  },
+  "panel": {
+    "fleiss_kappa": 0.6382408233835615,
+    "krippendorff_alpha": 0.6382692033299502,
+    "gwet_ac1": 0.7625327894231695,
+    "n": 4249
+  },
+  "panel_je_zeitraum": {
+    "2015–2022": {
+      "fleiss_kappa": 0.6384860804951391,
+      "krippendorff_alpha": 0.63852913324249,
+      "gwet_ac1": 0.7839082846054618,
+      "n": 2799
+    },
+    "2023–2024": {
+      "fleiss_kappa": 0.6197468883345785,
+      "krippendorff_alpha": 0.619910438060026,
+      "gwet_ac1": 0.7286359395578207,
+      "n": 775
+    },
+    "2025–2026": {
+      "fleiss_kappa": 0.6090451242277434,
+      "krippendorff_alpha": 0.6092381883639273,
+      "gwet_ac1": 0.7204513696120035,
+      "n": 675
+    }
+  },
+  "verteilung": {
+    "qwen": {
+      "G": 2678,
+      "U": 1446,
+      "S": 126
+    },
+    "phi": {
+      "G": 2576,
+      "U": 1505,
+      "S": 169
+    },
+    "ministral": {
+      "G": 2749,
+      "U": 1278,
+      "S": 222
+    },
+    "label": {
+      "G": 2679,
+      "U": 1382,
+      "S": 164
+    }
+  },
+  "sicherheit": {
+    "3:0": 3122,
+    "2:1": 1103,
+    "keine": 25
+  },
+  "sicherheit_je_jahr": [
+    {
+      "year": 2015,
+      "n": 337,
+      "grenz": 80,
+      "keine": 3
+    },
+    {
+      "year": 2016,
+      "n": 337,
+      "grenz": 91,
+      "keine": 0
+    },
+    {
+      "year": 2017,
+      "n": 338,
+      "grenz": 89,
+      "keine": 2
+    },
+    {
+      "year": 2018,
+      "n": 338,
+      "grenz": 77,
+      "keine": 2
+    },
+    {
+      "year": 2019,
+      "n": 337,
+      "grenz": 85,
+      "keine": 1
+    },
+    {
+      "year": 2020,
+      "n": 337,
+      "grenz": 65,
+      "keine": 2
+    },
+    {
+      "year": 2021,
+      "n": 338,
+      "grenz": 85,
+      "keine": 3
+    },
+    {
+      "year": 2022,
+      "n": 438,
+      "grenz": 105,
+      "keine": 2
+    },
+    {
+      "year": 2023,
+      "n": 337,
+      "grenz": 88,
+      "keine": 2
+    },
+    {
+      "year": 2024,
+      "n": 438,
+      "grenz": 140,
+      "keine": 1
+    },
+    {
+      "year": 2025,
+      "n": 337,
+      "grenz": 98,
+      "keine": 5
+    },
+    {
+      "year": 2026,
+      "n": 338,
+      "grenz": 100,
+      "keine": 2
+    }
+  ],
+  "mehrheit_je_zeitraum": {
+    "2015–2022": {
+      "G": 1920,
+      "U": 745,
+      "S": 120
+    },
+    "2023–2024": {
+      "G": 433,
+      "U": 314,
+      "S": 25
+    },
+    "2025–2026": {
+      "G": 326,
+      "U": 323,
+      "S": 19
+    }
+  },
+  "pc_mac_alt450": {
+    "qwen": {
+      "n": 450,
+      "gleich": 370,
+      "anteil_gleich": 0.8222222222222222,
+      "ungueltig": 0
+    },
+    "phi": {
+      "n": 450,
+      "gleich": 441,
+      "anteil_gleich": 0.98,
+      "ungueltig": 0
+    },
+    "ministral": {
+      "n": 450,
+      "gleich": 431,
+      "anteil_gleich": 0.9577777777777777,
+      "ungueltig": 0
+    }
+  },
+  "pruef_n": 1400,
+  "pruef_ohne_mehrheit": 7,
+  "viertes_ungueltig": 0,
+  "kriterium_a": {
+    "kappa": 0.6867772611899631,
+    "ci_low": 0.6480816537228141,
+    "ci_high": 0.7241690979168128,
+    "uebereinstimmung": 0.8356066044508256,
+    "n": 1393,
+    "erfuellt": true
+  },
+  "kappa_viertes_je_sicherheit": {
+    "3:0": {
+      "kappa": 0.8234188034188035,
+      "ci_low": 0.7881512047539235,
+      "ci_high": 0.8577948653701148,
+      "uebereinstimmung": 0.9157792836398838,
+      "n": 1033
+    },
+    "2:1": {
+      "kappa": 0.34289680703378067,
+      "ci_low": 0.26028807486893724,
+      "ci_high": 0.4227056494949117,
+      "uebereinstimmung": 0.6055555555555555,
+      "n": 360
+    }
+  },
+  "kappa_viertes_je_zeitraum": {
+    "2015–2022": {
+      "kappa": 0.6880292671522972,
+      "ci_low": 0.6420390834302858,
+      "ci_high": 0.7334920754300062,
+      "uebereinstimmung": 0.84375,
+      "n": 896
+    },
+    "2023–2024": {
+      "kappa": 0.6889157984842474,
+      "ci_low": 0.6110747854453803,
+      "ci_high": 0.7601397558991033,
+      "uebereinstimmung": 0.8322147651006712,
+      "n": 298
+    },
+    "2025–2026": {
+      "kappa": 0.6499165501375794,
+      "ci_low": 0.5507095856296088,
+      "ci_high": 0.7451453931829851,
+      "uebereinstimmung": 0.8040201005025126,
+      "n": 199
+    }
+  },
+  "kreuztabelle_viertes": [
+    {
+      "panel": "G",
+      "G": 718,
+      "U": 131,
+      "S": 39
+    },
+    {
+      "panel": "U",
+      "G": 31,
+      "U": 407,
+      "S": 23
+    },
+    {
+      "panel": "S",
+      "G": 5,
+      "U": 0,
+      "S": 39
+    }
+  ],
+  "kappa_einzeln_gegen_viertes": {
+    "qwen": 0.6135134215629572,
+    "phi": 0.6470671684281357,
+    "ministral": 0.6637407157326132
+  }
+}

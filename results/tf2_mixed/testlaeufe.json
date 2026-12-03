@@ -1,0 +1,18 @@
+{
+  "auswahl": {
+    "datum": "2026-12-03T14:06:51",
+    "notiz": "Gewinner setfit (CV Macro-F1 0.7421); festgelegt vor dem Öffnen der Prüfmenge"
+  },
+  "tfidf": {
+    "datum": "2026-12-03T14:37:34",
+    "notiz": "Endmodell (ganzer Pool); Prüffragen mit Mehrheit: 1393"
+  },
+  "setfit": {
+    "datum": "2026-12-03T14:37:38",
+    "notiz": "Endmodell (ganzer Pool); Prüffragen mit Mehrheit: 1393"
+  },
+  "deberta": {
+    "datum": "2026-12-03T14:37:49",
+    "notiz": "Endmodell (ganzer Pool); Prüffragen mit Mehrheit: 1393"
+  }
+}

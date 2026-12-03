@@ -1,0 +1,106 @@
+{
+  "datum": "2026-12-03T15:47:03",
+  "verfahren": "setfit",
+  "zerlegung_tags": {
+    "haupt": {
+      "gesamt": 14.139898145805162,
+      "zwischen": 3.90832968970545,
+      "innerhalb": 10.231568456099716
+    },
+    "placebo": {
+      "gesamt": 0.01463868997551021,
+      "zwischen": -0.3755044079050386,
+      "innerhalb": 0.3901430978805399
+    }
+  },
+  "zerlegung_laenge": {
+    "grenzen_zeichen": [
+      249.0,
+      364.0,
+      501.0,
+      731.0
+    ],
+    "haupt": {
+      "gesamt": 14.139898145805146,
+      "zwischen": 3.2664537027994585,
+      "innerhalb": 10.873444443005688
+    },
+    "placebo": {
+      "gesamt": 0.014638689975493557,
+      "zwischen": -0.2886863685807765,
+      "innerhalb": 0.3033250585562696
+    }
+  },
+  "ohne_unsicher": {
+    "gueltig": true,
+    "veraenderung_g_pct": -82.59519665854508,
+    "veraenderung_u_pct": -65.93228825636484,
+    "differenz_pp": 16.662908402180236,
+    "fragen": {
+      "2022": 97788,
+      "2024": 21346
+    },
+    "grenzen": {
+      "2022": {
+        "anteil_u_unten": 0.24553854301629485,
+        "anteil_u_oben": 0.3207331259043494,
+        "anteil_unsicher": 0.07519458288805454
+      },
+      "2024": {
+        "anteil_u_unten": 0.38189197357627047,
+        "anteil_u_oben": 0.46025646561029315,
+        "anteil_unsicher": 0.07836449203402271
+      }
+    }
+  },
+  "score_ge_1": {
+    "veraenderung_g_pct": -79.15033769698991,
+    "veraenderung_u_pct": -69.21092059264191,
+    "differenz_pp": 9.939417104347996,
+    "fragen": {
+      "2022": 37034,
+      "2024": 8888
+    }
+  },
+  "ohne_ki": {
+    "veraenderung_g_pct": -82.60571244063554,
+    "veraenderung_u_pct": -67.51942325190733,
+    "differenz_pp": 15.086289188728216,
+    "fragen": {
+      "2022": 105639,
+      "2024": 22690
+    },
+    "ausgeschlossen": 1757
+  },
+  "alle_gezaehlt": {
+    "veraenderung_g_pct": -82.3414752181102,
+    "veraenderung_u_pct": -66.64802321110217,
+    "differenz_pp": 15.693452007008034,
+    "fragen": {
+      "2022": 105739,
+      "2024": 23161
+    }
+  },
+  "placebo_gezaehlt": {
+    "veraenderung_g_pct": -21.42762797894221,
+    "veraenderung_u_pct": -22.12500604244211,
+    "differenz_pp": -0.697378063499901,
+    "fragen": {
+      "2019": 152587,
+      "2021": 118763
+    }
+  },
+  "andere_wege": {
+    "tags": {
+      "differenz_pp": 9.7308,
+      "placebo_pp": 2.4327
+    },
+    "text_ap10": {
+      "differenz_pp_gezaehlt": 16.0091,
+      "differenz_pp_korrigiert": 22.94
+    },
+    "text_tags_d35": {
+      "differenz_pp_gezaehlt": 15.2068
+    }
+  }
+}
