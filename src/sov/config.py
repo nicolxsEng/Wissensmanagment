@@ -115,6 +115,28 @@ FASTOPIC_BATCH = 20_000  # low_memory: Optimal Transport je Stapel (sonst dichte
 FASTOPIC_EPOCHS = 200  # Standard des Pakets
 FASTOPIC_DEVICE = None  # None = automatisch: cuda, mps, cpu (D38); Mac-Lauf 01.12.: mps
 
+# --- TF3 neu: Titel + Fließtext, Modellvergleich vor dem Hauptlauf (D43, AP25–AP27)
+# Anweisung für Titel + Text (D37 sprach von „question title“); max. 256 Tokens je Frage
+# (gemessen 04.12.: Median 125, 0,15 % länger)
+EMBEDDING_PROMPT_D43 = (
+    "Instruct: Identify the topic or theme of the given Stack Overflow question\nQuery: "
+)
+EMBEDDING_MODEL_GTE = "Alibaba-NLP/gte-modernbert-base"  # ModernBERT, 01/2025, Apache 2.0
+MODEL_REVISIONS[EMBEDDING_MODEL_GTE] = "e7f32e3c00f91d699e8c43b53106206bcc72bb22"  # 04.12.2026
+D43_MAX_SEQ = 256
+D43_BODY_CHARS = 500  # Fließtext ohne [CODE] für Vektoren und Prüfung
+D43_NAME_BODY_CHARS = 300  # Fließtext je Frage beim Benennen (15 Fragen je Thema)
+D43_N_NAMING = 10  # zufällige Fragen zum Benennen zusätzlich zu den 5 typischen
+D43_PILOT_N = 100_000  # Modellvergleich: Zufallsstichprobe aller klassischen Fragen 2015–2026
+D43_EVAL_N = 400  # Fragen, an denen jeder Kandidat geprüft wird (dieselben für alle)
+D43_EVAL_TOPICS = 30  # zufällige Themen je Kandidat für die Prüfung nach D27 (≥ 8/10)
+D43_TIE_PP = 0.03  # Gleichstand: Abstand der „richtig eingeordneten“ Fragen < 3 Prozentpunkte
+D43_GUARD_PP = 0.10  # wählbar nur mit Trennschärfe ≤ 10 Prozentpunkte unter der besten
+D43_CHOICE_OPTIONS = 5  # Wahltest: eigenes Thema + 4 ähnlichste
+# D43 Teil B: Hauptmessung, wenn in beiden Zeiträumen (je 500 Prüffragen) mindestens dieser Anteil
+# richtig eingeordnet ist (untere Grenze des Pilotintervalls von K8, 70,8 %, abgerundet)
+D43_MIN_RICHTIG = 0.70
+
 # --- Sichtbare Antwortende (AP14)
 EXPERT_MIN_ANSWERS = 3  # erkennbare Expert:innen: >= 3 Antworten je Gruppe und Oktober
 EXPERT_MIN_ANSWERS_ROBUST = (2, 5)  # Gegenproben

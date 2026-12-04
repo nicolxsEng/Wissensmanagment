@@ -1,0 +1,33 @@
+{
+  "datum": "2026-12-04T15:36:54",
+  "sieger": "K8",
+  "regel": "wählbar nur mit Trennschärfe höchstens 10 Prozentpunkte unter der besten; dann höchster Anteil richtig eingeordneter Prüffragen; Abstand < 3 Prozentpunkte → mehr bestandene Prüfthemen → kleinere Nummer (D43)",
+  "kandidat": {
+    "kandidat": "K8",
+    "gruppierung": "qwen_text-zu",
+    "vektoren": "qwen_text",
+    "verfahren": "zuordnung",
+    "benennung": "v2",
+    "themen": 420,
+    "ausreisser": 0.0,
+    "n": 400,
+    "richtig": 301,
+    "anteil_richtig": 0.7525,
+    "ci_low": 0.7079383715578094,
+    "ci_high": 0.7922577449393517,
+    "abdeckung": 1.0,
+    "passung_mit_thema": 0.7525,
+    "passt_a_mit_thema": 0.84,
+    "passt_b_mit_thema": 0.79,
+    "pruefthemen": 30,
+    "bestanden": 14,
+    "anteil_bestanden": 0.4666666666666667,
+    "wahl_mit_thema": 0.745,
+    "namen_eindeutig": 0.969047619047619,
+    "unclear": 1,
+    "kappa": 0.6364924235631668,
+    "n_2023_2026": 14,
+    "richtig_2023_2026": 11,
+    "laufzeit_min": 0.0
+  }
+}

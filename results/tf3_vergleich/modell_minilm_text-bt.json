@@ -1,0 +1,24 @@
+{
+  "datum": "2026-12-04T13:19:02",
+  "gruppierung": "minilm_text-bt",
+  "vektoren": "minilm_text",
+  "verfahren": "bertopic",
+  "fragen": 100000,
+  "themen": 231,
+  "ausreisser": 0.4452,
+  "ausreisser_2015_2022": 0.4439,
+  "ausreisser_2023_2026": 0.4638,
+  "labels_hash": "9e88875cacf8",
+  "seed": 20261116,
+  "min_cluster_size": 50,
+  "min_samples": 10,
+  "umap": "n_neighbors=15, n_components=5, min_dist=0, cosine",
+  "hdbscan": "eom",
+  "pakete": {
+    "bertopic": "0.17.4",
+    "umap-learn": "0.6.0",
+    "hdbscan": "0.8.44",
+    "torch": "2.15.0+cu132"
+  },
+  "laufzeit_s": 50.0
+}

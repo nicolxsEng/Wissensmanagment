@@ -1,0 +1,14 @@
+{
+  "datum": "2026-12-04T13:28:39",
+  "gruppierung": "qwen_text-zu",
+  "vektoren": "qwen_text",
+  "verfahren": "zuordnung",
+  "fragen": 100000,
+  "themen": 420,
+  "ausreisser": 0.0,
+  "ausreisser_2015_2022": 0.0,
+  "ausreisser_2023_2026": 0.0,
+  "labels_hash": "e3823d58afcf",
+  "zugeordnet": 25411,
+  "basis": "qwen_text-bt"
+}

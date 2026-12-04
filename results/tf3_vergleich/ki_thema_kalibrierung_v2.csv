@@ -1,0 +1,420 @@
+id,qwen,phi,name,groesse
+0,none,none,Angular UI development,2481
+1,none,none,Java programming,1473
+2,none,none,Django web development,1346
+3,none,none,SQL data transformation and aggregation,1220
+4,none,none,React component state management,1183
+5,none,none,Amazon Web Services development,1029
+6,none,none,JavaScript array and object manipulation,930
+7,ml,ml,Neural network model development,890
+8,none,none,C array and pointer manipulation,818
+9,none,none,iOS UITableView development,709
+10,none,none,C++ programming,692
+11,none,none,Microsoft SQL Server development,668
+12,none,none,Ruby on Rails development,661
+13,none,none,MySQL query development,654
+14,ml,none,Spring Data JPA database operations,601
+15,none,none,WordPress development,593
+16,none,none,Selenium WebDriver element interaction,580
+17,none,none,Python list and string manipulation,553
+18,none,none,Docker container management,510
+19,none,none,PostgreSQL SQL queries and functions,502
+20,none,none,Firebase configuration and deployment,500
+21,none,none,Qt GUI development,476
+22,none,none,PowerShell scripting and automation,470
+23,none,none,Git repository management,469
+24,none,none,C# method definitions and usage,463
+25,none,none,Oracle SQL development,450
+26,none,none,Azure Functions development,449
+27,none,none,Pandas DataFrame manipulation,442
+28,none,none,Apache Spark development,433
+29,none,none,Embedded systems programming,417
+30,none,none,WPF user interface development,416
+31,none,none,R data frame manipulation,394
+32,none,none,Google Apps Script for Google Sheets,390
+33,none,none,Python pandas DataFrame manipulation,388
+34,none,none,ASP.NET MVC development,385
+35,none,none,jQuery DOM manipulation,378
+36,none,none,Xamarin Forms UI development,378
+37,none,none,Entity Framework model configuration,373
+38,none,none,iOS app development,366
+39,none,none,Flutter UI development,362
+40,none,none,HTML and CSS layout,357
+41,none,none,Regular expression pattern matching,355
+42,none,none,Symfony forms and controllers,346
+43,none,none,Java Swing GUI development,342
+44,ml,ml,OpenCV Python computer vision,341
+45,none,none,Go programming language development,341
+46,none,none,Functional programming types and patterns,336
+47,none,none,ASP.NET web development,335
+48,none,none,Vue.js development,329
+49,none,none,React Native development,327
+50,none,none,PHP form handling and sessions,324
+51,none,none,Apache Kafka development,319
+52,none,none,Swift programming and development,315
+53,none,none,PDF generation and manipulation,315
+54,none,none,TypeScript type definitions,313
+55,ml,none,NumPy array manipulation,307
+56,none,none,Bash scripting and command manipulation,302
+57,none,none,Bootstrap layout and navigation,301
+58,none,none,Laravel web development,298
+59,none,none,Basic programming logic and loops,298
+60,none,none,Apache .htaccess URL rewriting,291
+61,none,none,Elasticsearch queries and configuration,290
+62,none,none,Excel data manipulation,288
+63,none,none,Unity C# scripting,285
+64,none,none,Google App Engine development,282
+65,none,none,3D geometry and mesh rendering,282
+66,ml,none,R statistical modeling,281
+67,none,none,Kotlin Android development,274
+68,ml,ml,Python machine learning model evaluation,272
+69,none,none,MongoDB queries and aggregation,271
+70,none,none,Python web scraping with BeautifulSoup,269
+71,none,none,Flask web development,269
+72,none,none,Google Chrome extension development,266
+73,none,none,Algorithm analysis and complexity,265
+74,none,none,Jenkins configuration and pipelines,259
+75,none,none,Next.js configuration and routing,259
+76,none,none,Kubernetes cluster management,257
+77,none,none,Android view layout and positioning,255
+78,none,none,Laravel database relations,254
+79,none,none,Python Tkinter GUI development,253
+80,none,none,Excel formulas and functions,246
+81,none,none,Cryptographic algorithms and implementation,241
+82,none,none,MATLAB programming,240
+83,none,none,Firebase integration on Android,238
+84,none,none,C# Windows Forms development,237
+85,none,none,PHP email sending and configuration,236
+86,none,none,C++ input parsing and type conversion,236
+87,none,none,JavaScript charting and graphing,235
+88,none,none,Rust programming concepts,234
+89,none,none,Android Gradle build configuration,227
+90,none,none,PHP MySQL database queries,227
+91,none,none,Mongoose MongoDB operations,227
+92,none,none,Python dictionary manipulation,226
+93,none,none,Android media capture and playback,224
+94,none,none,Python package installation and module management,223
+95,none,none,CodeIgniter development,221
+96,none,none,ggplot2 customization,219
+97,none,none,iOS UI development with Swift,215
+98,none,none,Excel VBA programming,213
+99,none,none,Jest testing in JavaScript,209
+100,none,none,Windows API development in C++,209
+101,none,none,Matplotlib plotting and customization,208
+102,none,none,Microsoft Access development,206
+103,none,none,JavaScript scrolling and sliders,202
+104,none,none,Jupyter Notebook troubleshooting,202
+105,none,none,Java runtime and environment configuration,202
+106,none,none,ASP.NET Core Authentication,201
+107,none,none,WooCommerce customization,192
+108,none,none,Google Analytics event tracking,187
+109,none,none,JavaScript data visualization,184
+110,none,none,Graph database queries and management,182
+111,none,none,Excel VBA data manipulation,181
+112,none,none,Google BigQuery usage,180
+113,none,none,Webpack configuration and usage,179
+114,none,none,Facebook API integration,178
+115,none,none,C# LINQ query operations,177
+116,none,none,JavaScript in HTML,169
+117,none,none,Assembly programming,167
+118,none,none,Ionic framework development,166
+119,none,none,Ruby programming,164
+120,none,none,Windows batch scripting,163
+121,none,none,Python Excel file manipulation,163
+122,none,none,JavaFX application development,163
+123,none,none,R ggplot2 plotting customization,161
+124,none,none,Spring Integration and Apache Camel messaging,161
+125,none,none,SwiftUI interface development,161
+126,none,none,Python CSV file manipulation,161
+127,none,none,Python class and method usage,160
+128,none,none,Python file and OS operations,160
+129,none,none,Spring Security configuration,158
+130,none,none,Play Framework Scala development,158
+131,ml,ml,Python image manipulation,158
+132,none,none,UWP app development,157
+133,none,none,PHP array manipulation,156
+134,none,none,Microsoft Word document manipulation,155
+135,none,none,Node.js Express application development,154
+136,none,none,Android ListView and Adapter,153
+137,none,none,discord.py bot command development,151
+138,none,none,R Shiny app development,150
+139,none,none,Eclipse IDE configuration and usage,150
+140,none,none,Apache Cordova mobile app development,149
+141,none,none,Android RecyclerView development,149
+142,none,none,Visual Studio IDE configuration,148
+143,none,none,Python data visualization with pandas and matplotlib,147
+144,none,none,Payment gateway integration,147
+145,none,none,CSS Flexbox and Grid layouts,147
+146,none,none,Apache Cassandra cluster and query issues,147
+147,none,none,Flutter development issues,145
+148,none,none,AJAX and PHP data exchange,144
+149,none,none,Linux system administration and development,143
+150,none,none,Scala type system and functional programming,142
+151,none,none,NET project build and configuration,141
+152,none,none,C and C++ compilation with GCC,141
+153,none,none,Azure DevOps Pipeline configuration,138
+154,none,none,R data frame manipulation,137
+155,none,none,iOS audio and video processing,137
+156,none,none,HTML5 video playback and embedding,137
+157,none,none,Three.js 3D graphics development,136
+158,none,none,SVG manipulation and rendering,136
+159,none,none,C# database operations,135
+160,none,none,Ansible playbook development,135
+161,none,none,React Native development,134
+162,none,none,SharePoint API development,134
+163,none,none,Android background services and alarms,133
+164,none,none,Python network programming and connectivity,133
+165,none,none,Android Fragment management,132
+166,none,none,Java unit testing with Mockito,128
+167,none,none,Microsoft Outlook development,128
+168,none,none,Node.js file system and process management,128
+169,ml,none,Solidity smart contract development,127
+170,none,none,JavaScript jQuery table manipulation,126
+171,none,none,FFmpeg video processing,125
+172,ml,none,R package installation and management,124
+173,none,none,Emacs Lisp development,124
+174,none,none,Delphi programming,124
+175,none,none,Java concurrency and threading,124
+176,none,none,Google Play Store app publishing,121
+177,none,none,Visual Studio Team Foundation Server management,121
+178,none,none,Python geospatial mapping,121
+179,none,none,C++ development on Windows,121
+180,none,none,Azure Active Directory authentication,121
+181,none,none,R vector and matrix operations,120
+182,none,none,Android Google Maps implementation,120
+183,none,none,Spring bean configuration and management,120
+184,none,none,Perl programming,118
+185,ml,none,Python mathematical computations,118
+186,none,none,HTML5 Canvas graphics manipulation,118
+187,none,none,Android navigation UI customization,117
+188,none,none,Java IDE configuration and management,117
+189,none,none,Linux kernel programming,116
+190,none,none,Google Maps JavaScript API usage,116
+191,none,none,JavaScript JSON manipulation,116
+192,none,none,Android SQLite database operations,114
+193,none,none,WebSocket connection management,114
+194,none,none,jQuery DataTables configuration,113
+195,none,none,React Router navigation and routing,113
+196,none,none,Array manipulation and iteration,112
+197,none,none,CSS animation and transition,111
+198,none,none,iOS Firebase and Facebook integration,111
+199,none,none,JavaScript date and time manipulation,110
+200,none,none,WCF service development and configuration,110
+201,ml,ml,Python audio processing and recognition,109
+202,none,none,Maven project configuration,109
+203,none,none,Java JDBC database interaction,109
+204,none,none,Magento configuration and customization,109
+205,none,none,Ionic Cordova mobile app development,108
+206,none,none,Terraform configuration and state management,108
+207,none,none,JavaScript form element manipulation,108
+208,none,none,Visual Studio Code configuration,108
+209,none,none,Java REST service development,107
+210,none,none,Laravel file serving and storage,107
+211,none,none,R Markdown table formatting,107
+212,none,none,Angular grid component customization,106
+213,none,none,NestJS development with databases,105
+214,none,none,Apache JMeter load testing,105
+215,none,none,Flutter Firebase integration,105
+216,ml,none,Python regex string manipulation,104
+217,none,none,Java JSP development,104
+218,none,none,Power BI data modeling and calculations,104
+219,none,none,XSLT XML transformation,103
+220,none,none,JavaScript Promise chaining and execution,103
+221,none,none,Apollo GraphQL React development,103
+222,none,none,Visual Basic programming,103
+223,none,none,Python file reading and writing,103
+224,none,none,Nginx configuration and troubleshooting,103
+225,none,none,Web map library development,103
+226,none,none,JavaScript audio playback and recording,103
+227,none,none,Python IDE configuration and usage,102
+228,ml,ml,Python NLP with Gensim and SpaCy,102
+230,none,none,C# DataGridView manipulation,101
+231,none,none,Material UI customization,101
+232,none,none,Blazor application development,101
+233,none,none,CMake project configuration,101
+234,none,none,TypeScript configuration and build setup,100
+235,none,none,iOS data persistence with Core Data,100
+236,none,none,ERP system data manipulation,100
+237,none,none,Android Activity lifecycle and navigation,99
+238,none,none,Android application testing,99
+239,genai,none,JSON manipulation and parsing,99
+240,none,none,Python HTTP requests and web APIs,98
+241,none,none,Meteor framework development,98
+242,none,none,Oracle APEX development,98
+243,none,none,Android network and JSON parsing,98
+244,none,none,C# XML manipulation,98
+245,none,none,Unix process management in C,98
+246,none,none,C# unit testing with xUnit NUnit,97
+247,none,none,iOS app development,97
+248,none,none,C# JSON deserialization,96
+249,none,none,Vaadin and Grails web development,96
+250,none,none,Microsoft Graph API development,96
+251,none,none,NET Dependency Injection,96
+252,none,none,Spring Microservices architecture,96
+253,none,none,Parse platform development,95
+254,none,none,Android BLE and QR code handling,95
+255,none,none,Python multiprocessing,95
+256,none,none,CakePHP development,94
+257,none,none,Discord.js bot development,93
+258,none,none,Data manipulation in statistical software,93
+259,ml,none,Fortran programming,93
+260,none,none,Jetpack Compose UI development,92
+261,none,none,Prometheus and Grafana monitoring,91
+262,none,none,PrimeFaces component usage,91
+263,none,none,Unix text processing with sed and grep,91
+264,none,none,Anaconda Python issues,91
+265,none,none,Groovy scripting in SOAPUI,91
+266,none,none,CI/CD pipeline configuration,90
+267,none,none,HTML CSS button widget styling,89
+268,none,none,SQLite database operations,89
+269,none,none,Odoo module customization,88
+270,none,none,Vim usage and configuration,87
+271,none,none,Yii framework development,87
+272,none,none,HTTP protocol and REST API usage,87
+273,none,none,Azure SQL database management,86
+274,none,none,Pygame game development,86
+275,none,none,Native interop in .NET,85
+276,none,none,Gradle dependency management,85
+277,none,none,Angular unit testing,85
+278,none,none,dplyr data manipulation,85
+279,none,none,SQL Server Reporting Services development,84
+280,none,none,Apache Hive queries and table management,83
+281,none,none,WSO2 API and identity management,83
+282,none,none,API Authentication and Token Management,82
+283,none,none,Python basic syntax and logic,82
+284,none,none,Electron desktop application development,82
+285,none,none,C C++ socket programming,81
+286,none,none,Visual Studio Code configuration,81
+287,none,none,Dart data structures and type handling,81
+288,none,none,SQLAlchemy database operations,80
+289,none,none,AWK column manipulation,80
+290,none,none,Microsoft SSIS development,80
+291,none,none,Vue.js and Laravel integration,80
+292,none,none,RSpec testing in Ruby on Rails,80
+293,none,none,Java EE application server configuration,79
+294,none,none,Text file reading and writing,79
+295,none,none,Elixir programming and development,78
+296,none,none,Pandas CSV file handling,78
+297,none,none,Java SOAP web services,78
+298,none,none,Puppeteer web automation,78
+299,none,none,Scrapy web scraping,78
+300,none,none,Android WebView development,77
+301,none,none,Twilio API usage,77
+302,none,none,Java JSON parsing,77
+303,none,none,Highcharts configuration and customization,77
+304,none,none,Pandas datetime manipulation,77
+305,none,none,iOS game development with SpriteKit and SceneKit,76
+306,none,none,Date and time manipulation,76
+307,none,none,Python unit testing and mocking,76
+308,none,none,Sequelize database operations,75
+309,none,none,Cypress end-to-end testing,75
+310,none,none,Atlassian Jira and Confluence API usage,74
+311,none,none,Android Room database usage,74
+312,none,none,React Native Expo development,74
+313,none,none,Python JSON manipulation,74
+314,none,none,PHP cURL HTTP requests,74
+315,ml,none,Spring Data MongoDB development,73
+316,none,none,Python MySQL database interaction,73
+317,none,none,Apache Solr configuration and queries,72
+318,ml,ml,Machine Learning platform development,72
+319,none,none,jQuery AJAX requests and responses,72
+320,none,none,Apache Tomcat configuration and deployment,72
+321,none,none,Compiler design and parsing,72
+322,none,none,Protocol Buffers and gRPC development,71
+323,none,none,Laravel queues and jobs,71
+324,none,none,JavaScript date picker configuration,70
+325,none,none,Retrofit Android API calls,70
+326,none,none,C# PDF generation and manipulation,70
+327,none,none,HTML table CSS styling,70
+328,none,none,Ruby on Rails gem installation,69
+329,none,none,Google API integration and authentication,69
+330,none,none,Laravel unit testing,69
+331,none,none,Realm database development,69
+332,none,none,Kivy application development,68
+333,none,none,C# async Task and concurrency,68
+334,none,none,PHP class and method usage,68
+335,none,none,Apache Spark DataFrame manipulation in Scala,68
+336,none,none,Python XML parsing and manipulation,68
+337,none,none,Nuxt.js development,68
+338,none,none,Spring Boot Swagger configuration,67
+339,none,none,Spring Boot application setup and runtime,66
+340,genai,none,Dialogflow agent configuration,66
+341,none,none,Matrix and array manipulation,66
+342,none,none,Node.js authentication with JWT and Passport,66
+343,none,none,Azure Data Factory data movement,66
+344,ml,none,AWS analytics data manipulation,66
+345,none,none,Python module imports and CLI tools,65
+346,none,none,Jekyll GitHub Pages configuration,65
+347,none,none,iOS push notification implementation,65
+348,none,none,Node.js npm project management,65
+349,none,none,NET MassTransit messaging,65
+350,none,none,Azure Kubernetes Service management,65
+351,none,none,iOS map view integration and customization,65
+352,none,none,Snowflake database management,64
+353,none,none,Ember.js development,64
+354,none,none,Hadoop cluster configuration and management,64
+355,none,none,Verilog VHDL FPGA development,64
+356,none,none,Shopify app development,64
+357,none,none,CKEditor configuration and integration,63
+358,none,none,Autodesk API and plugin development,63
+359,none,none,Angular Firebase integration,63
+360,ml,none,Mathematical optimization with Python,63
+361,none,none,IIS configuration and management,63
+362,none,none,XML parsing and manipulation,62
+363,none,none,Prolog programming,62
+364,none,none,Node.js templating engine usage,62
+365,none,none,ELK stack configuration,62
+366,none,none,Tableau data analysis and visualization,62
+367,none,none,Flutter image and video handling,62
+368,none,none,WKWebView configuration and issues,61
+369,none,none,Plotly chart customization,61
+370,none,none,Hyperledger Fabric network setup,61
+371,none,none,JavaScript regular expressions,60
+372,none,none,Jackson JSON serialization and deserialization,60
+373,none,none,Java Cucumber test automation,60
+374,none,none,Gulp and Grunt build automation,60
+375,genai,genai,Microsoft Bot Framework development,60
+376,none,none,Java Excel file manipulation with Apache POI,60
+377,none,none,Julia programming,59
+378,none,none,REST API development in CMS,59
+379,none,none,PHP JSON handling,59
+380,none,none,iOS HTTP requests with URLSession,59
+381,none,none,SilverStripe and OctoberCMS development,58
+382,none,none,TYPO3 CMS configuration and development,58
+383,none,none,PyMongo and MongoDB operations,58
+384,none,none,Python graph network analysis,58
+385,none,none,Software installer creation and configuration,58
+386,none,none,VB.NET database operations,57
+387,none,none,Graph algorithm design,57
+388,none,none,Microsoft Dynamics OData and Web API,57
+389,ml,none,Azure Databricks data engineering,57
+390,none,none,Microsoft reporting and report viewer,57
+391,none,none,Python date and time handling,57
+392,none,none,Twitter API development,56
+393,none,none,FullCalendar configuration and customization,56
+394,none,none,Microsoft Analysis Services modeling and querying,56
+395,none,none,Apache Airflow development,55
+396,none,none,Lua programming,55
+397,ml,none,CUDA and OpenCL GPU programming,55
+398,none,none,C# Excel manipulation,54
+399,none,none,Unity Android development,54
+400,none,none,PHP PDO database operations,54
+401,none,none,ExtJS UI development,54
+402,none,none,MQTT messaging and client management,54
+403,none,none,Redis operations and configuration,54
+404,none,none,End-to-end testing with Protractor and Nightwatch,54
+405,none,none,Objective-C programming,53
+406,none,none,Bootstrap modal window issues,53
+407,none,none,Git repository management,53
+408,none,none,Spring Boot testing,52
+409,none,none,Vue.js development,52
+410,none,none,PHP and MySQL local server setup,52
+411,none,none,Node.js MySQL queries,51
+412,none,none,Clojure programming,51
+413,none,none,DirectX camera video capture and rendering,51
+414,none,none,Augmented and Virtual Reality development,51
+415,none,none,Android emulator setup and troubleshooting,51
+416,none,none,XPath node selection,50
+417,none,none,Database schema design,50
+418,none,none,Bioinformatics file and sequence processing,50
+419,none,none,Excel VBA macro development,50

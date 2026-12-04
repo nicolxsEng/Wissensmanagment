@@ -1,0 +1,24 @@
+{
+  "datum": "2026-12-04T13:28:39",
+  "gruppierung": "qwen_text-ft",
+  "vektoren": "qwen_text",
+  "verfahren": "fastopic",
+  "fragen": 100000,
+  "themen": 157,
+  "ausreisser": 0.0,
+  "ausreisser_2015_2022": 0.0,
+  "ausreisser_2023_2026": 0.0,
+  "labels_hash": "0eced61867e7",
+  "themen_vorgabe": 420,
+  "epochen": 200,
+  "batch": 20000,
+  "vokabular": 10000,
+  "geraet": "cuda",
+  "seed": 20261116,
+  "pakete": {
+    "fastopic": "1.0.1",
+    "topmost": "1.0.2",
+    "torch": "2.15.0+cu132"
+  },
+  "laufzeit_s": 576.3
+}

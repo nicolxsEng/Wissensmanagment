@@ -1,0 +1,46 @@
+{
+  "datum": "2026-12-04T19:50:31",
+  "variante": "haupt",
+  "sieger": "K8",
+  "fragen": 1291695,
+  "jahre": [
+    2015,
+    2026
+  ],
+  "themen": 414,
+  "ausreisser": 0.3072,
+  "ausreisser_je_jahr": {
+    "2015": 0.3312,
+    "2016": 0.3178,
+    "2017": 0.3071,
+    "2018": 0.2992,
+    "2019": 0.3029,
+    "2020": 0.2942,
+    "2021": 0.2958,
+    "2022": 0.2995,
+    "2023": 0.3011,
+    "2024": 0.2996,
+    "2025": 0.3204,
+    "2026": 0.373
+  },
+  "seed": 20261116,
+  "embedding_modell": "Qwen/Qwen3-Embedding-0.6B",
+  "embedding_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+  "embedding_prompt": "Instruct: Identify the topic or theme of the given Stack Overflow question\nQuery: ",
+  "eingabe": "Titel + Fließtext ohne Code, 500 Zeichen",
+  "schluesselwoerter": "c-TF-IDF + KeyBERTInspired aus den Titeln",
+  "min_cluster_size": 646,
+  "min_samples": 10,
+  "umap": "n_neighbors=15, n_components=5, min_dist=0, cosine, low_memory",
+  "hdbscan": "eom, euclidean",
+  "labels_hash": "a90ac2353526",
+  "pakete": {
+    "bertopic": "0.17.4",
+    "sentence-transformers": "6.3.0",
+    "umap-learn": "0.6.0",
+    "hdbscan": "0.8.44",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0+cu132"
+  },
+  "laufzeit_s": 1402.5
+}

@@ -1,0 +1,15 @@
+{
+  "modell": "Qwen/Qwen3-Embedding-0.6B",
+  "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+  "anweisung": "Instruct: Identify the topic or theme of the given Stack Overflow question\nQuery: ",
+  "max_seq_length": 256,
+  "fliesstext_zeichen": 500,
+  "fragen": 1291695,
+  "geraet": "cuda",
+  "laufzeit_s": 4366.9,
+  "pakete": {
+    "sentence-transformers": "6.3.0",
+    "transformers": "5.23.0",
+    "torch": "2.15.0+cu132"
+  }
+}

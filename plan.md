@@ -19,7 +19,7 @@ Dieses Dokument ist der Fahrplan für das Datenprojekt. Es legt fest, **was** be
 3. Technische Entscheidungen (Werkzeuge, Diagramme)
 4. Projektstruktur und Datenfluss
 5. Definitionen (verbindlich)
-6. Arbeitspakete AP00–AP24 (AP17–AP24: TF2 neu, D39)
+6. Arbeitspakete AP00–AP27 (AP17–AP24: TF2 neu, D39; AP25–AP27: TF3 neu, D43)
 7. Diagrammkatalog
 8. Tabellenkatalog
 9. Evaluation (Abgleich mit Exposé Abschnitt 6)
@@ -503,6 +503,30 @@ Jedes AP hat: **Ziel · Eingaben · Ausgaben · Umsetzung · Akzeptanzkriterien*
 - **Akzeptanz:** jede Abbildung angesehen (keine Überlappungen); jede Zahl im Text aus `kennzahlen.json`; nur eine Messung heißt „Hauptmessung“ (oder keine, D39 Regel 8); keine Ursachenbehauptungen.
 - **Ergebnis 03.12.2026:** F25–F30 neu erzeugt und jede angesehen; Überlappungen in F25, F27 und F29 behoben. T6, T7c und T11–T13 aktualisiert (alle 19 Tabellen neu erzeugt). Texte in `results/ergebnisse.md` (aus `kennzahlen.json` erzeugt), `UEBERBLICK.md`, `docs/methode_tf2.md` (Abschnitt 5.1, Textbaustein 4b), `docs/ki_einsatz.md` und `AUFGABEN_TEAM.md`. Als „Hauptmessung“ gilt nur Text + Tags (D39); die Suche nach Ursachenwörtern ergab keinen Treffer. Die Zahlen in `UEBERBLICK.md` und `docs/methode_tf2.md` wurden von Hand übertragen und stichprobenweise mit `kennzahlen.json` verglichen. Nicht geprüft: Durchsicht durch das Team (offen in `AUFGABEN_TEAM.md`).
 
+### TF3 neu: AP25–AP27 (D43)
+
+> **Stand 04.12.2026:** D37 (BERTopic mit Qwen3-Embedding, nur Titel, alle Fragen, Mac) bestand die Prüfung nicht: 75 von 431 Themen, 44 % der Prüftitel passen. Eine Durchsicht von 40 abgelehnten Prüftiteln zeigt: Meist ist der **Name zu eng** (richtige Technik, anderes Teilproblem), seltener ist das **Thema gemischt**. AP25–AP27 gehen beides an und prüfen vorher auf einer Stichprobe, was hilft, damit kein zweiter langer Lauf mit unbrauchbarem Ergebnis entsteht. D37 bleibt berichtet. Regeln vorab in D43.
+
+### AP25 Modellvergleich auf einer Stichprobe (D43 Teil A)
+
+- **Ziel:** Vor dem Hauptlauf an denselben Fragen messen, welche Eingabe (Titel / Titel + Text), welches Vektormodell (Qwen3-Embedding-0.6B, gte-modernbert-base, MiniLM), welches Verfahren (BERTopic, FASTopic, BERTopic mit zugeordneten Ausreißern) und welche Benennung (Prompt v1 / v2) die meisten Fragen richtig einordnet.
+- **Eingaben:** 100.000 zufällige klassische Fragen 2015–2026, davon 400 Prüffragen (für alle Kandidaten gleich); `texts.parquet` (Fließtext ohne Code, 500 Zeichen).
+- **Umsetzung:** `scripts/26_tf3_vergleich.py` (Schritte stichprobe, embed, fit, sheets, namen, check, wahl, eval); Kennzahlen in `src/sov/topics/evaluate.py`, Eingabe in `src/sov/topics/text_input.py`; Prompts `themen_namen_v2`, `themen_check_v2`, `themen_wahl` (neu, vor dem Lauf festgelegt).
+- **Ausgaben:** `results/tf3_vergleich/bericht.md`, `vergleich.csv`, `auswahl.json`, Modellkarten `modell_*.json`; Modellantworten `results/llm/tf3v-*`.
+- **Akzeptanz:** Sieger nach der Regel aus D43 (7) bestimmt, ohne nachträgliche Änderung; Laufzeiten gemessen; Zeitschätzung für AP26 liegt vor, bevor AP26 startet.
+- **Ergebnis (04.12.2026):** Sieger **K8** (75,3 % richtig eingeordnet, Trennschärfe 74,5 %); Details in D43 Teil B und `results/tf3_vergleich/bericht.md`.
+
+### AP26 Hauptlauf auf allen Fragen (D43 Teil B)
+
+- **Ziel:** Themen aller 1.291.695 klassischen Fragen 2015–2026 mit dem Sieger aus AP25; dazu das Modell nur 2023–2026 (wie D37) und KI als Thema.
+- **Vorgehen:** Einstellungen des Siegers K8 (Qwen3-Embedding-0.6B auf Titel + Text, BERTopic wie D37, Namen v2, Ausreißer dem ähnlichsten Thema zugeordnet) und die Prüfung (1.000 neue Prüffragen, je 500 aus 2015–2022 und 2023–2026, ohne die 100.000 aus AP25) sind in D43 Teil B festgelegt. `scripts/27_tf3_haupt.py` in drei Stufen: **Block A** = Stufe 1 (Vektoren, Themenmodelle haupt/post/seed2, Zuordnung, Ziehungen, ≈ 2 h 50 min) + Stufe 2 (Namen, Prüffragen, Wahltest, **Zwischenhalt**, ≈ 40 min); **Block B** = Stufe 3 (Prüfung je Thema für Zuordnung, haupt und post, KI-Themen, KI-Treffer, Auswertung, ≈ 5 h). Jeder Block unter 10 Stunden, auf der Grafikkarte (Vektoren) bzw. über den Ollama-Projektserver.
+- **Akzeptanz (D43 Teil B):** Hauptmessung, wenn in beiden Zeiträumen ≥ 70 % der Prüffragen richtig eingeordnet sind (beide Modelle „passt“, mit Wilson-Intervall); am Zwischenhalt geprüft, Block B nur bei erfülltem Kriterium. Das frühere Kriterium (≥ 80 % der Themen bestehen ≥ 8/10, D27/D37) wird weiter berichtet, je Thema mit „bestanden ja/nein“.
+
+### AP27 Auswertung TF3, Abbildungen, Texte
+
+- **Ziel:** TF3 beantworten: welche Themen, wie häufig, Veränderung vor/nach ChatGPT, wie oft und seit wann KI das Thema ist.
+- **Ausgaben:** F19, F20, F22, Erweiterung F18; T8 und KI-Tabelle; `kennzahlen.json`, `ergebnisse.md`, `UEBERBLICK.md`, `docs/ki_einsatz.md`.
+
 ---
 
 ## 7 Diagrammkatalog
@@ -723,3 +747,6 @@ Claude Code setzt nach jedem abgeschlossenen AP den Haken und trägt das Datum e
 | AP22 | Zählen und korrigieren (PPI je Zeitraum; Differenz U − G +14,7 Pp. [+8,9; +20,4]; `results/tf2_mixed/bericht.md`) | ☑ | 03.12.2026 |
 | AP23 | Zerlegung und Gegenproben (rund 72 % innerhalb der Tags; Gegenproben +9,9 bis +16,7 Pp.) | ☑ | 03.12.2026 |
 | AP24 | Abbildungen, Tabellen, Texte TF2 (F25–F30, T11–T13; Durchsicht durch das Team offen) | ☑ | 03.12.2026 |
+| AP25 | Modellvergleich TF3 auf 100.000 Fragen (D43 Teil A) | ☑ | 04.12.2026: Sieger K8; Zusatzprüfung nur am Titel berichtet |
+| AP26 | Hauptlauf TF3 auf allen Fragen (D43 Teil B) | ☐ | |
+| AP27 | Auswertung TF3, Abbildungen, Texte | ☐ | |

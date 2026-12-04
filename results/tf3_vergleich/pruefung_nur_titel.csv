@@ -1,0 +1,3 @@
+kandidat,pruefprompt,n,richtig,anteil_richtig,ci_low,ci_high,abdeckung,passung_mit_thema,passt_a_mit_thema,passt_b_mit_thema,bestanden,pruefthemen
+K1,themen_check v1 (nur Titel),400,143,0.3575,0.3120919798753237,0.40561912269558525,0.7725,0.4627831715210356,0.6310679611650486,0.5210355987055016,9,30
+K8,themen_check v1 (nur Titel),400,238,0.595,0.5462097118377427,0.6419828864483179,1.0,0.595,0.7475,0.6125,3,30

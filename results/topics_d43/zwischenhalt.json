@@ -1,0 +1,57 @@
+{
+  "datum": "2026-12-04T20:51:30",
+  "hauptmessung": "zuordnung",
+  "kriterium": "beide Zeiträume ≥ 70% richtig eingeordnet",
+  "erfuellt": false,
+  "fragen": {
+    "2015_2022": {
+      "n": 500,
+      "richtig": 341,
+      "anteil_richtig": 0.682,
+      "ci_low": 0.639924207823618,
+      "ci_high": 0.7213004310311333,
+      "abdeckung": 0.998,
+      "passung_mit_thema": 0.6833667334669339,
+      "passt_a_mit_thema": 0.779559118236473,
+      "passt_b_mit_thema": 0.7214428857715431
+    },
+    "2023_2026": {
+      "n": 500,
+      "richtig": 320,
+      "anteil_richtig": 0.64,
+      "ci_low": 0.5970058131108227,
+      "ci_high": 0.6808592937005244,
+      "abdeckung": 1.0,
+      "passung_mit_thema": 0.64,
+      "passt_a_mit_thema": 0.722,
+      "passt_b_mit_thema": 0.686
+    },
+    "gewichtet_alle": 0.6793468396177117
+  },
+  "trennschaerfe": 0.7207207207207207,
+  "gegenprobe_haupt": {
+    "2015_2022": {
+      "n": 500,
+      "richtig": 258,
+      "anteil_richtig": 0.516,
+      "ci_low": 0.4722406641485616,
+      "ci_high": 0.5595153480584495,
+      "abdeckung": 0.656,
+      "passung_mit_thema": 0.7865853658536586,
+      "passt_a_mit_thema": 0.875,
+      "passt_b_mit_thema": 0.8201219512195121
+    },
+    "2023_2026": {
+      "n": 500,
+      "richtig": 253,
+      "anteil_richtig": 0.506,
+      "ci_low": 0.46229784108368,
+      "ci_high": 0.5496106634939493,
+      "abdeckung": 0.674,
+      "passung_mit_thema": 0.7507418397626113,
+      "passt_a_mit_thema": 0.8338278931750742,
+      "passt_b_mit_thema": 0.7774480712166172
+    },
+    "gewichtet_alle": 0.5153682951470742
+  }
+}
